@@ -6,13 +6,12 @@ import { CtaBand } from '@/components/CtaBand';
 import { OpenConsultationButton } from '@/components/OpenConsultationButton';
 import { getWhatsAppUrl } from '@/constants/whatsapp';
 import { TREATMENTS } from '@/data/treatmentsData';
-import { DOCTORS } from '@/data/doctorsData';
+import { TreatmentsDoctorsCarousel } from '@/components/TreatmentsDoctorsCarousel';
 import { HOSPITALS } from '@/data/hospitalsData';
 import { 
   ArrowRight, 
   Check, 
-  X,
-  User
+  X
 } from 'lucide-react';
 
 interface Props {
@@ -87,9 +86,6 @@ export default async function TreatmentDetailPage({ params }: Props) {
   if (!treatment) {
     notFound();
   }
-
-  // Associated Doctors
-  const doctors = DOCTORS.filter((d) => treatment.doctors.includes(d.slug));
 
   // Associated Hospitals
   const hospitals = HOSPITALS.filter((h) => treatment.hospitals.includes(h.slug));
@@ -460,39 +456,6 @@ export default async function TreatmentDetailPage({ params }: Props) {
                 </a>
               </div>
 
-              {/* Associated Doctor Cards */}
-              {doctors.map((doc) => (
-                <Link
-                  key={doc.slug}
-                  href={`/doctors/${doc.slug}`}
-                  className="group flex items-center gap-3.5 p-4 rounded-[22px] bg-white border border-[#e6ecea] shadow-xs hover:border-[#8bd2ea] hover:shadow-md transition-all"
-                >
-                  <div className="relative w-14 h-14 rounded-2xl overflow-hidden shrink-0 bg-gray-100 flex items-center justify-center">
-                    {doc.img ? (
-                      <Image
-                        src={doc.img}
-                        alt={doc.name}
-                        fill
-                        sizes="56px"
-                        className="object-cover object-top"
-                      />
-                    ) : (
-                      <div className="w-full h-full flex flex-col items-center justify-center bg-gradient-to-b from-[#eaf4f6] to-[#b8e0ea] text-[#0b383e]">
-                        <User className="w-7 h-7 text-[#0b383e]/60" />
-                      </div>
-                    )}
-                  </div>
-                  <div>
-                    <strong className="block text-[15px] font-bold text-[#0b383e] group-hover:text-[#008329] transition-colors">
-                      {doc.name}
-                    </strong>
-                    <span className="text-xs text-gray-500 font-normal block leading-tight">
-                      {doc.role}
-                    </span>
-                  </div>
-                </Link>
-              ))}
-
               {/* Talk It Through First (Dark Card) */}
               <div className="bg-[#0b383e] text-white rounded-[22px] p-6 shadow-md flex flex-col justify-between">
                 <div>
@@ -517,7 +480,14 @@ export default async function TreatmentDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* 3. Bottom CTA Band */}
+      {/* 3. Specialists Carousel */}
+      <section className="py-16 sm:py-24 bg-white border-t border-[#e2ece9]">
+        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
+          <TreatmentsDoctorsCarousel activeFilter={treatment.spec} />
+        </div>
+      </section>
+
+      {/* 4. Bottom CTA Band */}
       <CtaBand />
     </main>
   );

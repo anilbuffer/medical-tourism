@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { useSearchParams } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import { TREATMENTS, SPECIALTIES } from '@/data/treatmentsData';
+import { TreatmentsDoctorsCarousel } from '@/components/TreatmentsDoctorsCarousel';
 
 export const MedicalTreatmentsFilter: React.FC = () => {
   const searchParams = useSearchParams();
@@ -121,6 +122,11 @@ export const MedicalTreatmentsFilter: React.FC = () => {
             </div>
           </Link>
         ))}
+      </div>
+
+      {/* Specialists Carousel based on active specialty filter */}
+      <div className="mt-16 sm:mt-20 pt-12 sm:pt-16 border-t border-[#e6ecea]">
+        <TreatmentsDoctorsCarousel activeFilter={activeFilter} />
       </div>
     </div>
   );
