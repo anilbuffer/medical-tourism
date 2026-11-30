@@ -354,7 +354,7 @@ export const DOCTORS: Doctor[] = [
     ],
     awards: [],
     memberships: [],
-    specialityInterests: ["Orthopaedics",  "Orthopaedics and Joint Replacement"],
+    specialityInterests: ["Orthopaedics", "Orthopaedics and Joint Replacement"],
     publications: [],
     procedures: [],
   },
@@ -1191,43 +1191,121 @@ export const DOCTORS: Doctor[] = [
     shortName: 'Dr. Sen',
     registration: null,
     gender: null,
-    quals: ["Ph.D Orthopaedics, PGIMER Chandigarh", "DNB Ortho, National Board Exam New Delhi", "MS Ortho, IGMC, Shimla, HP", "MBBS, IGMC, Shimla, HP"],
-    highlights: ["Over 38+ of specialized clinical practice in Orthopaedics", "Clinical Focus: Pelvic- Acetabular Trauma, Complex Pelvic Surgeries, Complex Acetabulum Surgery", "Recipient of prestigious national/international clinical awards and recognitions"],
-    experience: ["Dr. Ramesh Kumar Sen is currently working at Max Healthcare", "Director, Dept of Orthopaedics, Fortis Hospital Mohali", "Professor, PGIMER Chandigarh", "Additional Professor, PGIMER Chandigarh", "Associate Professor, PGIMER Chandigarh", "Assistant Professor, PGIMER Chandigarh", "Pool Officer CSIR, IGMC, Shimla", "Consultant, H.C.M. Centre Mandi, HP", "Senior Resident Ortho., IGMC, Shimla"],
-    treatments: ["knee-replacement", "hip-replacement"],
-    bio: ["Dr. Ramesh Kumar Sen is a senior specialist in Orthopaedics currently serving as Vice Chairman and Head of Department - Institute of Orthopedic Surgery at Max Super Speciality Hospital, Mohali.", "With over 38+ years of clinical excellence, Dr. Sen provides comprehensive advanced clinical care, accurate diagnostic evaluation, and modern surgical techniques."],
-    awards: ["OASAC (Ortho Surgeons of SAARC) Oration Award - Colombo (27th Oct \u201812)", "Plenary Speaker (Baltic States Orthopaedic Surgeons Conference 2013) - Riga, Latvia (20th - 21st Sep \u201813)", "Baroda Ortho. Society Oration Award - Vadodara, Gujarat (22nd Sept \u201807)", "1st Golden Jubilee Commemoration Oration in IOACON 2008 - Bangalore by IOA", "Prof BB Ohri Oration award MP Chapter IOA - Indore, (4th Oct \u201808)", "Gaziabad Oration of UP Chapter - Allahabad, (20th Feb \u201810)", "Prof G Swaminathan Oration Award - Madurai (2011)", "Dr M L Chatterjee Oration WBOA Chapter - Kolkata (July 14th \u201813)", "Dr Mahurkar Oration Award CHIOA - Bhilai (Sept 28th \u201813)", "Dr Marthandam Oration Award - SRM University, Chennai (Jan 22nd \u201814)", "Dr Ranga Rreddy Oration Award - Kakinada, Andhra Pradesh (Feb \u201816)", "Dr Agashe Oration Award - Pune, Maharashtra (March \u201816)"],
-    memberships: ["AO TRAUMA \u2013 Gold member, WOC (World Ortho Concern)", "SICOT AOAA (Soci\u00e9t\u00e9 Internationale de Chirurgie Orthop\u00e9dique et de Traumatologie)", "APOA (Asia Pacific Orthopaedic Association)", "AADO (Asian Association for Dynamic Osteosynthesis)", "Vice President - Indian Orthopaedic Association (2012-2013)", "IAA (Indian Arthroplasty Association)", "IMA (Indian Medical Association)", "IAMS", "NACCM (National Academy of Certified Care Managers)", "TSI", "IOA North Zone Association, IOA HP Chapter, Chandigarh chapter IOA", "IABMR (International Association for Biological and Medical Research)"],
-    specialityInterests: ["Pelvic- Acetabular Trauma", "Complex Pelvic Surgeries", "Complex Acetabulum Surgery", "Joint Replacement", "Revision - Hip & Knee Arthroplasty", "Stem Cells in AVN", "Complex & Revision Trauma"],
+    quals: [
+      "Ph.D Orthopaedics, PGIMER Chandigarh",
+      "DNB Ortho, National Board Exam New Delhi",
+      "MS Ortho, IGMC, Shimla, HP",
+      "MBBS, IGMC, Shimla, HP",
+    ],
+    highlights: [],
+    experience: [
+      "Dr. Ramesh Kumar Sen is currently working at Max Healthcare",
+      "Director, Dept of Orthopaedics, Fortis Hospital Mohali",
+      "Professor, PGIMER Chandigarh",
+      "Additional Professor, PGIMER Chandigarh",
+      "Associate Professor, PGIMER Chandigarh",
+      "Assistant Professor, PGIMER Chandigarh",
+      "Pool Officer CSIR, IGMC, Shimla",
+      "Consultant, H.C.M. Centre Mandi, HP",
+      "Senior Resident Ortho., IGMC, Shimla",
+    ],
+    treatments: [],
+    bio: [],
+    awards: [
+      "OASAC (Ortho Surgeons of SAARC) Oration Award - Colombo (27th Oct '12)",
+      "Plenary Speaker (Baltic States Orthopaedic Surgeons Conference 2013) - Riga, Latvia (20th - 21st Sep '13)",
+      "Baroda Ortho. Society Oration Award - Vadodara, Gujarat (22nd Sept '07)",
+      "1st Golden Jubilee Commemoration Oration in IOACON 2008 - Bangalore by IOA",
+      "Prof BB Ohri Oration award MP Chapter IOA - Indore, (4th Oct '08)",
+      "Gaziabad Oration of UP Chapter - Allahabad, (20th Feb '10)",
+      "Prof G Swaminathan Oration Award - Madurai (2011)",
+      "Dr M L Chatterjee Oration WBOA Chapter - Kolkata (July 14th '13)",
+      "Dr Mahurkar Oration Award CHIOA - Bhilai (Sept 28th '13)",
+      "Dr Marthandam Oration Award - SRM University, Chennai (Jan 22nd '14)",
+      "Dr Ranga Rreddy Oration Award - Kakinada, Andhra Pradesh (Feb '16)",
+      "Dr Agashe Oration Award - Pune, Maharashtra (March '16)",
+    ],
+    memberships: [
+      "AO TRAUMA – Gold member, WOC (World Ortho Concern)",
+      "SICOT AOAA (Société Internationale de Chirurgie Orthopédique et de Traumatologie)",
+      "APOA (Asia Pacific Orthopaedic Association)",
+      "AADO (Asian Association for Dynamic Osteosynthesis)",
+      "Vice President - Indian Orthopaedic Association (2012-2013)",
+      "IAA (Indian Arthroplasty Association)",
+      "IMA (Indian Medical Association)",
+      "IAMS",
+      "NACCM (National Academy of Certified Care Managers)",
+      "TSI",
+      "IOA North Zone Association, IOA HP Chapter, Chandigarh chapter IOA",
+      "IARMR (International Association for Biological and Medical Research)",
+    ],
+    specialityInterests: [
+      "Pelvic- Acetabular Trauma",
+      "Complex Pelvic Surgeries",
+      "Complex Acetabulum Surgery",
+      "Joint Replacement",
+      "Revision - Hip & Knee Arthroplasty",
+      "Stem Cells in AVN",
+      "Complex & Revision Trauma",
+    ],
     publications: [],
-    procedures: ["Osteoporosis", "Back Pain", "Coccydynia (Tailbone Pain)", "ensuring comprehensive care for patients"],
+    procedures: [],
   },
   {
     slug: 'dr-dr-h-s-bhatoe',
     name: 'Brig Dr. H S Bhatoe',
     role: 'Senior Director',
-    specialty: 'Orthopaedics',
+    specialty: 'Neurosurgery',
     department: 'Neurosurgery, Neurosciences, Spine Surgery, Paediatric (Ped) Neurosurgery',
-    group: 'ortho',
-    groupLabel: 'Orthopaedics & Joint Replacement',
+    group: 'neuro',
+    groupLabel: 'Neuro & Spine',
     years: '34+',
     img: '/images/doctors/dr-dr-h-s-bhatoe.jpg',
-    initials: 'DB',
+    initials: 'HB',
     hospital: 'max-super-speciality-mohali',
     type: 'doctor',
     shortName: 'Dr. Bhatoe',
     registration: null,
     gender: null,
-    quals: ["MCh (Neurosurgery) from Postgraduate Institute of Medical Education & Research, Chandigarh (1991)", "MS (General Surgery) from Army Hospital, Delhi Cantt University of Delhi (1986)", "MBBS from Armed Forces Medical College, Pune University of Poona (1978)"],
-    highlights: ["Over 34+ of specialized clinical practice in Orthopaedics", "Clinical Focus: Microneurosurgery & Keyhole brain surgery, Vascular & Skull Base Neurosurgery, Surgery of Craniovertebral junction", "Recipient of prestigious national/international clinical awards and recognitions"],
-    experience: ["Brig Dr. H S Bhatoe is currently working at Max Healthcare", "Worked as Director - Neurosurgery in Fortis Hospital, Noida (2016 to 2018)", "Worked as Director & Head - Neuro Science in Max Super Speciality Hospital, Patparganj (2013 to 2016)", "Worked in Armed Forces as Dy Commandant and Consultant (1978 to 2013)"],
-    treatments: ["knee-replacement", "hip-replacement"],
-    bio: ["Brig Dr. H S Bhatoe is a senior specialist in Orthopaedics currently serving as Senior Director at Max Super Speciality Hospital, Mohali.", "With over 34+ years of clinical excellence, Dr. Bhatoe provides comprehensive advanced clinical care, accurate diagnostic evaluation, and modern surgical techniques."],
-    awards: ["Awarded GOC-in-C (Western Command) Commendation in May 2012", "Awarded Ambroise Pare Award by the International Council for Military Medicine", "Awarded Vishisht Seva Medal for distinguished service in January 2009", "Biography featured in Marquis Who\u2019s Who in Medicine and Healthcare 2002-2003 and 2006-2007", "Authored \u201cMissile Injuries of Brain, Spine and Peripheral Nerves\u201d in Oct 2018 (Thieme Publishers)"],
-    memberships: ["Neurological Society of India", "Neurological Surgeons\u2019 Society of India", "Neurotrauma Society of India", "Congress of Neurological surgeons, USA", "European Association of Neurosurgical Societies", "Neurospinal Surgeons Society of India", "Cerebrovascular Society of India"],
-    specialityInterests: ["Microneurosurgery & Keyhole brain surgery", "Vascular & Skull Base Neurosurgery", "Surgery of Craniovertebral junction", "Pediatric Neurosurgery", "Complete range of spine surgery"],
+    quals: [
+      "MCh (Neurosurgery) from Postgraduate Institute of Medical Education & Research, Chandigarh (1991)",
+      "MS (General Surgery) from Army Hospital, Delhi Cantt University of Delhi (1986)",
+      "MBBS from Armed Forces Medical College, Pune University of Poona (1978)",
+    ],
+    highlights: [],
+    experience: [
+      "Brig Dr. H S Bhatoe is currently working at Max Healthcare",
+      "Worked as Director - Neurosurgery in Fortis Hospital, Noida (2016 to 2018)",
+      "Worked as Director & Head - Neuro Science in Max Super Speciality Hospital, Patparganj (2013 to 2016)",
+      "Worked in Armed Forces as Dy Commandant and Consultant (1978 to 2013)",
+    ],
+    treatments: [],
+    bio: [],
+    awards: [
+      "Awarded GOC-in-C (Western Command) Commendation in May 2012",
+      "Awarded Ambroise Pare Award by the International Council for Military Medicine",
+      "Awarded Vishisht Seva Medal for distinguished service in January 2009",
+      "Biography featured in Marquis Who's Who in Medicine and Healthcare 2002-2003 and 2006-2007",
+      "Authored \"Missile Injuries of Brain, Spine and Peripheral Nerves\" in Oct 2018 (Thieme Publishers)",
+    ],
+    memberships: [
+      "Neurological Society of India",
+      "Neurological Surgeons' Society of India",
+      "Neurotrauma Society of India",
+      "Congress of Neurological surgeons, USA",
+      "European Association of Neurosurgical Societies",
+      "Neurospinal Surgeons Society of India",
+      "Cerebrovascular Society of India",
+    ],
+    specialityInterests: [
+      "Microneurosurgery & Keyhole brain surgery",
+      "Vascular & Skull Base Neurosurgery",
+      "Surgery of Craniovertebral junction",
+      "Pediatric Neurosurgery",
+      "Complete range of spine surgery",
+    ],
     publications: [],
-    procedures: ["Brain Cancer", "Slip Disc", "ensuring comprehensive care for patients"],
+    procedures: [],
   },
   {
     slug: 'dr-jatinder-singla',
@@ -1245,14 +1323,31 @@ export const DOCTORS: Doctor[] = [
     shortName: 'Dr. Singla',
     registration: null,
     gender: null,
-    quals: ["MBBS", "M.Ch (Ortho)"],
-    highlights: ["Over 21+ of specialized clinical practice in Orthopaedics", "Clinical Focus: Knee replacement, Knee Arthroscopy, Hip Replacement", "Recipient of prestigious national/international clinical awards and recognitions"],
-    experience: ["Dr. Jatinder Kumar Singla is currently working at Max Healthcare", "17 years post MS"],
-    treatments: ["knee-replacement", "hip-replacement"],
-    bio: ["Dr. Jatinder Kumar Singla is a senior specialist in Orthopaedics currently serving as Director at Max Super Speciality Hospital, Mohali.", "With over 21+ years of clinical excellence, Dr. Singla provides comprehensive advanced clinical care, accurate diagnostic evaluation, and modern surgical techniques."],
-    awards: ["Pioneer surgeon of Oxford Partial Knee replacement surgery in tricity region and northern part of India", "Faculty in prestigious Oxford course and gives training to young surgeons for performing knee replacement"],
-    memberships: ["Lifetime member of IMA"],
-    specialityInterests: ["Knee replacement", "Knee Arthroscopy", "Hip Replacement", "Trauma"],
+    quals: [
+      "MBBS",
+      "MS",
+      "M.Ch (Ortho)",
+    ],
+    highlights: [],
+    experience: [
+      "Dr. Jatinder Kumar Singla is currently working at Max Healthcare",
+      "17 years post MS",
+    ],
+    treatments: [],
+    bio: [],
+    awards: [
+      "Pioneer surgeon of Oxford Partial Knee replacement surgery in tricity region and northern part of India",
+      "Faculty in prestigious Oxford course and gives training to young surgeons for performing knee replacement",
+    ],
+    memberships: [
+      "Lifetime member of IMA",
+    ],
+    specialityInterests: [
+      "Knee replacement",
+      "Knee Arthroscopy",
+      "Hip Replacement",
+      "Trauma",
+    ],
     publications: [],
     procedures: [],
   },
@@ -1272,25 +1367,48 @@ export const DOCTORS: Doctor[] = [
     shortName: 'Dr. Saini',
     registration: null,
     gender: null,
-    quals: ["Internship, Government Medical College & Hospital (GMCH), Chandigarh (Jan 2005-Dec 2005)", "DNB (Orthopaedics), National Board of Examinations (New Delhi) (Dec 2010)", "MS (Orthopaedics), Pt. Bhagwat Dayal Sharma Post Graduate Institute of Medical Science (PGIMS), Rohtak (Jun 2007-Jun 2010)", "MBBS, Government Medical College & Hospital (GMCH), Chandigarh (May 2000-Dec 2005)"],
-    highlights: ["Over 16+ of specialized clinical practice in Orthopaedics", "Clinical Focus: Sports Injuries, Knee Shoulder Arthroscopy, Complex Trauma, Revision Surgeries"],
-    experience: ["Dr. Gaurav Saini is currently working at Max Healthcare", "Consultant, Fortis Hospital, Mohali (Apr 2014-May 2018)", "Consultant Orthopaedic Surgeon, JP Hospital, Zirakpur (Feb 2014-Mar 2014)", "Senior Resident (Orthopaedic Surgery), Postgraduate Institute of Medical Education and Research (PGIMER), Chandigarh (Jan 2011-Jan 2014)", "Senior Resident (Orthopaedic Surgery), Pt. Bhagwat Dayal Sharma Post Graduate Institute of Medical Science (PGIMS), Rohtak (Aug 2010-Jan 2011)", "Junior Resident (Orthopaedic Surgery), Pt. Bhagwat Dayal Sharma Post Graduate Institute of Medical Science (PGIMS), Rohtak (Jun 2007-Jan 2010)"],
-    treatments: ["knee-replacement", "hip-replacement"],
-    bio: ["Dr. Gaurav Saini is a senior specialist in Orthopaedics currently serving as Associate Director - Trauma & Sports Medicine, Institute of Orthopedic Surgery at Max Super Speciality Hospital, Mohali.", "With over 16+ years of clinical excellence, Dr. Saini provides comprehensive advanced clinical care, accurate diagnostic evaluation, and modern surgical techniques."],
+    quals: [
+      "DNB (Orthopaedics), National Board of Examinations (New Delhi) (Dec 2010)",
+      "MS (Orthopaedics), Pt. Bhagwat Dayal Sharma Post Graduate Institute of Medical Science (PGIMS), Rohtak (Jun 2007-Jun 2010)",
+      "MBBS, Government Medical College & Hospital (GMCH), Chandigarh (May 2000-Dec 2005)",
+    ],
+    highlights: [],
+    experience: [
+      "Dr. Gaurav Saini is currently working at Max Healthcare",
+      "Consultant, Fortis Hospital, Mohali (Apr 2014-May 2018)",
+      "Consultant Orthopaedic Surgeon, JP Hospital, Zirakpur (Feb 2014-Mar 2014)",
+      "Senior Resident (Orthopaedic Surgery), Postgraduate Institute of Medical Education and Research (PGIMER), Chandigarh (Jan 2011-Jan 2014)",
+      "Senior Resident (Orthopaedic Surgery), Pt. Bhagwat Dayal Sharma Post Graduate Institute of Medical Science (PGIMS), Rohtak (Aug 2010-Jan 2011)",
+      "Junior Resident (Orthopaedic Surgery), Pt. Bhagwat Dayal Sharma Post Graduate Institute of Medical Science (PGIMS), Rohtak (Jun 2007-Jan 2010)",
+      "Internship, Government Medical College & Hospital (GMCH), Chandigarh (Jan 2005-Dec 2005)",
+    ],
+    treatments: [],
+    bio: [],
     awards: [],
-    memberships: ["Life Member - National Academy of Medical Sciences (NAMS) (Since 2011)", "Life Member - Indian Orthopaedic Association (IOA) (Since 2011)", "Life Member - North Zone Orthopaedic Association (NZOA) (Since 2011)", "Life Member - International Society for Knowledge for Surgeons in Arthroscopy and Arthroplasty (ISKSAA) (Since 2011)", "AO Trauma Member"],
-    specialityInterests: ["Sports Injuries, Knee Shoulder Arthroscopy", "Complex Trauma", "Revision Surgeries", "Polytrauma, Deformity Correction"],
+    memberships: [
+      "Life Member - National Academy of Medical Sciences (NAMS) (Since 2011)",
+      "Life Member - Indian Orthopaedic Association (IOA) (Since 2011)",
+      "Life Member - North Zone Orthopaedic Association (NZOA) (Since 2011)",
+      "Life Member - International Society for Knowledge for Surgeons in Arthroscopy and Arthroplasty (ISKSAA) (Since 2011)",
+      "AO Trauma Member",
+    ],
+    specialityInterests: [
+      "Sports Injuries, Knee Shoulder Arthroscopy",
+      "Complex Trauma",
+      "Revision Surgeries",
+      "Polytrauma, Deformity Correction",
+    ],
     publications: [],
-    procedures: ["Osteoporosis", "Back Pain", "Finger Joint Pain", "Tarsal Tunnel Syndrome Treatment", "ensuring comprehensive care for patients"],
+    procedures: [],
   },
   {
     slug: 'dr-rajeev-garg',
     name: 'Dr. Rajeev Garg',
     role: 'Principal Consultant',
-    specialty: 'Orthopaedics',
+    specialty: 'Neurosurgery',
     department: 'Neurosurgery, Neurosciences, Spine Surgery',
-    group: 'ortho',
-    groupLabel: 'Orthopaedics & Joint Replacement',
+    group: 'neuro',
+    groupLabel: 'Neuro & Spine',
     years: '14+',
     img: '/images/doctors/dr-rajeev-garg.jpg',
     initials: 'RG',
@@ -1299,16 +1417,35 @@ export const DOCTORS: Doctor[] = [
     shortName: 'Dr. Garg',
     registration: null,
     gender: null,
-    quals: ["MBBS ( GMCH-32)", "MS. (General Surgery)", "Mch Neuro Surgery (PGIMER, Chd) Intervention)"],
-    highlights: ["Over 14+ of specialized clinical practice in Orthopaedics", "Clinical Focus: Minimal Invasion Spine Surgery Endoscopic Spine Surgery, Brain Tumor, Head Injury Neuro Endovascular, Head Injury, Spinal Injury, Brain Hemorrhage", "Recipient of prestigious national/international clinical awards and recognitions"],
-    experience: ["Dr. Rajeev Garg is currently working at Max Healthcare", "10 years of experience in Neuro Surgery"],
-    treatments: ["knee-replacement", "hip-replacement"],
-    bio: ["Dr. Rajeev Garg is a senior specialist in Orthopaedics currently serving as Principal Consultant at Max Super Speciality Hospital, Mohali.", "With over 14+ years of clinical excellence, Dr. Garg provides comprehensive advanced clinical care, accurate diagnostic evaluation, and modern surgical techniques."],
-    awards: ["Various publications in journal of National & International Reports", "Fellowship in Neuro Vascular from South Korea", "Formerly Assistant Professor in IGMC Shimla (HP)"],
-    memberships: ["Membership of minimal Invasive Spine Surgeon NSSI", "STNI (Society Therapatics Neuro", "Neurosurgical Society of India"],
-    specialityInterests: ["Minimal Invasion Spine Surgery Endoscopic Spine Surgery", "Brain Tumor, Head Injury Neuro Endovascular", "Head Injury, Spinal Injury, Brain Hemorrhage"],
+    quals: [
+      "MBBS ( GMCH-32)",
+      "MS. (General Surgery)",
+      "Mch Neuro Surgery (PGIMER, Chd) Intervention)",
+    ],
+    highlights: [],
+    experience: [
+      "Dr. Rajeev Garg is currently working at Max Healthcare",
+      "10 years of experience in Neuro Surgery",
+    ],
+    treatments: [],
+    bio: [],
+    awards: [
+      "Various publications in journal of National & International Reports",
+      "Fellowship in Neuro Vascular from South Korea",
+      "Formerly Assistant Professor in IGMC Shimla (HP)",
+    ],
+    memberships: [
+      "Membership of minimal Invasive Spine Surgeon NSSI",
+      "STNI (Society Therapatics Neuro",
+      "Neurosurgical Society of India",
+    ],
+    specialityInterests: [
+      "Minimal Invasion Spine Surgery Endoscopic Spine Surgery",
+      "Brain Tumor, Head Injury Neuro Endovascular",
+      "Head Injury, Spinal Injury, Brain Hemorrhage",
+    ],
     publications: [],
-    procedures: ["Slip Disc", "ensuring comprehensive care for patients"],
+    procedures: [],
   },
   {
     slug: 'dr-sandeep-gupta',
@@ -1326,14 +1463,42 @@ export const DOCTORS: Doctor[] = [
     shortName: 'Dr. Gupta',
     registration: null,
     gender: null,
-    quals: ["Orthopedic Fellow-Ilizarov Center, Allesandro Manzoni Hospital, Lecco, Italy (With Dr. Maurizio Catagni in methods of Ilizarov)", "Orthopedic fellow-Royal Adelaide Hospital, Adelaide, Australia (with Prof. Donald Howie in Pelvi-Acetabular Trauma and Lower-Limb Arthroplasty)", "M.S (Ortho) - NSCB Medical College & Hospital, Jabalpur, India", "MCH-USAIM (University of Seychelles-American Institute of Medicine)", "MBBS-University College of Medical Sciences, Delhi, India"],
-    highlights: ["Clinical Focus: Revision Hip & Knee Replacement, Primary Hip & Knee Replacement, Pelviacetabular Trauma", "Recipient of prestigious national/international clinical awards and recognitions"],
-    experience: ["Dr. Sandeep Gupta is currently working at Max Healthcare", "Additional Director (Orthopedics & Joint Replacement) - Fortis Hospital, Mohali (Feb 2020-Sept 2024)", "Associate Professor (Orthopedics & Joint Replacement) - GMCH, Sec-32, Chandigarh (Mar 2016-Jan 2020)", "Assistant Professor (Orthopedics & Joint Replacement) - GMCH, Sec-32, Chandigarh (Feb 2012-Feb 2017)", "Consultant (Orthopedics & Joint Replacement) - Alchemist & Silver Oaks Hospital, Chandigarh (Mar 2008-Feb 2012)", "Senior Resident - GMCH, Sec-32, Chandigarh (Mar 2005-Mar 2008)"],
-    treatments: ["knee-replacement", "hip-replacement"],
-    bio: ["Dr. Sandeep Gupta is a senior specialist in Orthopaedics currently serving as Director - Orthopedics & Joint Replacement at Max Super Speciality Hospital, Mohali.", "With over dedicated years of clinical excellence, Dr. Gupta provides comprehensive advanced clinical care, accurate diagnostic evaluation, and modern surgical techniques."],
-    awards: ["Awarded IOA Award for best research in basic science published in IJO in 2018 for pioneering work in infected gap non-unions", "National & International guest speaker", "Cadaver workshop instructor"],
-    memberships: ["IOA", "APAS", "AO Trauma"],
-    specialityInterests: ["Revision Hip & Knee Replacement", "Primary Hip & Knee Replacement", "Pelviacetabular Trauma", "Geriatric Trauma", "Bone & Joint Infection", "Robotic Joint Replacement"],
+    quals: [
+      "Orthopedic Fellow-Ilizarov Center, Allesandro Manzoni Hospital, Lecco, Italy (With Dr. Maurizio Catagni in methods of Ilizarov)",
+      "Orthopedic fellow-Royal Adelaide Hospital, Adelaide, Australia (with Prof. Donald Howie in Pelvi-Acetabular Trauma and Lower-Limb Arthroplasty)",
+      "M.S (Ortho) - NSCB Medical College & Hospital, Jabalpur, India",
+      "MCH-USAIM (University of Seychelles-American Institute of Medicine)",
+      "MBBS-University College of Medical Sciences, Delhi, India",
+    ],
+    highlights: [],
+    experience: [
+      "Dr. Sandeep Gupta is currently working at Max Healthcare",
+      "Additional Director (Orthopedics & Joint Replacement) - Fortis Hospital, Mohali (Feb 2020-Sept 2024)",
+      "Associate Professor (Orthopedics & Joint Replacement) - GMCH, Sec-32, Chandigarh (Mar 2016-Jan 2020)",
+      "Assistant Professor (Orthopedics & Joint Replacement) - GMCH, Sec-32, Chandigarh (Feb 2012-Feb 2017)",
+      "Consultant (Orthopedics & Joint Replacement) - Alchemist & Silver Oaks Hospital, Chandigarh (Mar 2008-Feb 2012)",
+      "Senior Resident - GMCH, Sec-32, Chandigarh (Mar 2005-Mar 2008)",
+    ],
+    treatments: [],
+    bio: [],
+    awards: [
+      "Awarded IOA Award for best research in basic science published in IJO in 2018 for pioneering work in infected gap non-unions",
+      "National & International guest speaker",
+      "Cadaver workshop instructor",
+    ],
+    memberships: [
+      "IOA",
+      "APAS",
+      "AO Trauma",
+    ],
+    specialityInterests: [
+      "Revision Hip & Knee Replacement",
+      "Primary Hip & Knee Replacement",
+      "Pelviacetabular Trauma",
+      "Geriatric Trauma",
+      "Bone & Joint Infection",
+      "Robotic Joint Replacement",
+    ],
     publications: [],
     procedures: [],
   },
@@ -1353,15 +1518,59 @@ export const DOCTORS: Doctor[] = [
     shortName: 'Dr. Singh',
     registration: null,
     gender: null,
-    quals: ["Fellowship (Shoulder & Knee Surgery) \u2013 Woodend Hospital, Scotland, UK (2016)", "Fellowship (Shoulder Surgery) \u2013 Wrightington Hospital, England, UK (2014)", "DNB (Orthopaedics) \u2013 Sant Parmanand Hospital, New Delhi (2011)", "D'Ortho \u2013 Government Medical College, Jammu (2009)", "MBBS \u2013 Acharya Shri Chander College of Medical Sciences (ASCOMS), Jammu (2006)"],
-    highlights: ["Clinical Focus: Knee Replacement Surgery, Hip Replacement Surgery, Shoulder Replacement Surgery"],
-    experience: ["Dr Harjoban Singh is currently working at Max Healthcare.", "Chief of Orthopaedics \u2013 Joint Replacement & Arthroscopy, Omni Clinics & Diagnostics, Chandigarh (2025 - 2026)", "Senior Consultant \u2013 Orthopaedics, Joint Replacement & Arthroscopy, Santokh Hospital, Chandigarh (2023 - 2025)", "Senior Consultant \u2013 Orthopaedics, Joint Replacement & Arthroscopy, Bahra Super Speciality Hospital, Mohali (2021 - 2023)", "Senior Consultant \u2013 Orthopaedics, Joint Replacement & Arthroscopy Specialist, Delhi Institute of Trauma & Orthopaedics, New Delhi (2016 - 2021)", "NHS Fellow \u2013 Shoulder Arthroscopy & Arthroplasty, Wrightington Hospital, UK (2016)", "NHS Fellow \u2013 Shoulder & Knee Arthroscopy and Arthroplasty, Woodend Hospital, Scotland, UK (2014 - 2016)", "Associate Consultant \u2013 Joint Replacement, Delhi Institute of Trauma & Orthopaedics, Sant Parmanand Hospital, New Delhi (2013 - 2014)", "Arthroscopy Fellow \u2013 Delhi Institute of Trauma & Orthopaedics, New Delhi (2012 - 2013)", "Senior Resident \u2013 Sports Injury Centre, Safdarjung Hospital, New Delhi (2011 - 2012)"],
-    treatments: ["knee-replacement", "hip-replacement"],
-    bio: ["Dr Harjoban Singh is a senior specialist in Orthopaedics currently serving as Principal Consultant \u2013 Orthopaedics, Joint Replacement & Arthroscopy at Max Super Speciality Hospital, Mohali.", "With over dedicated years of clinical excellence, Dr. Singh provides comprehensive advanced clinical care, accurate diagnostic evaluation, and modern surgical techniques."],
+    quals: [
+      "Fellowship (Shoulder & Knee Surgery) – Woodend Hospital, Scotland, UK (2016)",
+      "Fellowship (Shoulder Surgery) – Wrightington Hospital, England, UK (2014)",
+      "DNB (Orthopaedics) – Sant Parmanand Hospital, New Delhi (2011)",
+      "D'Ortho – Government Medical College, Jammu (2009)",
+      "MBBS – Acharya Shri Chander College of Medical Sciences (ASCOMS), Jammu (2006)",
+    ],
+    highlights: [],
+    experience: [
+      "Dr Harjoban Singh is currently working at Max Healthcare.",
+      "Chief of Orthopaedics – Joint Replacement & Arthroscopy, Omni Clinics & Diagnostics, Chandigarh (2025 - 2026)",
+      "Senior Consultant – Orthopaedics, Joint Replacement & Arthroscopy, Santokh Hospital, Chandigarh (2023 - 2025)",
+      "Senior Consultant – Orthopaedics, Joint Replacement & Arthroscopy, Bahra Super Speciality Hospital, Mohali (2021 - 2023)",
+      "Senior Consultant – Orthopaedics, Joint Replacement & Arthroscopy Specialist, Delhi Institute of Trauma & Orthopaedics, New Delhi (2016 - 2021)",
+      "NHS Fellow – Shoulder Arthroscopy & Arthroplasty, Wrightington Hospital, UK (2016)",
+      "NHS Fellow – Shoulder & Knee Arthroscopy and Arthroplasty, Woodend Hospital, Scotland, UK (2014 - 2016)",
+      "Associate Consultant – Joint Replacement, Delhi Institute of Trauma & Orthopaedics, Sant Parmanand Hospital, New Delhi (2013 - 2014)",
+      "Arthroscopy Fellow – Delhi Institute of Trauma & Orthopaedics, New Delhi (2012 - 2013)",
+      "Senior Resident – Sports Injury Centre, Safdarjung Hospital, New Delhi (2011 - 2012)",
+    ],
+    treatments: [],
+    bio: [],
     awards: [],
-    memberships: ["Indian Orthopaedic Association (IOA)", "Indian Arthroscopy Society (IAS)", "International Society for Knowledge for Surgeons on Arthroscopy & Arthroplasty (ISKSAA)", "Jammu & Kashmir Orthopaedic Association (JKOA)", "Indian Medical Association (IMA)"],
-    specialityInterests: ["Knee Replacement Surgery", "Hip Replacement Surgery", "Shoulder Replacement Surgery", "Arthroscopic Knee Surgery", "Arthroscopic Shoulder Surgery", "Sports Injury Management", "ACL & Ligament Reconstruction", "Meniscus Repair", "Rotator Cuff Repair", "Joint Preservation Surgery", "Corrective Osteotomy & Cartilage Repair", "Revision Joint Replacement Surgery", "Complex Trauma & Fracture Management"],
-    publications: ["Research Paper, \"Long Head of Biceps (LHB) as a Protector of Rotator Cuff Repair - A New Technique\", Indian Arthroscopic Society Newsletter (2022)", "Research Paper, \"Concomitant Multiligamentous Knee Injury and Patellar Tendon Tear - A Rare Injury Pattern\", Journal of Arthroscopy and Joint Surgery (2018)", "Research Paper, \"Analgesic Effect of Intra-articular Ropivacaine - Morphine Combination in Anterior Cruciate Ligament Reconstruction Patients on Postoperative Pain: A Randomized Control Trial\", International Journal of Orthopaedic Sciences (2017)", "Research Paper, \"Mucoid Degeneration of Anterior Cruciate Ligament - Management and Functional Outcome of 18 Cases\", International Journal of Current Research (2016)", "Research Paper, \"Total Knee Arthroplasty in Women with Asymptomatic Urinary Tract Infection\", Journal of Orthopaedic Surgery (2015)", "Research Paper, \"Arthroscopic Excision of Subacromial Osteochondroma Causing Impingement of Shoulder in a Patient with Diaphyseal Achalasia\", Journal of Clinical Orthopaedics & Trauma (2013)"],
+    memberships: [
+      "Indian Orthopaedic Association (IOA)",
+      "Indian Arthroscopy Society (IAS)",
+      "International Society for Knowledge for Surgeons on Arthroscopy & Arthroplasty (ISKSAA)",
+      "Jammu & Kashmir Orthopaedic Association (JKOA)",
+      "Indian Medical Association (IMA)",
+    ],
+    specialityInterests: [
+      "Knee Replacement Surgery",
+      "Hip Replacement Surgery",
+      "Shoulder Replacement Surgery",
+      "Arthroscopic Knee Surgery",
+      "Arthroscopic Shoulder Surgery",
+      "Sports Injury Management",
+      "ACL & Ligament Reconstruction",
+      "Meniscus Repair",
+      "Rotator Cuff Repair",
+      "Joint Preservation Surgery",
+      "Corrective Osteotomy & Cartilage Repair",
+      "Revision Joint Replacement Surgery",
+      "Complex Trauma & Fracture Management",
+    ],
+    publications: [
+      "Research Paper, \"Long Head of Biceps (LHB) as a Protector of Rotator Cuff Repair - A New Technique\", Indian Arthroscopic Society Newsletter (2022)",
+      "Research Paper, \"Concomitant Multiligamentous Knee Injury and Patellar Tendon Tear - A Rare Injury Pattern\", Journal of Arthroscopy and Joint Surgery (2018)",
+      "Research Paper, \"Analgesic Effect of Intra-articular Ropivacaine - Morphine Combination in Anterior Cruciate Ligament Reconstruction Patients on Postoperative Pain: A Randomized Control Trial\", International Journal of Orthopaedic Sciences (2017)",
+      "Research Paper, \"Mucoid Degeneration of Anterior Cruciate Ligament - Management and Functional Outcome of 18 Cases\", International Journal of Current Research (2016)",
+      "Research Paper, \"Total Knee Arthroplasty in Women with Asymptomatic Urinary Tract Infection\", Journal of Orthopaedic Surgery (2015)",
+      "Research Paper, \"Arthroscopic Excision of Subacromial Osteochondroma Causing Impingement of Shoulder in a Patient with Diaphyseal Achalasia\", Journal of Clinical Orthopaedics & Trauma (2013)",
+    ],
     procedures: [],
   },
   {
@@ -1380,21 +1589,49 @@ export const DOCTORS: Doctor[] = [
     shortName: 'Dr. Banta',
     registration: null,
     gender: null,
-    quals: ["Fellowship (Spine) \u2013 Indian Spinal Injury Centre, Delhi (2019)", "Fellowship (Spine) \u2013 Park Institute of Neurosciences, Kolkata (2018)", "FNB (Spine Surgery) \u2013 Park Institute of Neurosciences, Kolkata (2016)", "DNB (Orthopaedics) \u2013 National Board of Examination, Delhi (2014)", "MS (Orthopaedics) \u2013 Byramjee Jeejeebhoy Medical College (BJMC), Ahmedabad (2011)", "MBBS \u2013 Byramjee Jeejeebhoy Medical College (BJMC), Ahmedabad (2005)"],
-    highlights: ["Clinical Focus: Surgery Prevention Therapies in Spine Surgery (nerve blocks & other pain management therapies), Kyphoplasty & Vertebroplasty, Endoscopic Spine Surgery", "Recipient of prestigious national/international clinical awards and recognitions"],
-    experience: ["Dr Aditya Banta is currently working at Max Healthcare", "Consultant \u2013 Spine Surgery, Indus Group of Hospitals, Mohali (2021 - 2025)", "Consultant \u2013 Spine Surgery, Shalby Hospital, Mohali (2018 - 2021)", "Senior Resident \u2013 Government Medical College & Hospital, Chandigarh (2015 - 2016)", "Senior Resident \u2013 Indira Gandhi Medical College & Hospital, Shimla (2014)"],
-    treatments: ["knee-replacement", "hip-replacement"],
-    bio: ["Dr Aditya Banta is a senior specialist in Orthopaedics currently serving as Senior Consultant \u2013 Orthopeadic and Spine Surgery at Max Super Speciality Hospital, Mohali.", "With over dedicated years of clinical excellence, Dr. Banta provides comprehensive advanced clinical care, accurate diagnostic evaluation, and modern surgical techniques."],
-    awards: ["Awarded VTI Gold Medal, Association of Spine Surgeons of India, for exceptional work in improving spine surgery training, ASSICON (2019)", "Awarded the VTI Gold Medal, Association of Spine Surgeons of India, for working on medicolegal aspects of spine surgery, ASSICON (2024)"],
-    memberships: ["Association of Spine Surgeons of India", "AO Spine", "National Academy of Medical Sciences"],
-    specialityInterests: ["Surgery Prevention Therapies in Spine Surgery (nerve blocks & other pain management therapies)", "Kyphoplasty & Vertebroplasty", "Endoscopic Spine Surgery", "Minimally Invasive Spine Surgery", "Complex Spinal Surgery Including Revision Spine Surgery", "Scoliosis Correction Surgeries", "Spinal Infections, Trauma & Tumors"],
+    quals: [
+      "Fellowship (Spine) – Indian Spinal Injury Centre, Delhi (2019)",
+      "Fellowship (Spine) – Park Institute of Neurosciences, Kolkata (2018)",
+      "FNB (Spine Surgery) – Park Institute of Neurosciences, Kolkata (2016)",
+      "DNB (Orthopaedics) – National Board of Examination, Delhi (2014)",
+      "MS (Orthopaedics) – Byramjee Jeejeebhoy Medical College (BJMC), Ahmedabad (2011)",
+      "MBBS – Byramjee Jeejeebhoy Medical College (BJMC), Ahmedabad (2005)",
+    ],
+    highlights: [],
+    experience: [
+      "Dr Aditya Banta is currently working at Max Healthcare",
+      "Consultant – Spine Surgery, Indus Group of Hospitals, Mohali (2021 - 2025)",
+      "Consultant – Spine Surgery, Shalby Hospital, Mohali (2018 - 2021)",
+      "Senior Resident – Government Medical College & Hospital, Chandigarh (2015 - 2016)",
+      "Senior Resident – Indira Gandhi Medical College & Hospital, Shimla (2014)",
+    ],
+    treatments: [],
+    bio: [],
+    awards: [
+      "Awarded VTI Gold Medal, Association of Spine Surgeons of India, for exceptional work in improving spine surgery training, ASSICON (2019)",
+      "Awarded the VTI Gold Medal, Association of Spine Surgeons of India, for working on medicolegal aspects of spine surgery, ASSICON (2024)",
+    ],
+    memberships: [
+      "Association of Spine Surgeons of India",
+      "AO Spine",
+      "National Academy of Medical Sciences",
+    ],
+    specialityInterests: [
+      "Surgery Prevention Therapies in Spine Surgery (nerve blocks & other pain management therapies)",
+      "Kyphoplasty & Vertebroplasty",
+      "Endoscopic Spine Surgery",
+      "Minimally Invasive Spine Surgery",
+      "Complex Spinal Surgery Including Revision Spine Surgery",
+      "Scoliosis Correction Surgeries",
+      "Spinal Infections, Trauma & Tumors",
+    ],
     publications: [],
-    procedures: ["Cervical Radiculopathy", "ensuring comprehensive care for patients"],
+    procedures: [],
   },
   {
     slug: 'dr-vivek-bansal',
     name: 'Dr. Vivek Bansal',
-    role: 'Consultant - Shoulder and Knee Sports Injury (Orthopaedics)​',
+    role: 'Consultant - Shoulder and Knee Sports Injury (Orthopaedics)',
     specialty: 'Orthopaedics',
     department: 'Orthopaedics & Joint Replacement',
     group: 'ortho',
@@ -1407,14 +1644,42 @@ export const DOCTORS: Doctor[] = [
     shortName: 'Dr. Bansal',
     registration: null,
     gender: null,
-    quals: ["MBBS from DMC, Ludhiana (2008)", "MS Orthopedics from GMC, Amritsar (2014)", "MRCS from Edinburgh, UK (2019)"],
-    highlights: ["Clinical Focus: Shoulder & Knee Key Hole Surgery, Shoulder Rotator Cuff Surgery, Shoulder Dislocation Surgery", "Recipient of prestigious national/international clinical awards and recognitions"],
-    experience: ["Dr. Vivek Bansal is currently working at Max Healthcare", "Orthopedics Surgeon & Registrar at PGIMS, Rohtak (2014-2015)", "Orthopedics Surgeon & Registrar at MAMC, New Delhi (2015-2018)", "Attending Consultant in the department of Orthopedics at Max Hospital, Patparganj, New Delhi (2018-2019)", "Specialist Orthopedics at ESI Hospital, Okhla, New Delhi (2019)"],
-    treatments: ["knee-replacement", "hip-replacement"],
-    bio: ["Dr. Vivek Bansal is a senior specialist in Orthopaedics currently serving as Consultant - Shoulder and Knee Sports Injury (Orthopaedics)\u200b at Max Super Speciality Hospital, Mohali.", "With over dedicated years of clinical excellence, Dr. Bansal provides comprehensive advanced clinical care, accurate diagnostic evaluation, and modern surgical techniques."],
-    awards: ["Participated in organization of NAZIACON, Amritsar in 2014", "Actively participated in Polio Elimination Programme organized by Govt of India", "Best paper presentation ISKSAA 2016"],
-    memberships: ["Indian Orthopaedic Association (IOA)", "ISKSAA", "Delhi Orthopaedic Association (DOA)"],
-    specialityInterests: ["Shoulder & Knee Key Hole Surgery", "Shoulder Rotator Cuff Surgery", "Shoulder Dislocation Surgery", "Reverse Shoulder Replacement", "ACL/PCL/MCL/LCL Reconstruction", "Knee Ligament Surgery", "Knee Cartilage Reconstruction", "Adult Joint Reconstruction", "Patellar Instability"],
+    quals: [
+      "MBBS from DMC, Ludhiana (2008)",
+      "MS Orthopedics from GMC, Amritsar (2014)",
+      "MRCS from Edinburgh, UK (2019)",
+    ],
+    highlights: [],
+    experience: [
+      "Dr. Vivek Bansal is currently working at Max Healthcare",
+      "Orthopedics Surgeon & Registrar at PGIMS, Rohtak (2014-2015)",
+      "Orthopedics Surgeon & Registrar at MAMC, New Delhi (2015-2018)",
+      "Attending Consultant in the department of Orthopedics at Max Hospital, Patparganj, New Delhi (2018-2019)",
+      "Specialist Orthopedics at ESI Hospital, Okhla, New Delhi (2019)",
+    ],
+    treatments: [],
+    bio: [],
+    awards: [
+      "Participated in organization of NAZIACON, Amritsar in 2014",
+      "Actively participated in Polio Elimination Programme organized by Govt of India",
+      "Best paper presentation ISKSAA 2016",
+    ],
+    memberships: [
+      "Indian Orthopaedic Association (IOA)",
+      "ISKSAA",
+      "Delhi Orthopaedic Association (DOA)",
+    ],
+    specialityInterests: [
+      "Shoulder & Knee Key Hole Surgery",
+      "Shoulder Rotator Cuff Surgery",
+      "Shoulder Dislocation Surgery",
+      "Reverse Shoulder Replacement",
+      "ACL/PCL/MCL/LCL Reconstruction",
+      "Knee Ligament Surgery",
+      "Knee Cartilage Reconstruction",
+      "Adult Joint Reconstruction",
+      "Patellar Instability",
+    ],
     publications: [],
     procedures: [],
   },
@@ -1434,15 +1699,38 @@ export const DOCTORS: Doctor[] = [
     shortName: 'Dr. Jindal',
     registration: null,
     gender: null,
-    quals: ["Fellowship (AO Trauma) \u2013 Massachusetts General & Brigham and Women\u2019s Hospital, Boston (2024)", "Fellowship (Hand & Upper Limb) \u2013 Wrightington, United Kingdom (2023)", "MS (Orthopaedics) \u2013 PGIMER, Chandigarh (2017)", "MBBS \u2013 Government Medical College & Hospital, Chandigarh (2013)"],
-    highlights: ["Clinical Focus: Complex Trauma, Joint Replacement", "Recipient of prestigious national/international clinical awards and recognitions"],
-    experience: ["Dr Karan Jindal is currently working at Max Healthcare.", "Assistant Professor \u2013 Orthopaedics, AIMS, Mohali (2022 - 2025)", "Senior Research Associate \u2013 Orthopaedics, PGIMER, Chandigarh (2021)", "Senior Resident \u2013 Orthopaedics, PGIMER, Chandigarh (2017 - 2020)"],
-    treatments: ["knee-replacement", "hip-replacement"],
-    bio: ["Dr Karan Jindal is a senior specialist in Orthopaedics currently serving as Consultant \u2013 Orthopaedics at Max Super Speciality Hospital, Mohali.", "With over dedicated years of clinical excellence, Dr. Jindal provides comprehensive advanced clinical care, accurate diagnostic evaluation, and modern surgical techniques."],
-    awards: ["Complex Trauma", "Joint Replacement", "Sports Injuries"],
-    memberships: ["Indian Orthopaedic Association (IOA)", "Indian Arthroplasty Association (IAA)", "AO Trauma (AO Foundation)"],
-    specialityInterests: ["Complex Trauma", "Joint Replacement"],
-    publications: ["More than 35 publications in national and international indexed journals"],
+    quals: [
+      "Fellowship (AO Trauma) – Massachusetts General & Brigham and Women’s Hospital, Boston (2024)",
+      "Fellowship (Hand & Upper Limb) – Wrightington, United Kingdom (2023)",
+      "MS (Orthopaedics) – PGIMER, Chandigarh (2017)",
+      "MBBS – Government Medical College & Hospital, Chandigarh (2013)",
+    ],
+    highlights: [],
+    experience: [
+      "Dr Karan Jindal is currently working at Max Healthcare.",
+      "Assistant Professor – Orthopaedics, AIMS, Mohali (2022 - 2025)",
+      "Senior Research Associate – Orthopaedics, PGIMER, Chandigarh (2021)",
+      "Senior Resident – Orthopaedics, PGIMER, Chandigarh (2017 - 2020)",
+    ],
+    treatments: [],
+    bio: [],
+    awards: [
+      "Complex Trauma",
+      "Joint Replacement",
+      "Sports Injuries",
+    ],
+    memberships: [
+      "Indian Orthopaedic Association (IOA)",
+      "Indian Arthroplasty Association (IAA)",
+      "AO Trauma (AO Foundation)",
+    ],
+    specialityInterests: [
+      "Complex Trauma",
+      "Joint Replacement",
+    ],
+    publications: [
+      "More than 35 publications in national and international indexed journals",
+    ],
     procedures: [],
   },
   {
@@ -1462,10 +1750,10 @@ export const DOCTORS: Doctor[] = [
     registration: null,
     gender: null,
     quals: ["B.D.S Dentistry Government Dental College And Hospital, Patiala ( 1997 \u2013 2002 )", "M.D.S Dentistry (Periodontics And Implantology) Rajiv Gandhi University of Health Sciences ( 2005 \u2013 2008 )", "Examination for Recognition and Licensing Australian Dental Council (ADC) Australia ( 2004 )"],
-    highlights: ["Over 18+ of specialized clinical practice in Dental Care", "Clinical Focus: Oral Implantogy (Full Mouth Implant Rehabilitation), Hospital Based Dental Care- Dental Management Of Patients With Complicated, Medical Problems", "Recipient of prestigious national/international clinical awards and recognitions"],
+    highlights: [],
     experience: ["Dr. Gaurav Malik is currently working at Max Healthcare", "Director & Head, Department of Dentistry Max Super Specialty Hospital, Mohali | Max Hospital Oct 2015 \u2013 Present", "Head & Senior Consultant, Dentistry Max Super Specialty Hospital, Mohali | Max Hospital Sep 2011 \u2013 Oct 2015", "Dentist (M.D.S) Working As Senior Resident Government Medical College And Hospital, Chandigarh Aug 2008 \u2013 Aug 2011"],
-    treatments: ["dental-implants", "all-on-4"],
-    bio: ["Dr. Gaurav Malik is a senior specialist in Dental Care currently serving as Director And Head Department Of Dentistry at Max Super Speciality Hospital, Mohali.", "With over 18+ years of clinical excellence, Dr. Malik provides comprehensive advanced clinical care, accurate diagnostic evaluation, and modern surgical techniques."],
+    treatments: [],
+    bio: [],
     awards: ["COMMADORE J K GUPTA PERIO AWARD Best National Case Report", "INTERNATIONAL COLLEGE OF DENTIST Gold Award", "Implantology Course Including Surgical And Prosthetic Training With Multiple Implant Systems - 1 Year Mukha Bangalore-2004", "Advanced Prosthetics Including Implant Prosthodontics &Amp; Crown And Bridge.", "Certified With DIGITAL SMILE DESIGN From Dr. Christian Coachman", "Certification On \u201cAll On 4\u201d \u2013 Prof. Paulo Malo", "Diploma From Miami Medical And Research Institute , Lisbon Portugal", "Certification In Advanced Implantology And Physiological Prosthetics From Germany", "Mastership In Implantology From Dace(new York University)", "Fellowship From International Academy Of Oral Implantology", "Trained With ITI Curriculum From University Of Hong Kong", "He Is Chief Mentor - Course Director And Faculty Of Recognized Courses In Dental Implantology Under Mime (Max Institute Of Medical Excellence) Since 2014 Keynote Speaker At Various National And International Forums"],
     memberships: ["IDA \u2013 LIFE MEMBER OF INDIAN DENTAL ASSOCIATION", "DCI \u2013 DENTAL COUNCIL OF INDIA", "FELLOW INTERNATIONAL ACADEMY OF ORAL IMPLANTOLOGY", "MEMBER INTERNATIONAL TEAM OF IMPLANTOLOGISTS", "MEMBER INDIAN PERIODONTIC SOCIETY", "MEMBER IMPLANT STUDY GROUP", "MEMBER DENTAL ACADEMY OF CLINICAL EXCELLENCE"],
     specialityInterests: ["Oral Implantogy (Full Mouth Implant Rehabilitation)", "Hospital Based Dental Care- Dental Management Of Patients With Complicated", "Medical Problems", "Dental Solutions - All Specialty Based Dental Treatments", "Dental Visage \u2013 DSD (Digital Smile Designing)", "Treating Gum And Bone Diseases (Surgical Techniques Including Bone And Soft Tissue Grafting Along With Gingival Esthetics)", "Dental Lasers/Rotary Endodontics And Prosthodontics", "Dental Care For Elderly/Special Need/ Differently Abled Patient Group"],
@@ -1489,10 +1777,10 @@ export const DOCTORS: Doctor[] = [
     registration: null,
     gender: null,
     quals: ["M.Ch (Plastic Surgery), Dayanand Medical College and Hospital (DMCH), Ludhiana", "MS (Surgery), Government Medical College (GMC), Amritsar", "MBBS, Christian Medical College (CMC), Ludhiana"],
-    highlights: ["Over 12+ of specialized clinical practice in Cosmetic & Plastic Surgery", "Clinical Focus: Aesthetic And Reconstructive Surgery"],
-    experience: ["Dr. Rishi Dhawan is currently working at Max Healthcare"],
-    treatments: ["rhinoplasty", "cosmetic-surgery"],
-    bio: ["Dr. Rishi Dhawan is a senior specialist in Cosmetic & Plastic Surgery currently serving as Associate Director - Plastic Surgery at Max Super Speciality Hospital, Mohali.", "With over 12+ years of clinical excellence, Dr. Dhawan provides comprehensive advanced clinical care, accurate diagnostic evaluation, and modern surgical techniques."],
+    highlights: [],
+    experience: ["Dr. Rishi Dhawan is currently working at Max Healthcare", "M.Ch (Plastic Surgery), Dayanand Medical College and Hospital (DMCH), Ludhiana", "MS (Surgery), Government Medical College (GMC), Amritsar", "MBBS, Christian Medical College (CMC), Ludhiana"],
+    treatments: [],
+    bio: [],
     awards: [],
     memberships: [],
     specialityInterests: ["Aesthetic And Reconstructive Surgery"],
@@ -1516,10 +1804,10 @@ export const DOCTORS: Doctor[] = [
     registration: null,
     gender: null,
     quals: ["Fellow of International Medical Sciences Academy 2009", "Laparoscopy training course - Nowrosjee Wadia Maternity Hospital, Mumbai", "MD: PGIMER, Chandigarh", "DGO: Christian Medical College, Ludhiana", "MBBS: Christian Medical College, Ludhiana"],
-    highlights: ["Over 33+ of specialized clinical practice in Fertility & IVF", "Clinical Focus: High-risk pregnancy, Vaginal Cyst, Normal assisted deliveries", "Recipient of prestigious national/international clinical awards and recognitions"],
+    highlights: [],
     experience: ["Dr. Kamna Nagpal is currently working at Max Healthcare", "Worked as Director and Chief Obstetrician & Gynaecologist in Hope Clinic & Maternity Centre Pvt Ltd since 1994", "Worked as Consultant in Ferozepur Mission Hospital"],
-    treatments: ["ivf", "icsi"],
-    bio: ["Dr. Kamna Nagpal is a senior specialist in Fertility & IVF currently serving as Director - Obstetrics & Gyanecology at Max Super Speciality Hospital, Mohali.", "With over 33+ years of clinical excellence, Dr. Nagpal provides comprehensive advanced clinical care, accurate diagnostic evaluation, and modern surgical techniques."],
+    treatments: [],
+    bio: [],
     awards: ["Participated in a postgraduate course covering high-risk pregnancy and completed the examination by the American College of Obstetrics and Gynaecologists", "Organizing secretary IMA North India Regional Women Doctors Conference March 2005", "IMA Kanak Goel award 2005 for commendable work in family planning/community health/child welfare", "Hon. Joint Secretary IMA Chandigarh (2014-15)", "Hon. Finance Secretary IMA Chandigarh (2015-17)"],
     memberships: ["Member: Obstetric & Gynaecological Society of Northern India", "Member: Indian Association of Gynaecological Endoscopists", "Member: Indian Medical Association", "Member: Indian Menopause Society", "Member: Gynecological Endocrinology Society of India", "Member: Federation of Obstetrics and Gynaecological Society of India"],
     specialityInterests: ["High-risk pregnancy", "Vaginal Cyst", "Normal assisted deliveries", "High-risk deliveries & painless deliveries", "Caesarean sections", "Hysterectomy: open and laparoscopic, vaginal hysterectomy, non-descent hysterectomy", "Infertility investigation and management", "Family planning clinic", "Abortions with pills and suction curettage", "Hysteroscopy and laparoscopic surgery (diagnostic and therapeutic e.g. Ectopic pregnancy, ovarian cyst, Fibroids, Endometriosis)", "Menopausal clinic", "All gynaecological surgeries", "Hymen repair", "Adolescent health care"],
@@ -1543,21 +1831,25 @@ export const DOCTORS: Doctor[] = [
     registration: null,
     gender: null,
     quals: ["Fellow (Obstetrics and Gynaecology), Ninewells Hospital, Dundee, UK", "MD (Obstetrics and Gynaecology), Government Medical College, Gurunanak Dev University, Amritsar ((2000-2003))", "MBBS, Manipal Academy of Higher Education (MAHE), Manipal (1993-1998)"],
-    highlights: ["Over 28+ of specialized clinical practice in Fertility & IVF", "Clinical Focus: High-Risk Pregnancy Cases, Painless Normal Delivery, Cesarean Sections", "Recipient of prestigious national/international clinical awards and recognitions"],
+    highlights: ["28+ years of experience in Infertility & IVF", "National Faculty of Ethicon Institute of Scientific Education (EISE)", "Pioneer in Advanced Laparoscopy in Gynaecology, with expertise in removing huge fibroids and tumours by keyhole surgery", "Started the Fibroid Clinic and Ambulatory Gynae Clinic at Max Hospital Mohali"],
     experience: ["Dr. Seema Wadhwa is currently working at Max Healthcare", "Associate Director (Gynaecology), Max Hospital, Mohali, (2013-Present)", "Senior Consultant Gynaecologist, Fortis Hospital, Mohali (2009-2013)", "Senior Consultant, SGHS hospital Sohana (2004-2009)", "Residency in Hinduja Hospital, Mumbai"],
-    treatments: ["ivf", "icsi"],
-    bio: ["Dr. Seema Wadhwa is a very senior and renowned Gynaecologist of the region with an overall experience of 25 years in the field. She is a National Faculty of Ethicon Institute of Scientific Education (EISE), actively involved ...;"],
+    treatments: [],
+    bio: [
+      "Dr. Seema Wadhwa is a very senior and renowned Gynaecologist of the region with an overall experience of 25 years in the field. She is a National Faculty of Ethicon Institute of Scientific Education (EISE), actively involved in training doctors in Advanced Laparoscopy and conducting Live Operative Surgical Workshops.",
+      "Dr. Wadhwa pioneers in Advanced Laparoscopy In Gynaecology with expertise in removing huge Fibroids and Tumours by keyhole surgery.",
+      "She has also started dedicated Clinics - Fibroid Clinic & Ambulatory Gynae Clinic at Max Hospital Mohali, which are successfully running."
+    ],
     awards: ["Senior Citizen's Award for \u2018Best Gynaecologist of the Region\u2019", "Pioneers in Healthcare Award by Times of India presented by Bollywood Celebrity Dharmendra", "Women's Achiever Award by Mayor of Chandigarh (2017)", "Awarded for Contribution in Women's Health by Dainik Bhaskar in 2022 & 2023 on the occasion of International Women's Day."],
     memberships: ["Life Member - Indian Association of Gynaecological Endoscopists (IAGE)", "Federation of Obstetric & Gynaecological Societies of India (FOGSI)", "Indian Menopause Society (IMS)", "National Association for Reproductive and Child Health of India (NARCHI)", "Chandigarh Obstetrics & Gynaecological Society (COGS)"],
     specialityInterests: ["High-Risk Pregnancy Cases", "Painless Normal Delivery", "Cesarean Sections", "Recurrent Abortion", "D&C/Medical Termination of Pregnancy", "Mirena/IUCD/Copper T Insertion", "Ectopic Pregnancy", "Laparoscopic Tubal Ligation", "All Hysteroscopy Procedures", "Prolapse Surgery", "Laparoscopic removal of large and small Fibroids, Uterus and Ovarian Cysts and also Early Stage Uterine/Cancer Cervix.", "Robotic Assisted Gynae Surgeries"],
     publications: ["Role of Antiphospholipid Antibodies in PIH and its Significance on Pregnancy Outcome \u2013 XVIIIth Asia & Oceanic Congress of Obs & Gynae, Bangalore, India (September 2002)", "Antiphospholipid Antibody levels in Pregnancy with Preeclampsia-Eclampsia - 6th World Congress & XIV Indian Conference on Reproductive and Child Health Care, India (September 2002)", "Role of Antiphospholipid Antibodies in Pregnancy Induced Hypertension - 46th All India Congress of Obstetrics and Gynaecology (AICOG), Bangalore India (2003)", "Role of Antiphospholipid Antibodies in Pregnancy Induced Hypertension - AOGP Zonal Conference & Federation Obstetrics & Gynaecological Societies India (FOGSI), Jalandhar Society"],
-    procedures: ["Gynecologic Oncology Treatment", "Pelvic (Uterine) Prolapse", "ensuring comprehensive care for patients"],
+    procedures: ["Gynecologic Oncology Treatment", "Pelvic (Uterine) Prolapse"],
   },
   {
     slug: 'dr-pragya-goel',
     name: 'Dr Pragya Goel',
     role: 'Director – Obstetrics & Gynaecology',
-    specialty: 'Fertility & IVF',
+    specialty: 'Obstetrics And Gynaecology',
     department: 'Obstetrics And Gynaecology',
     group: 'fertility',
     groupLabel: 'Fertility, IVF & Gynaecology',
@@ -1570,10 +1862,10 @@ export const DOCTORS: Doctor[] = [
     registration: null,
     gender: null,
     quals: ["MS (Obstetrics & Gynaecology) \uff0d Indira Gandhi Medical College, Shimla (2007)", "MBBS \uff0d Indira Gandhi Medical College, Shimla (2001)"],
-    highlights: ["Over 23+ of specialized clinical practice in Fertility & IVF", "Clinical Focus: Infertility & IVF Management, High-Risk Pregnancy & Safe Motherhood, Normal & Assisted Vaginal Deliveries"],
+    highlights: ["23+ years of experience in Obstetrics & Gynaecology", "Clinical Focus: Infertility & IVF Management, High-Risk Pregnancy & Safe Motherhood, Normal & Assisted Vaginal Deliveries"],
     experience: ["Dr Pragya Goel is currently working at Max Healthcare.", "Senior Consultant \uff0d Obstetrics & Gynaecology, Cloudnine Hospital, Chandigarh (2021 - 2026)", "Senior Consultant \uff0d Obstetrics & Gynaecology, Grecian Hospital, Mohali (2019 - 2021)", "Consultant \uff0d Obstetrics & Gynaecology, Sohana Hospital, Sector 77, Mohali (2016 - 2019)", "Consultant \uff0d Obstetrics & Gynaecology, Grecian Hospital, Mohali (2012 - 2015)", "Senior Registrar \uff0d Obstetrics & Gynaecology, Apollo Hospital, Delhi (2011 - 2012)", "Senior Resident \uff0d Obstetrics & Gynaecology, Government Medical College and Hospital, Sector 32, Chandigarh (2008 - 2011)", "Senior Resident \uff0d Obstetrics & Gynaecology, Pandit Bhagwat Dayal Sharma Postgraduate Institute of Medical Sciences, Rohtak (2007 - 2008)"],
-    treatments: ["ivf", "icsi"],
-    bio: ["Dr Pragya Goel is a senior specialist in Fertility & IVF currently serving as Director \u2013 Obstetrics & Gynaecology at Max Super Speciality Hospital, Mohali.", "With over 23+ years of clinical excellence, Dr. Goel provides comprehensive advanced clinical care, accurate diagnostic evaluation, and modern surgical techniques."],
+    treatments: [],
+    bio: [],
     awards: [],
     memberships: ["Indian Medical Association (IMA)", "Association of Obstetricians & Gynaecologists of Delhi (AOGD)", "Federation of Obstetricians & Gynaecological Societies of India (FOGSI)"],
     specialityInterests: ["Infertility & IVF Management", "High-Risk Pregnancy & Safe Motherhood", "Normal & Assisted Vaginal Deliveries", "Reproductive Medicine", "Antenatal & Comprehensive Maternity Care", "Hysteroscopy & Minimally Invasive Gynaecology", "Gynaecological Oncology", "Robotic Gynaecological Surgery"],
@@ -1597,15 +1889,19 @@ export const DOCTORS: Doctor[] = [
     registration: null,
     gender: null,
     quals: ["MBBS \u2013 Nagpur University, Nagpur (2001)", "DNB \u2013 Obstetrics & Gynecology, National Board of Education, New Delhi (2008)", "Advanced Training in Gynaecologic Cancer Surgeries, Tata Memorial Hospital, Mumbai"],
-    highlights: ["Over 23+ of specialized clinical practice in Fertility & IVF", "Clinical Focus: Fibroids, Ovarian cysts, Endometriosis"],
+    highlights: ["23+ years of experience in Infertility & IVF, Obstetrics And Gynaecology", "Trained Robotic Surgeon and Advanced Laparoscopic Surgeon", "Recognized expert in managing high-risk pregnancies", "Associated with Max Hospital, Mohali since 2011", "Clinical Focus: Fibroids, Ovarian cysts, Endometriosis"],
     experience: ["Dr. Shaveta Gupta is currently working at Max Healthcare", "Assistant Consultant \u2013 Obstetrics and Gynecology, Medanta \u2013 The Medicity, Gurgaon", "Assistant Consultant \u2013 Obstetrics and Gynecology, Max Hospital, Gurgaon & Pitampura, New Delhi", "Senior Resident \u2013 Obstetrics and Gynecology, Deen Dayal Upadhyay Hospital, New Delhi"],
-    treatments: ["ivf", "icsi"],
-    bio: ["Dr. Shaveta Gupta is a highly respected Obstetrician and Gynecologist with over 24 years of rich clinical experience in women\u2019s health. She is a trained Robotic Surgeon and Advanced Laparoscopic Surgeon, and a recognized ex...;"],
+    treatments: [],
+    bio: [
+      "Dr. Shaveta Gupta is a highly respected Obstetrician and Gynecologist with over 24 years of rich clinical experience in women\u2019s health. She is a trained Robotic Surgeon and Advanced Laparoscopic Surgeon, and a recognized expert in managing high-risk pregnancies.",
+      "She has been associated with Max Hospital, Mohali since 2011, where she is widely appreciated for her clinical excellence and patient-centric approach.",
+      "Dr. Gupta is known for her excellent surgical skills, highly skilled hands in complex surgeries, and her calm, polite, and approachable nature. She believes in listening patiently to her patients, understanding their concerns, and offering evidence-based, compassionate care."
+    ],
     awards: [],
     memberships: ["Federation of Obstetric and Gynaecological Society of India (FOGSI)", "Indian Association of Gynaecological Endoscopists (IAGE)", "Indian Menopause Society (IMS)", "Indian Medical Association (IMA)", "Chandigarh Obstetrics and Gynaecological Society", "Mohali Obstetrics and Gynaecological Society"],
     specialityInterests: ["Fibroids", "Ovarian cysts", "Endometriosis", "High-risk pregnancy management", "Gynecological cancers \u2013 uterine, ovarian, and cervical cancers", "Infertility management", "Ectopic pregnancy", "Prolapse uterus", "All advanced gynecological and minimally invasive surgeries"],
     publications: ["A study of the incidence of Genital Tuberculosis in Infertility"],
-    procedures: ["Gynecologic Oncology Treatment", "Pelvic (Uterine) Prolapse", "Intramural Fibroids", "ensuring comprehensive care for patients"],
+    procedures: ["Gynecologic Oncology Treatment", "Pelvic (Uterine) Prolapse", "Intramural Fibroids"],
   },
   {
     slug: 'dr-gursimran-dhaliwal',
@@ -1624,10 +1920,10 @@ export const DOCTORS: Doctor[] = [
     registration: null,
     gender: null,
     quals: ["Diploma (Advanced Urogynecology & Gynae-Oncology) \u2013 The Kiel School of Endoscopy, Germany (2018)", "Diploma (Advanced Operative Laparoscopy) \u2013 AIIMS, Delhi (2014)", "Diploma (Reproductive Medicine) \u2013 Center of Assisted Reproductive Care (CARE), Singapore (2011)", "MS (Obstetrics & Gynaecology) \u2013 University of Mumbai (2011)", "MBBS \u2013 Shri Guru Ram Dass"],
-    highlights: ["Clinical Focus: IVF, ICSI, IUI, Egg & Embryo Freezing, Recurrent Miscarriage, Unexplained Infertility, PCOS, Endometriosis, Male Infertility (Azoospermia, Low Motility/Morphology)", "Recipient of prestigious national/international clinical awards and recognitions"],
+    highlights: ["Clinical Focus: IVF, ICSI, IUI, Egg & Embryo Freezing, Recurrent Miscarriage, Unexplained Infertility, PCOS, Endometriosis, Male Infertility (Azoospermia, Low Motility/Morphology)", "Honoured for Best Patient Care Services in IVF \u2013 North Region, India in National IVF Summit Awards 2025", "Founder of the region\u2019s first NABH accredited IVF centre"],
     experience: ["Dr Gursimran Dhaliwal is currently working at Max Healthcare.", "Dr. Gursimran Dhaliwal is currently working at Max Healthcare", "Clinical Director & Founder \u2013 Simran IVF Fertility & IVF Centres, Amritsar & Chandigarh (2016 - Present)", "Program Head & Senior Consultant \u2013 Infertility & IVF, Livasa Hospital, Mohali (2023 - 2024)", "Chief Consultant \u2013 Infertility & IVF, Sohana Hospital, Mohali (2022)", "Senior Consultant \u2013 Laparoscopic Gynaecology, Fortis Escorts Hospital, Amritsar (2014 - 2021)", "Assistant Professor \u2013 Obstetrics & Gynaecology, SGRD Institute of Medical Sciences & Research, Amritsar (2011 - 2014)"],
     treatments: ["ivf", "icsi"],
-    bio: ["Dr Gursimran Dhaliwal is a senior specialist in Fertility & IVF currently serving as Senior Consultant \u2013 IVF & Laparoscopic Gynaecology at Max Super Speciality Hospital, Mohali.", "With over dedicated years of clinical excellence, Dr. Dhaliwal provides comprehensive advanced clinical care, accurate diagnostic evaluation, and modern surgical techniques."],
+    bio: [],
     awards: ["Honoured for Best Patient Care Services in IVF \u2013 North Region, India in National IVF Summit Awards 2025", "Founder of the region\u2019s first NABH accredited IVF centre", "Founder of the region's first government-recognised surrogacy centre", "Gold Medalist, MS, Mumbai University", "Gold Medalist, MBBS, Shri Guru Ram Dass Institute of Medical Sciences & Research, Amritsar"],
     memberships: ["Indian Association of Gynaecological Endoscopists (IAGE)", "The Federation of Obstetric & Gynaecological Societies of India (FOGSI)", "International College of Surgeons (ICS-IS)", "Indian Fertility Society (IFS)"],
     specialityInterests: ["IVF, ICSI, IUI, Egg & Embryo Freezing", "Recurrent Miscarriage, Unexplained Infertility, PCOS, Endometriosis", "Male Infertility (Azoospermia, Low Motility/Morphology)", "Advanced Laparoscopic & Hysteroscopic Surgeries", "Fertility Preservation, Donor & Surrogacy Programs", "High-Risk Pregnancy, Painless Normal Delivery, C-Sections", "Contraceptive Procedures: Mirena, IUCD, Tubal Ligation", "Ectopic Pregnancy, Prolapse Surgery", "Removal of Fibroids, Ovarian Cysts, Early Uterine/Cervical Cancers"],
@@ -1642,7 +1938,7 @@ export const DOCTORS: Doctor[] = [
     department: 'Eye Care / Ophthalmology',
     group: 'eye',
     groupLabel: 'Ophthalmology & Eye Care',
-    years: null,
+    years: '25',
     img: '/images/doctors/dr-prof-harpreet-kapoor.jpg',
     initials: 'PK',
     hospital: 'max-super-speciality-mohali',
@@ -1650,22 +1946,23 @@ export const DOCTORS: Doctor[] = [
     shortName: 'Dr. Kapoor',
     registration: null,
     gender: null,
-    quals: ["Faculty for workshops on Faculty Development Programs for Christian Medical College Ludhiana (CMCL) - Foundation for Advancement of International Medical Education and Research (FAIMER), Regional Institute Fellowship Program", "Foundation for Advancement of International Medical Education and Research (FAIMER) Fellowship, Philadelphia, USA", "MS Ophthalmology, Christian Medical College Ludhiana (CMCL), India", "MBBS, Christian Medical College Ludhiana (CMCL), India"],
-    highlights: ["Clinical Focus: Cataract Surgery - Phacoemulsification & Small Incision Sutureless Cataract Surgery (SICS), Glaucoma, Ocular Surface Disorders"],
-    experience: ["Dr. Prof. Harpreet Kapoor is currently working at Max Healthcare", "25 years of experience in Ophthalmology", "Eye Care Advisor (South Asia Region), Christian Blind Mission (CBM) International, Bensheim, Germany", "Accredited Examiner for Undergraduate & Postgraduate Training in Ophthalmology (MS & DNB Programs)", "Course Director & Faculty - Workshops on Inclusive Eyecare", "Course Director & Faculty - Workshops on Project Cycle Management", "Professor & Head of Ophthalmology, Christian Medical College Ludhiana (CMCL), India", "Visiting Scholar, Flinders Medical Centre, Adelaide, Australia", "Faculty for workshops on Faculty Development Programs of Medical Council of India (MCI) Regional Centre"],
-    treatments: ["cataract-surgery", "lasik"],
-    bio: ["Dr. Prof. Harpreet Kapoor is a senior specialist in Eye Care currently serving as Consultant \u2013 Ophthalmology at Max Super Speciality Hospital, Mohali.", "With over dedicated years of clinical excellence, Dr. Kapoor provides comprehensive advanced clinical care, accurate diagnostic evaluation, and modern surgical techniques."],
+    quals: ["Foundation for Advancement of International Medical Education and Research (FAIMER) Fellowship, Philadelphia, USA", "MS Ophthalmology, Christian Medical College Ludhiana (CMCL), India", "MBBS, Christian Medical College Ludhiana (CMCL), India"],
+    highlights: ["25 years of experience in Ophthalmology", "Clinical Focus: Cataract Surgery - Phacoemulsification & Small Incision Sutureless Cataract Surgery (SICS), Glaucoma, Ocular Surface Disorders"],
+    experience: ["Dr. Prof. Harpreet Kapoor is currently working at Max Healthcare", "25 years of experience in Ophthalmology", "Eye Care Advisor (South Asia Region), Christian Blind Mission (CBM) International, Bensheim, Germany", "Accredited Examiner for Undergraduate & Postgraduate Training in Ophthalmology (MS & DNB Programs)", "Course Director & Faculty - Workshops on Inclusive Eyecare", "Course Director & Faculty - Workshops on Project Cycle Management", "Professor & Head of Ophthalmology, Christian Medical College Ludhiana (CMCL), India", "Visiting Scholar, Flinders Medical Centre, Adelaide, Australia", "Faculty for workshops on Faculty Development Programs for Christian Medical College Ludhiana (CMCL) - Foundation for Advancement of International Medical Education and Research (FAIMER), Regional Institute Fellowship Program", "Faculty for workshops on Faculty Development Programs of Medical Council of India (MCI) Regional Centre"],
+    treatments: ["cataract-surgery"],
+    bio: [],
     awards: [],
     memberships: ["Core Member, Program Evaluation Advisory Group, Foundation for Advancement of International Medical Education and Research (FAIMER), Philadelphia"],
     specialityInterests: ["Cataract Surgery - Phacoemulsification & Small Incision Sutureless Cataract Surgery (SICS)", "Glaucoma", "Ocular Surface Disorders", "Socket Reconstruction", "Retinopathy of Prematurity (ROP"],
     publications: ["Reviewer for several International and National Ophthalmology Journals", "Reviewer for International Journals of Medical Education", "Several publications in reputed International & National Journals", "Session Chair, Moderator & Speaker at National & International Conferences"],
     procedures: [],
   },
+
   {
     slug: 'dr-ramandeep-kaur',
     name: 'Dr Ramandeep Kaur',
     role: 'Consultant – Ophthalmology',
-    specialty: 'Eye Care',
+    specialty: 'Eye Care / Ophthalmology',
     department: 'Eye Care / Ophthalmology',
     group: 'eye',
     groupLabel: 'Ophthalmology & Eye Care',
@@ -1677,16 +1974,53 @@ export const DOCTORS: Doctor[] = [
     shortName: 'Dr. Kaur',
     registration: null,
     gender: null,
-    quals: ["Fellowship (Cornea and Microsurgery) \u2013 Aravind Eye Hospital, Coimbatore (2020)", "Fellowship (Ophthalmology) \u2013 Regional Institute of Ophthalmology, Sitapur, UP (2018)", "MS \u2013 Ophthalmology, Government Medical College, Amritsar (2016)", "MBBS \u2013 Government Medical College, Amritsar (2011)"],
-    highlights: ["Clinical Focus: Phacoemulsification & SICS Cataract Surgery, Cornea and Ocular Surface Conditions Including Keratoconus, Corneal Ulcer, OSSN (Ocular Surface Squamous Neoplasia), Pterygium, Chemical Injuries, Penetrating & Lamellar Keratoplasty, Glaucoma"],
-    experience: ["Dr Ramandeep Kaur is currently working at Max Healthcare", "Senior Resident \u2013 Ophthalmology, Gian Sagar Medical College & Hospital, Rajpura (2023 - 2025)", "Consultant \u2013 Ophthalmology, Dev Eye Clinic, Ambala (2022 - 2023)", "Consultant \u2013 Ophthalmology, Om Prakash Eye Hospital, Amritsar (2021 - 2022)", "Fellow \u2013 Ophthalmology, Aarvind Eye Hospital, Coimbatore, Tamil Nadu (2019 - 2021)", "Consultant \u2013 Ophthalmology, Guru Ka Langar Eye Hospital, Chandigarh (2018 - 2019)", "Consultant \u2013 Ophthalmology, Hans Eye Foundation, Haridwar (2017 - 2018)"],
-    treatments: ["cataract-surgery", "lasik"],
-    bio: ["Dr Ramandeep Kaur is a senior specialist in Eye Care currently serving as Consultant \u2013 Ophthalmology at Max Super Speciality Hospital, Mohali.", "With over dedicated years of clinical excellence, Dr. Kaur provides comprehensive advanced clinical care, accurate diagnostic evaluation, and modern surgical techniques."],
+
+    quals: [
+      'Fellowship (Cornea and Microsurgery) – Aravind Eye Hospital, Coimbatore (2020)',
+      'Fellowship (Ophthalmology) – Regional Institute of Ophthalmology, Sitapur, UP (2018)',
+      'MS – Ophthalmology, Government Medical College, Amritsar (2016)',
+      'MBBS – Government Medical College, Amritsar (2011)'
+    ],
+
+    highlights: [],
+
+    experience: [
+      'Dr Ramandeep Kaur is currently working at Max Healthcare',
+      'Senior Resident – Ophthalmology, Gian Sagar Medical College & Hospital, Rajpura (2023 - 2025)',
+      'Consultant – Ophthalmology, Dev Eye Clinic, Ambala (2022 - 2023)',
+      'Consultant – Ophthalmology, Om Prakash Eye Hospital, Amritsar (2021 - 2022)',
+      'Fellow – Ophthalmology, Aarvind Eye Hospital, Coimbatore, Tamil Nadu (2019 - 2021)',
+      'Consultant – Ophthalmology, Guru Ka Langar Eye Hospital, Chandigarh (2018 - 2019)',
+      'Consultant – Ophthalmology, Hans Eye Foundation, Haridwar (2017 - 2018)'
+    ],
+
+    treatments: [
+      'myopia',
+      'dry-eye'
+    ],
+
+    bio: [],
+
     awards: [],
+
     memberships: [],
-    specialityInterests: ["Phacoemulsification & SICS Cataract Surgery", "Cornea and Ocular Surface Conditions Including Keratoconus, Corneal Ulcer, OSSN (Ocular Surface Squamous Neoplasia), Pterygium, Chemical Injuries, Penetrating & Lamellar Keratoplasty", "Glaucoma", "Diabetic Retinopathy"],
-    publications: ["\u201cWith POAG or ocular hypertension\u201d in IOSAR Journal of Dental and Medicine Sciences, Vol 15, Issue 9, September (2016)", "\u201cTo study the comparison of efficacy and side effect profile of bimatoprost 0.03% vs fixed combination timolol 0.5% and dorzolamide 2% in patients with POAG or ocular hypertension\u201d in Indian Journal of Clinical and Experimental Ophthalmology, Vol 2, Issue 3, July (2016)"],
-    procedures: ["Myopia (Nearsightedness)", "Dry Eye", "ensuring comprehensive care for patients"],
+
+    specialityInterests: [
+      'Phacoemulsification & SICS Cataract Surgery',
+      'Cornea and Ocular Surface Conditions Including Keratoconus, Corneal Ulcer, OSSN (Ocular Surface Squamous Neoplasia), Pterygium, Chemical Injuries, Penetrating & Lamellar Keratoplasty',
+      'Glaucoma',
+      'Diabetic Retinopathy'
+    ],
+
+    publications: [
+      '“With POAG or ocular hypertension” in IOSAR Journal of Dental and Medicine Sciences, Vol 15, Issue 9, September (2016)',
+      '“To study the comparison of efficacy and side effect profile of bimatoprost 0.03% vs fixed combination timolol 0.5% and dorzolamide 2% in patients with POAG or ocular hypertension” in Indian Journal of Clinical and Experimental Ophthalmology, Vol 2, Issue 3, July (2016)'
+    ],
+
+    procedures: [
+      'Myopia (Nearsightedness)',
+      'Dry Eye'
+    ]
   },
   {
     slug: 'dr-shashi-jindal',
@@ -1704,14 +2038,33 @@ export const DOCTORS: Doctor[] = [
     shortName: 'Dr. Jindal',
     registration: null,
     gender: null,
-    quals: ["MBBS : 1986", "MS : 1989", "M.Ch (CTVS) : 1994"],
-    highlights: ["Over 32+ of specialized clinical practice in Cardiac Sciences", "Clinical Focus: Reading, Geopolitics", "Recipient of prestigious national/international clinical awards and recognitions"],
-    experience: ["Dr. Shashi Jindal is currently working at Max Healthcare", "27 years of experience post M.Ch CTVS", "100% beating heart coronary bypass surgery. Total Arterial Bypass Surgery on beating heart (special expertise)", "Valvular replacement surgery (total spectrum). Valvular repair (severe degenerative regurgitant valves)", "Adult congenital cardiac surgery (ASD, VSD, TOF, PAPVC, Canal defects)", "Aortic aneurysms and dissection. (Bentall, arch replacement, frozen elephant trunk)", "Peripheral vascular Surgery. (Complete spectrum)"],
-    treatments: ["coronary-angioplasty"],
-    bio: ["Dr. Shashi Jindal is a senior specialist in Cardiac Sciences currently serving as Senior Director & HOD, CTVS at Max Super Speciality Hospital, Mohali.", "With over 32+ years of clinical excellence, Dr. Jindal provides comprehensive advanced clinical care, accurate diagnostic evaluation, and modern surgical techniques."],
-    awards: ["Total Arterial Surgery & Heart Failure Surgery"],
-    memberships: ["Member of Indian Association of Cardiothoracic Surgeons"],
-    specialityInterests: ["Reading", "Geopolitics"],
+    quals: [
+      "MBBS : 1986",
+      "MS : 1989",
+      "M.Ch (CTVS) : 1994"
+    ],
+    highlights: [],
+    experience: [
+      "Dr. Shashi Jindal is currently working at Max Healthcare",
+      "27 years of experience post M.Ch CTVS",
+      "100% beating heart coronary bypass surgery. Total Arterial Bypass Surgery on beating heart (special expertise)",
+      "Valvular replacement surgery (total spectrum). Valvular repair (severe degenerative regurgitant valves)",
+      "Adult congenital cardiac surgery (ASD, VSD, TOF, PAPVC, Canal defects)",
+      "Aortic aneurysms and dissection. (Bentall, arch replacement, frozen elephant trunk)",
+      "Peripheral vascular Surgery. (Complete spectrum)"
+    ],
+    treatments: [],
+    bio: [],
+    awards: [
+      "Total Arterial Surgery & Heart Failure Surgery"
+    ],
+    memberships: [
+      "Member of Indian Association of Cardiothoracic Surgeons"
+    ],
+    specialityInterests: [
+      "Reading",
+      "Geopolitics"
+    ],
     publications: [],
     procedures: [],
   },
@@ -1734,14 +2087,15 @@ export const DOCTORS: Doctor[] = [
     quals: ["MBBS (1992-1996)", "MD Medicine ( 2000-2002)", "DM Cardiology (2004-2006)"],
     highlights: ["Over 22+ of specialized clinical practice in Cardiac Sciences", "Clinical Focus: Radial Coronary Interventions, Complex Coronary Intervention, Device Implantation : Pacemakers CRT/ CR TD's/ ICD's etc", "Recipient of prestigious national/international clinical awards and recognitions"],
     experience: ["Dr. Kapil K Chattree is currently working at Max Healthcare", "18 years of experience"],
-    treatments: ["coronary-angioplasty"],
+    treatments: [],
     bio: ["Dr. Kapil K Chattree is a senior specialist in Cardiac Sciences currently serving as Director - Cardiac Sciences - Cardiology at Max Super Speciality Hospital, Mohali.", "With over 22+ years of clinical excellence, Dr. Chattree provides comprehensive advanced clinical care, accurate diagnostic evaluation, and modern surgical techniques."],
     awards: ["More than 40 National & International publications.", "Joint Organizing Secretary of National Heart Failure Summit, Chd. (1st, 2nd & 3rd Editions)", "Co-Course Director for live workship & Symposium on International Cardiology (Coronary &", "Cardiovascular Tract), Chd. (2014)", "Reviewer for radial coronary intervention for ease submissions to Indian Heart Journal", "Part of OASIS-5 , OASIS-6 of BI-RELY trials as study coordinator and investigator."],
     memberships: ["CSI (Cardiology Society of India)"],
     specialityInterests: ["Radial Coronary Interventions", "Complex Coronary Intervention", "Device Implantation : Pacemakers CRT/ CR TD's/ ICD's etc", "Structural Heart Disease- TAVI etc", "Peripheral Interventions"],
     publications: [],
-    procedures: ["Restrictive Cardiomyopathy (RCM)", "ensuring comprehensive care for patients"],
+    procedures: ["Restrictive Cardiomyopathy (RCM)"],
   },
+
   {
     slug: 'dr-gagandip-singh',
     name: 'Dr. Gagandip Singh',
@@ -1757,23 +2111,25 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Singh',
     registration: null,
-    gender: null,
+    gender: 'Male',
     quals: ["MBBS", "MD InternalMedicine", "DMCardiology"],
-    highlights: ["Over 22+ of specialized clinical practice in Cardiac Sciences", "Clinical Focus: Coronary intervention including angiography,angioplastics, complex coronary, Peripheral angiography &angioplastics, Intervention in structural heart disease", "Recipient of prestigious national/international clinical awards and recognitions"],
+    highlights: [],
     experience: ["Dr. Gagandip Singh is currently working at Max Healthcare", "10 years of experience"],
-    treatments: ["coronary-angioplasty"],
-    bio: ["Dr. Gagandip Singh is a senior specialist in Cardiac Sciences currently serving as Associate Director - Cardiac Sciences - Cardiology at Max Super Speciality Hospital, Mohali.", "With over 22+ years of clinical excellence, Dr. Singh provides comprehensive advanced clinical care, accurate diagnostic evaluation, and modern surgical techniques."],
+    treatments: [],
+    bio: [],
     awards: ["Hasmany articles and publications in the field of core cardiology", "Hasbeen part of many research progamme", "Hasbeen a presenter and faculty in many national and international conferences"],
     memberships: ["CSI"],
     specialityInterests: ["Coronary intervention including angiography,angioplastics, complex coronary", "Peripheral angiography &angioplastics", "Intervention in structural heart disease", "Balloonvalvotomics/ TAVR/ ASD & PDA devices", "Pacemakers/ ARED/ CRT"],
     publications: [],
     procedures: [],
   },
+
+
   {
     slug: 'dr-dheeraj-dumir',
     name: 'Dr. Dheeraj Dumir',
     role: 'Senior Director',
-    specialty: 'Cardiac Sciences',
+    specialty: 'Pain Management, Cardiac Anesthesia',
     department: 'Pain Management, Cardiac Anesthesia',
     group: 'cardiac',
     groupLabel: 'Cardiology & Cardiac Surgery',
@@ -1784,23 +2140,25 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Dumir',
     registration: null,
-    gender: null,
+    gender: 'Male',
     quals: ["Comprehensive Trauma Life Support (CTLS) Courses - International Trauma Anesthesia and Critical Care Society (ITACCS) from Postgraduate Institute of Medical Education and Research (PGIMER), Chandigarh", "Fellowship in Cardiology (F. Card) Society for Advanced Studies in Medical Sciences, New Delhi", "MBBS, BJ Medical College, Pune"],
-    highlights: ["Over 21+ of specialized clinical practice in Cardiac Sciences", "Clinical Focus: Pain Management"],
+    highlights: [],
     experience: ["Dr. Dheeraj Dumir is currently working at Max Healthcare", "Incharge Cardiac Critical Care, Alchemist Hospital, Panckula", "Incharge Cardiac Critical Care, Fortis Hospital Mohali"],
-    treatments: ["coronary-angioplasty"],
-    bio: ["Dr. Dheeraj Dumir is a senior specialist in Cardiac Sciences currently serving as Senior Director at Max Super Speciality Hospital, Mohali.", "With over 21+ years of clinical excellence, Dr. Dumir provides comprehensive advanced clinical care, accurate diagnostic evaluation, and modern surgical techniques."],
+    treatments: ["complex-regional-pain-syndrome"],
+    bio: [],
     awards: [],
     memberships: [],
     specialityInterests: ["Pain Management"],
-    publications: ["Study of the Prevalence, Pattern, Risk Factors and Outcome of Infections in Intensive Care Unit - TakoTsubo Cardiomyopathy - Broken Heart Syndrome - Poster Presentation, 13th International Conference on Emergency Medicine \u2013 ICEM 2010, Singapore"],
-    procedures: ["Complex Regional Pain Syndrome (CPRS)", "ensuring comprehensive care for patients"],
+    publications: ["Study of the Prevalence, Pattern, Risk Factors and Outcome of Infections in Intensive Care Unit - TakoTsubo Cardiomyopathy - Broken Heart Syndrome - Poster Presentation, 13th International Conference on Emergency Medicine – ICEM 2010, Singapore"],
+    procedures: ["Complex Regional Pain Syndrome (CPRS)"],
   },
+
+
   {
     slug: 'dr-rakesh-sharma',
     name: 'Dr Rakesh Sharma',
     role: 'Principal Consultant – Cardiology',
-    specialty: 'Cardiac Sciences',
+    specialty: 'Cardiology',
     department: 'Cardiology',
     group: 'cardiac',
     groupLabel: 'Cardiology & Cardiac Surgery',
@@ -1811,18 +2169,20 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Sharma',
     registration: null,
-    gender: null,
-    quals: ["DM (Cardiology) \u2013 Post Graduate Institute of Medical Education & Research, Chandigarh (2017)", "MD (Medicine) \u2013 Post Graduate Institute of Medical Education & Research, Chandigarh (2013)"],
-    highlights: ["Over 11+ of specialized clinical practice in Cardiac Sciences", "Clinical Focus: Primary Angioplasty, Complex & Non-complex Angioplasty, Rotational Atherectomy, Intravascular Lithotripsy, Intravascular Imaging \u2013 IVVS/OCT"],
-    experience: ["Dr Rakesh Sharma is currently working at Max Healthcare", "Associate Director \u2013 Cardiology, Livasa Hospital, Mohali (2023 - 2025)", "Senior Consultant \u2013 Cardiology, Livasa Hospital, Mohali (2021 - 23)", "Consultant \u2013 Cardiology, Livasa Hospital, Mohali (2017 - 2020)"],
-    treatments: ["coronary-angioplasty"],
-    bio: ["Dr Rakesh Sharma is a senior specialist in Cardiac Sciences currently serving as Principal Consultant \u2013 Cardiology at Max Super Speciality Hospital, Mohali.", "With over 11+ years of clinical excellence, Dr. Sharma provides comprehensive advanced clinical care, accurate diagnostic evaluation, and modern surgical techniques."],
+    gender: 'Male',
+    quals: ["DM (Cardiology) – Post Graduate Institute of Medical Education & Research, Chandigarh (2017)", "MD (Medicine) – Post Graduate Institute of Medical Education & Research, Chandigarh (2013)"],
+    highlights: [],
+    experience: ["Dr Rakesh Sharma is currently working at Max Healthcare", "Associate Director – Cardiology, Livasa Hospital, Mohali (2023 - 2025)", "Senior Consultant – Cardiology, Livasa Hospital, Mohali (2021 - 23)", "Consultant – Cardiology, Livasa Hospital, Mohali (2017 - 2020)"],
+    treatments: [],
+    bio: [],
     awards: [],
     memberships: [],
-    specialityInterests: ["Primary Angioplasty", "Complex & Non-complex Angioplasty, Rotational Atherectomy, Intravascular Lithotripsy", "Intravascular Imaging \u2013 IVVS/OCT", "Cardiac Devices \u2013 Automatic Implantable Cardioverter Defibrillator, Cardiac Resynchronization Therapy with a Pacemaker & Cardiac Resynchronization Therapy with a Defibrillator.", "Transcatheter Aortic Valve Replacement (TAVR)", "Peripheral Interventions"],
+    specialityInterests: ["Primary Angioplasty", "Complex & Non-complex Angioplasty, Rotational Atherectomy, Intravascular Lithotripsy", "Intravascular Imaging – IVVS/OCT", "Cardiac Devices – Automatic Implantable Cardioverter Defibrillator, Cardiac Resynchronization Therapy with a Pacemaker & Cardiac Resynchronization Therapy with a Defibrillator.", "Transcatheter Aortic Valve Replacement (TAVR)", "Peripheral Interventions"],
     publications: ["Khanal S, Sharma R, Budakoty S. \"Rare case of massive pericardial effusion secondary to primary hypoparathyroidism.\", Indian Heart Journal (2017)", "Sharma YP, Krishnappa D, Kanabar K, Sharma R. \"Clinical characteristics and outcome in patients with a delayed presentation after STelevation myocardial infarction and complicated by cardiogenic shock\", Indian Heart Journal (2019)", "Sharma YP, Kasinadhuni G, Prashar NK, Sharma R, Krishnappa D, Kanabar K. \"Prognostic role of procalcitonin in STelevation myocardial infarction complicated by cardiogenic shock\", Asian Cardiovasc Thorac Ann. (2012)"],
     procedures: [],
   },
+
+
   {
     slug: 'dr-sudheer-saxena',
     name: 'Dr. Sudheer Saxena',
@@ -1838,18 +2198,19 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Saxena',
     registration: null,
-    gender: null,
+    gender: 'Male',
     quals: ["DM (Cardiology), Postgraduate Institute of Medical Education and Research (PGIMER), Chandigarh", "MD (Internal Medicine), Sawai Man Singh (SMS) Medical College, Jaipur", "MBBS, Sawai Man Singh (SMS) Medical College, Jaipur"],
-    highlights: ["Clinical Focus: Cardiac Sciences, Cardiology"],
+    highlights: [],
     experience: ["Dr. Sudheer Saxena is currently working at Max Healthcare", "Consultant Cardiologist, Medicity Hospital and Kamineni Hospitals, Hyderabad", "Assistant Professor (Cardiology), Postgraduate Institute of Medical Education and Research (PGIMER), Chandigarh", "Senior Registrar, Postgraduate Institute of Medical Education and Research (PGIMER), Chandigarh"],
-    treatments: ["coronary-angioplasty"],
-    bio: ["Dr. Sudheer Saxena is a senior specialist in Cardiac Sciences currently serving as Senior Director & Head of Department Cardiology at Max Super Speciality Hospital, Mohali.", "With over dedicated years of clinical excellence, Dr. Saxena provides comprehensive advanced clinical care, accurate diagnostic evaluation, and modern surgical techniques."],
+    treatments: [],
+    bio: [],
     awards: [],
     memberships: [],
     specialityInterests: ["Cardiac Sciences", "Cardiology"],
     publications: ["Drug eluting Cypher Stent Implantation for reduction of restenosis in high-risk group-initial experience", "Comparison of outcomes of GP llb/llla inhibitor", "Tirofiban v/s ABciximab during high-risk Non-ST-Elevation Myocardial Infarction (NSTEMI), Angioplasties", "Comparison of Paclitaxel eluting TAXUS stent v/s Sirolimus eluting CYPHER stent for Proximal Lad Lesions - a single centre experience", "Effect of Nifedipine on Diastolic Dysfunction in Hypertensive adults, University of Rajasthan, India - A thesis for partial fulfilment for MD (Internal Medicine)", "Involved in Longitudinal Field Study of Prevalence and Prevention of Acute Rheumatic Fever and Rheumatic Heart Disease in a rural community in North India"],
-    procedures: ["Cardiac Arrhythmia", "Heart Attack (Myocardial Infarction) Treatment", "Hypertension (High Blood Pressure) Treatment", "Stress Management", "Tachycardia", "ensuring comprehensive care for patients"],
+    procedures: ["Cardiac Arrhythmia", "Heart Attack (Myocardial Infarction) Treatment", "Hypertension (High Blood Pressure) Treatment", "Stress Management", "Tachycardia"],
   },
+
   {
     slug: 'dr-anumeet-bagga',
     name: 'Dr Anumeet Bagga',
@@ -2158,29 +2519,29 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Bali',
     quals: [
-          "MD (Medicine) - Gold Medalist, PGIMER Chandigarh",
-          "DM (Cardiology) - PGIMER Chandigarh",
-          "Fellow of the American College of Cardiology (FACC)",
-          "Fellow of the Society for Cardiovascular Angiography and Interventions (FSCAI)"
+      "MD (Medicine) - Gold Medalist, PGIMER Chandigarh",
+      "DM (Cardiology) - PGIMER Chandigarh",
+      "Fellow of the American College of Cardiology (FACC)",
+      "Fellow of the Society for Cardiovascular Angiography and Interventions (FSCAI)"
     ],
     highlights: [
-          "Over 38 years of experience in clinical and interventional cardiology",
-          "Pioneered Primary Angioplasty for acute heart attacks in Northern India",
-          "Performed more than 20,000 coronary interventions as chief operator",
-          "Expert in CRT-D, biventricular pacemakers, and ICD device implantations",
-          "Specialist in TAVI/TAVR, carotid stenting, and endovascular repair of aortic aneurysms"
+      "Over 38 years of experience in clinical and interventional cardiology",
+      "Pioneered Primary Angioplasty for acute heart attacks in Northern India",
+      "Performed more than 20,000 coronary interventions as chief operator",
+      "Expert in CRT-D, biventricular pacemakers, and ICD device implantations",
+      "Specialist in TAVI/TAVR, carotid stenting, and endovascular repair of aortic aneurysms"
     ],
     experience: [
-          "Former Additional Professor of Cardiology, PGIMER Chandigarh",
-          "Former Director of Cardiology, Fortis Hospitals, Mohali",
-          "Former Chairman of Cardiac Sciences, Paras Healthcare",
-          "Chairman of Cardiac Sciences, Livasa Hospitals"
+      "Former Additional Professor of Cardiology, PGIMER Chandigarh",
+      "Former Director of Cardiology, Fortis Hospitals, Mohali",
+      "Former Chairman of Cardiac Sciences, Paras Healthcare",
+      "Chairman of Cardiac Sciences, Livasa Hospitals"
     ],
     treatments: [],
     bio: [
-          "Dr. Harinder K. Bali is one of India's most distinguished interventional cardiologists with over 38 years of clinical leadership. He introduced Primary Angioplasty for the emergency management of heart attacks in northern India and has performed over 20,000 coronary interventions as primary operator.",
-          "A former Additional Professor at PGIMER Chandigarh, Dr. Bali is internationally recognized for complex coronary artery interventions, biventricular pacemakers (CRT-P/CRT-D), TAVI/TAVR, endovascular stent grafting for aortic aneurysms, and carotid artery stenting.",
-          "For international patients seeking cardiac treatment, Dr. Bali conducts detailed pre-arrival reviews of angiograms and echocardiograms, structuring individualized procedural and recovery pathways."
+      "Dr. Harinder K. Bali is one of India's most distinguished interventional cardiologists with over 38 years of clinical leadership. He introduced Primary Angioplasty for the emergency management of heart attacks in northern India and has performed over 20,000 coronary interventions as primary operator.",
+      "A former Additional Professor at PGIMER Chandigarh, Dr. Bali is internationally recognized for complex coronary artery interventions, biventricular pacemakers (CRT-P/CRT-D), TAVI/TAVR, endovascular stent grafting for aortic aneurysms, and carotid artery stenting.",
+      "For international patients seeking cardiac treatment, Dr. Bali conducts detailed pre-arrival reviews of angiograms and echocardiograms, structuring individualized procedural and recovery pathways."
     ],
   },
   {
@@ -2198,29 +2559,29 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Kaul',
     quals: [
-          "MBBS - Government Medical College, Jammu",
-          "MD (Internal Medicine) - PGIMER, Chandigarh",
-          "DM (Cardiology) - AIIMS, New Delhi",
-          "Fellow of the Cardiological Society of India (FCSI)"
+      "MBBS - Government Medical College, Jammu",
+      "MD (Internal Medicine) - PGIMER, Chandigarh",
+      "DM (Cardiology) - AIIMS, New Delhi",
+      "Fellow of the Cardiological Society of India (FCSI)"
     ],
     highlights: [
-          "Over 25 years of advanced practice in interventional cardiology",
-          "Alumnus of AIIMS New Delhi and PGIMER Chandigarh",
-          "Specialist in primary angioplasty, multi-vessel PCI, and complex bifurcation lesions",
-          "Extensive expertise in pacemaker, ICD, and CRT implantation",
-          "Pioneer in structural heart procedures including TAVR and ASD/PDA closures"
+      "Over 25 years of advanced practice in interventional cardiology",
+      "Alumnus of AIIMS New Delhi and PGIMER Chandigarh",
+      "Specialist in primary angioplasty, multi-vessel PCI, and complex bifurcation lesions",
+      "Extensive expertise in pacemaker, ICD, and CRT implantation",
+      "Pioneer in structural heart procedures including TAVR and ASD/PDA closures"
     ],
     experience: [
-          "Director - Cardiology, Shalby Hospital, Mohali",
-          "Director - Cardiology, Paras Hospital, Panchkula",
-          "Senior Consultant & Head of Cardiology, Alchemist Hospital, Panchkula",
-          "Senior Consultant & Interventional Cardiologist, Silver Oaks Cardiac Centre"
+      "Director - Cardiology, Shalby Hospital, Mohali",
+      "Director - Cardiology, Paras Hospital, Panchkula",
+      "Senior Consultant & Head of Cardiology, Alchemist Hospital, Panchkula",
+      "Senior Consultant & Interventional Cardiologist, Silver Oaks Cardiac Centre"
     ],
     treatments: [],
     bio: [
-          "Dr. Arvind Kaul brings more than 25 years of comprehensive cardiology expertise, having received his super-specialty DM training at the prestigious All India Institute of Medical Sciences (AIIMS), New Delhi.",
-          "He specializes in high-risk complex coronary interventions, emergency primary angioplasties, cardiac pacing, and structural heart repairs. His patient-first philosophy ensures overseas visitors receive clear, evidence-based recommendations and minimally invasive treatment options.",
-          "His international patient protocols include complete cardiac workups, telemedicine pre-evaluations, and post-procedural tele-monitoring after return to their home country."
+      "Dr. Arvind Kaul brings more than 25 years of comprehensive cardiology expertise, having received his super-specialty DM training at the prestigious All India Institute of Medical Sciences (AIIMS), New Delhi.",
+      "He specializes in high-risk complex coronary interventions, emergency primary angioplasties, cardiac pacing, and structural heart repairs. His patient-first philosophy ensures overseas visitors receive clear, evidence-based recommendations and minimally invasive treatment options.",
+      "His international patient protocols include complete cardiac workups, telemedicine pre-evaluations, and post-procedural tele-monitoring after return to their home country."
     ],
   },
   {
@@ -2238,29 +2599,29 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Singla',
     quals: [
-          "MBBS",
-          "MS (General Surgery)",
-          "M.Ch. (Cardiothoracic and Vascular Surgery)",
-          "Fellowship in Robotic and Minimally Invasive Cardiac Surgery (MICS)"
+      "MBBS",
+      "MS (General Surgery)",
+      "M.Ch. (Cardiothoracic and Vascular Surgery)",
+      "Fellowship in Robotic and Minimally Invasive Cardiac Surgery (MICS)"
     ],
     highlights: [
-          "Over 12 years of specialized surgical practice in cardiac and vascular care",
-          "Fellowship-trained in robotic and minimally invasive cardiac surgery",
-          "Specialist in keyhole beating heart bypass surgery (OPCABG)",
-          "Expert in minimally invasive heart valve repair and replacement",
-          "Advanced thoracic resections and peripheral vascular bypass reconstructions"
+      "Over 12 years of specialized surgical practice in cardiac and vascular care",
+      "Fellowship-trained in robotic and minimally invasive cardiac surgery",
+      "Specialist in keyhole beating heart bypass surgery (OPCABG)",
+      "Expert in minimally invasive heart valve repair and replacement",
+      "Advanced thoracic resections and peripheral vascular bypass reconstructions"
     ],
     experience: [
-          "Consultant CTVS, Ojas Hospital, Panchkula",
-          "Associate Consultant in Robotic & MICS Program, Apollo Hospitals, Bangalore",
-          "Consultant CTVS, Shalby Hospital & Grecian Hospital, Mohali",
-          "Associate Consultant, Metromas Hospital, Jaipur"
+      "Consultant CTVS, Ojas Hospital, Panchkula",
+      "Associate Consultant in Robotic & MICS Program, Apollo Hospitals, Bangalore",
+      "Consultant CTVS, Shalby Hospital & Grecian Hospital, Mohali",
+      "Associate Consultant, Metromas Hospital, Jaipur"
     ],
     treatments: [],
     bio: [
-          "Dr. Ishant Singla is an accomplished cardiothoracic and vascular surgeon with dedicated sub-specialization in robotic and minimally invasive cardiac procedures.",
-          "He specializes in keyhole beating-heart coronary artery bypass grafting, minimally invasive aortic and mitral valve surgeries, and peripheral vascular salvage, allowing patients to recover with smaller incisions and significantly less blood loss.",
-          "He works closely with overseas patients to evaluate surgical fitness prior to travel and orchestrates coordinated in-hospital and post-discharge recuperation."
+      "Dr. Ishant Singla is an accomplished cardiothoracic and vascular surgeon with dedicated sub-specialization in robotic and minimally invasive cardiac procedures.",
+      "He specializes in keyhole beating-heart coronary artery bypass grafting, minimally invasive aortic and mitral valve surgeries, and peripheral vascular salvage, allowing patients to recover with smaller incisions and significantly less blood loss.",
+      "He works closely with overseas patients to evaluate surgical fitness prior to travel and orchestrates coordinated in-hospital and post-discharge recuperation."
     ],
   },
   {
@@ -2278,28 +2639,28 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Kaushal',
     quals: [
-          "MBBS - Maulana Azad Medical College, New Delhi",
-          "MD (Medicine) - Maulana Azad Medical College, New Delhi",
-          "DM (Nephrology) - Sanjay Gandhi PGI (SGPGI), Lucknow",
-          "Fellow of the Indian Society of Nephrology (FISN)"
+      "MBBS - Maulana Azad Medical College, New Delhi",
+      "MD (Medicine) - Maulana Azad Medical College, New Delhi",
+      "DM (Nephrology) - Sanjay Gandhi PGI (SGPGI), Lucknow",
+      "Fellow of the Indian Society of Nephrology (FISN)"
     ],
     highlights: [
-          "Over two decades of clinical leadership in nephrology and renal transplantation",
-          "Supervised more than 800 successful kidney transplants and 100,000+ dialysis sessions",
-          "Pioneered ABO-incompatible kidney transplantation protocols in the region",
-          "Established one of Northern India's largest modern dialysis and renal intensive care units",
-          "Expert in continuous renal replacement therapy (CRRT) and slow low-efficiency dialysis (SLED)"
+      "Over two decades of clinical leadership in nephrology and renal transplantation",
+      "Supervised more than 800 successful kidney transplants and 100,000+ dialysis sessions",
+      "Pioneered ABO-incompatible kidney transplantation protocols in the region",
+      "Established one of Northern India's largest modern dialysis and renal intensive care units",
+      "Expert in continuous renal replacement therapy (CRRT) and slow low-efficiency dialysis (SLED)"
     ],
     experience: [
-          "Senior Director, Nephrology & Renal Transplant, Livasa Hospital, Mohali",
-          "Pioneered establishment of advanced nephrology and dialysis centers across Punjab",
-          "Lead Transplant Nephrologist for domestic and international recipient-donor programs"
+      "Senior Director, Nephrology & Renal Transplant, Livasa Hospital, Mohali",
+      "Pioneered establishment of advanced nephrology and dialysis centers across Punjab",
+      "Lead Transplant Nephrologist for domestic and international recipient-donor programs"
     ],
     treatments: [],
     bio: [
-          "Dr. Raka Kaushal is a celebrated nephrologist with over 20 years of clinical mastery, trained at Maulana Azad Medical College and Sanjay Gandhi Postgraduate Institute of Medical Sciences (SGPGI).",
-          "She has overseen nearly 800 successful kidney transplants and over 100,000 dialysis treatments. Dr. Kaushal is one of the few nephrologists in India to implement successful ABO-incompatible kidney transplant programs, offering hope to patients without matched donors.",
-          "Her comprehensive care covers advanced chronic kidney disease (CKD), glomerulonephritis management, peritoneal dialysis, and post-transplant immunosuppression optimization."
+      "Dr. Raka Kaushal is a celebrated nephrologist with over 20 years of clinical mastery, trained at Maulana Azad Medical College and Sanjay Gandhi Postgraduate Institute of Medical Sciences (SGPGI).",
+      "She has overseen nearly 800 successful kidney transplants and over 100,000 dialysis treatments. Dr. Kaushal is one of the few nephrologists in India to implement successful ABO-incompatible kidney transplant programs, offering hope to patients without matched donors.",
+      "Her comprehensive care covers advanced chronic kidney disease (CKD), glomerulonephritis management, peritoneal dialysis, and post-transplant immunosuppression optimization."
     ],
   },
   {
@@ -2317,28 +2678,28 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Saggar',
     quals: [
-          "MBBS - Maulana Azad Medical College, New Delhi",
-          "MS (General Surgery) - Safdarjung Hospital, New Delhi",
-          "M.Ch. (Neurosurgery) - PGIMER, Chandigarh",
-          "Fellowship in Minimally Invasive Spine Surgery & Neuro-Endoscopy"
+      "MBBS - Maulana Azad Medical College, New Delhi",
+      "MS (General Surgery) - Safdarjung Hospital, New Delhi",
+      "M.Ch. (Neurosurgery) - PGIMER, Chandigarh",
+      "Fellowship in Minimally Invasive Spine Surgery & Neuro-Endoscopy"
     ],
     highlights: [
-          "Director of Neuro & Spine Surgery with over 20 years of surgical experience",
-          "Trained at India's top medical institutes: Maulana Azad, Safdarjung, and PGIMER Chandigarh",
-          "More than 5,000 successful brain, cranial, and spinal surgeries performed",
-          "Specialist in endoscopic spine surgery, microscopic discectomies, and spinal fusion",
-          "Expert in awake craniotomy, complex brain tumor resections, and skull-base neurosurgery"
+      "Director of Neuro & Spine Surgery with over 20 years of surgical experience",
+      "Trained at India's top medical institutes: Maulana Azad, Safdarjung, and PGIMER Chandigarh",
+      "More than 5,000 successful brain, cranial, and spinal surgeries performed",
+      "Specialist in endoscopic spine surgery, microscopic discectomies, and spinal fusion",
+      "Expert in awake craniotomy, complex brain tumor resections, and skull-base neurosurgery"
     ],
     experience: [
-          "Director - Neuro & Spine Surgery, Livasa Hospital, Mohali",
-          "Former Senior Consultant Neurosurgeon at Fortis Hospital and Max Healthcare",
-          "Senior surgical faculty and mentor in minimally invasive neurosurgical techniques"
+      "Director - Neuro & Spine Surgery, Livasa Hospital, Mohali",
+      "Former Senior Consultant Neurosurgeon at Fortis Hospital and Max Healthcare",
+      "Senior surgical faculty and mentor in minimally invasive neurosurgical techniques"
     ],
     treatments: ["minimal-invasive-spine-surgery", "acdf-surgery", "spine-surgery"],
     bio: [
-          "Dr. Vineet Saggar is a renowned neurosurgeon and spine surgeon with two decades of high-volume surgical expertise. Having trained at Maulana Azad, Safdarjung, and PGIMER Chandigarh, he has performed over 5,000 brain and spine operations.",
-          "His primary clinical focus is on minimally invasive and endoscopic procedures for brain tumors, spinal disc herniations, spinal stenosis, and complex cranial trauma, ensuring rapid mobilization and minimal postoperative discomfort.",
-          "For international patients, Dr. Saggar conducts meticulous MRI/CT scan reviews to clarify whether surgery is genuinely necessary and proposes the least invasive intervention."
+      "Dr. Vineet Saggar is a renowned neurosurgeon and spine surgeon with two decades of high-volume surgical expertise. Having trained at Maulana Azad, Safdarjung, and PGIMER Chandigarh, he has performed over 5,000 brain and spine operations.",
+      "His primary clinical focus is on minimally invasive and endoscopic procedures for brain tumors, spinal disc herniations, spinal stenosis, and complex cranial trauma, ensuring rapid mobilization and minimal postoperative discomfort.",
+      "For international patients, Dr. Saggar conducts meticulous MRI/CT scan reviews to clarify whether surgery is genuinely necessary and proposes the least invasive intervention."
     ],
   },
   {
@@ -2356,28 +2717,28 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Wadhwa',
     quals: [
-          "MBBS - Gold Medalist",
-          "MS (Orthopaedics)",
-          "M.Ch. (Orthopaedics) - United Kingdom",
-          "Fellowship in Joint Replacement & Arthroscopy (USA, Germany, Australia, Switzerland)"
+      "MBBS - Gold Medalist",
+      "MS (Orthopaedics)",
+      "M.Ch. (Orthopaedics) - United Kingdom",
+      "Fellowship in Joint Replacement & Arthroscopy (USA, Germany, Australia, Switzerland)"
     ],
     highlights: [
-          "Over 25 years in orthopaedic surgery with 40,000+ joint replacements performed",
-          "World record holder for highest number of joint replacements conducted in a single decade",
-          "Pioneer of fast-track robotic-assisted knee and hip replacement in Northern India",
-          "Pioneered customized patient-specific knee instrumentation and high-flexion implants",
-          "Recipient of numerous prestigious awards including the Rashtriya Ratan Award"
+      "Over 25 years in orthopaedic surgery with 40,000+ joint replacements performed",
+      "World record holder for highest number of joint replacements conducted in a single decade",
+      "Pioneer of fast-track robotic-assisted knee and hip replacement in Northern India",
+      "Pioneered customized patient-specific knee instrumentation and high-flexion implants",
+      "Recipient of numerous prestigious awards including the Rashtriya Ratan Award"
     ],
     experience: [
-          "Chairman & Executive Director, Livasa Bone & Joint Institute",
-          "Former Director & Head of Orthopaedics, Max Super Speciality Hospital, Mohali",
-          "Lead Arthroplasty Consultant for elite athletes and international patients"
+      "Chairman & Executive Director, Livasa Bone & Joint Institute",
+      "Former Director & Head of Orthopaedics, Max Super Speciality Hospital, Mohali",
+      "Lead Arthroplasty Consultant for elite athletes and international patients"
     ],
-    treatments: ["knee-replacement","hip-replacement"],
+    treatments: ["knee-replacement", "hip-replacement"],
     bio: [
-          "Dr. Manuj Wadhwa is an internationally renowned orthopaedic surgeon who has performed over 40,000 knee and hip replacements over a 25-year surgical career.",
-          "Recognized with world records for surgical volume and clinical precision, Dr. Wadhwa pioneered rapid recovery protocols in joint replacement, enabling patients to stand and walk within hours of surgery with minimal tissue disruption.",
-          "He provides international patients with customized implant selections, digital robotic pre-planning, and structured recovery care."
+      "Dr. Manuj Wadhwa is an internationally renowned orthopaedic surgeon who has performed over 40,000 knee and hip replacements over a 25-year surgical career.",
+      "Recognized with world records for surgical volume and clinical precision, Dr. Wadhwa pioneered rapid recovery protocols in joint replacement, enabling patients to stand and walk within hours of surgery with minimal tissue disruption.",
+      "He provides international patients with customized implant selections, digital robotic pre-planning, and structured recovery care."
     ],
   },
   {
@@ -2395,27 +2756,27 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Bohat',
     quals: [
-          "MBBS",
-          "MS (Orthopaedics)",
-          "Fellowship in Arthroscopy and Sports Injury",
-          "Fellowship in Joint Replacement Surgery"
+      "MBBS",
+      "MS (Orthopaedics)",
+      "Fellowship in Arthroscopy and Sports Injury",
+      "Fellowship in Joint Replacement Surgery"
     ],
     highlights: [
-          "Over 10 years of focused orthopaedic surgical practice",
-          "Specialist in arthroscopic knee ligament reconstruction (ACL, PCL, Meniscus)",
-          "Expertise in primary and revision knee and hip arthroplasties",
-          "Comprehensive management of complex articular trauma and fractures",
-          "Dedicated sports injury rehabilitation and joint preservation programs"
+      "Over 10 years of focused orthopaedic surgical practice",
+      "Specialist in arthroscopic knee ligament reconstruction (ACL, PCL, Meniscus)",
+      "Expertise in primary and revision knee and hip arthroplasties",
+      "Comprehensive management of complex articular trauma and fractures",
+      "Dedicated sports injury rehabilitation and joint preservation programs"
     ],
     experience: [
-          "Consultant Orthopaedic Surgeon, Livasa Hospital, Mohali",
-          "Consultant Orthopaedics in major regional trauma and joint care centers"
+      "Consultant Orthopaedic Surgeon, Livasa Hospital, Mohali",
+      "Consultant Orthopaedics in major regional trauma and joint care centers"
     ],
     treatments: ["knee-replacement"],
     bio: [
-          "Dr. Robin Bohat is a fellowship-trained orthopaedic surgeon specializing in arthroscopic sports surgery, keyhole ligament reconstruction, and joint replacement.",
-          "He brings advanced training in minimally invasive joint preservation techniques, ensuring patients with athletic injuries or early osteoarthritis recover mobility quickly.",
-          "Dr. Bohat works closely with physiotherapists to establish personalized rehabilitation schedules for patients traveling from abroad."
+      "Dr. Robin Bohat is a fellowship-trained orthopaedic surgeon specializing in arthroscopic sports surgery, keyhole ligament reconstruction, and joint replacement.",
+      "He brings advanced training in minimally invasive joint preservation techniques, ensuring patients with athletic injuries or early osteoarthritis recover mobility quickly.",
+      "Dr. Bohat works closely with physiotherapists to establish personalized rehabilitation schedules for patients traveling from abroad."
     ],
   },
   {
@@ -2433,27 +2794,27 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Chadha',
     quals: [
-          "MBBS",
-          "MD (General Medicine)",
-          "DM (Neurology)",
-          "Specialized Fellowship in Clinical Epileptology and Video EEG"
+      "MBBS",
+      "MD (General Medicine)",
+      "DM (Neurology)",
+      "Specialized Fellowship in Clinical Epileptology and Video EEG"
     ],
     highlights: [
-          "Senior Neurologist with over 15 years of dedicated neurological practice",
-          "Sub-specialized in medical and pre-surgical evaluation of refractory epilepsy",
-          "Expert in acute ischemic stroke intervention and neuro-critical care",
-          "Specialist in movement disorders (Parkinson's disease), neuropathy, and headache disorders",
-          "Advanced proficiency in electrophysiology, EMG, nerve conduction studies, and long-term EEG"
+      "Senior Neurologist with over 15 years of dedicated neurological practice",
+      "Sub-specialized in medical and pre-surgical evaluation of refractory epilepsy",
+      "Expert in acute ischemic stroke intervention and neuro-critical care",
+      "Specialist in movement disorders (Parkinson's disease), neuropathy, and headache disorders",
+      "Advanced proficiency in electrophysiology, EMG, nerve conduction studies, and long-term EEG"
     ],
     experience: [
-          "Senior Consultant Neurologist, Livasa Hospital, Mohali",
-          "Senior Neurologist across leading tertiary care neurology hospitals in Punjab"
+      "Senior Consultant Neurologist, Livasa Hospital, Mohali",
+      "Senior Neurologist across leading tertiary care neurology hospitals in Punjab"
     ],
     treatments: [],
     bio: [
-          "Dr. Deepak Chadha is an experienced neurologist and clinical epileptologist with more than 15 years of clinical practice diagnosing and managing complex central and peripheral nervous system disorders.",
-          "His primary expertise includes intractable epilepsy, stroke rehabilitation, neuromuscular disorders, autoimmune encephalitis, and headache syndromes. He utilizes state-of-the-art neuro-diagnostic equipment to craft precise medical management strategies.",
-          "International patients consult Dr. Chadha for comprehensive secondary opinions on seizure control, diagnostic workups, and targeted medication adjustments."
+      "Dr. Deepak Chadha is an experienced neurologist and clinical epileptologist with more than 15 years of clinical practice diagnosing and managing complex central and peripheral nervous system disorders.",
+      "His primary expertise includes intractable epilepsy, stroke rehabilitation, neuromuscular disorders, autoimmune encephalitis, and headache syndromes. He utilizes state-of-the-art neuro-diagnostic equipment to craft precise medical management strategies.",
+      "International patients consult Dr. Chadha for comprehensive secondary opinions on seizure control, diagnostic workups, and targeted medication adjustments."
     ],
   },
   {
@@ -2471,28 +2832,28 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Sonal',
     quals: [
-          "MBBS",
-          "MD (Pulmonary Medicine)",
-          "DNB (Respiratory Diseases)",
-          "Fellowship in Interventional Pulmonology & Sleep Disorders",
-          "Member of the European Respiratory Society (ERS)"
+      "MBBS",
+      "MD (Pulmonary Medicine)",
+      "DNB (Respiratory Diseases)",
+      "Fellowship in Interventional Pulmonology & Sleep Disorders",
+      "Member of the European Respiratory Society (ERS)"
     ],
     highlights: [
-          "Over 6 years of focused clinical experience in respiratory and sleep medicine",
-          "Expert in flexible bronchoscopy, transbronchial lung biopsy, and EBUS diagnostics",
-          "Specialist in asthma, chronic obstructive pulmonary disease (COPD), and pulmonary fibrosis (ILD)",
-          "Comprehensive diagnostic evaluation and CPAP titration for obstructive sleep apnoea",
-          "Published author in prominent national and international respiratory journals"
+      "Over 6 years of focused clinical experience in respiratory and sleep medicine",
+      "Expert in flexible bronchoscopy, transbronchial lung biopsy, and EBUS diagnostics",
+      "Specialist in asthma, chronic obstructive pulmonary disease (COPD), and pulmonary fibrosis (ILD)",
+      "Comprehensive diagnostic evaluation and CPAP titration for obstructive sleep apnoea",
+      "Published author in prominent national and international respiratory journals"
     ],
     experience: [
-          "Consultant, Pulmonary Medicine, Livasa Hospital, Mohali",
-          "Senior Resident in Pulmonary Medicine at premier tertiary healthcare centers"
+      "Consultant, Pulmonary Medicine, Livasa Hospital, Mohali",
+      "Senior Resident in Pulmonary Medicine at premier tertiary healthcare centers"
     ],
     treatments: [],
     bio: [
-          "Dr. Sonal is a consultant in pulmonary medicine and sleep disorders specializing in diagnostic and interventional chest medicine.",
-          "She offers thorough clinical assessments for chronic cough, breathlessness, asthma, COPD, and sleep apnea, incorporating non-invasive lung function testing, sleep studies, and minimally invasive airway procedures.",
-          "For overseas travelers requiring pre-operative pulmonary clearance or chronic respiratory management, Dr. Sonal provides comprehensive evaluation plans."
+      "Dr. Sonal is a consultant in pulmonary medicine and sleep disorders specializing in diagnostic and interventional chest medicine.",
+      "She offers thorough clinical assessments for chronic cough, breathlessness, asthma, COPD, and sleep apnea, incorporating non-invasive lung function testing, sleep studies, and minimally invasive airway procedures.",
+      "For overseas travelers requiring pre-operative pulmonary clearance or chronic respiratory management, Dr. Sonal provides comprehensive evaluation plans."
     ],
   },
   {
@@ -2510,27 +2871,27 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Kritarth',
     quals: [
-          "MBBS",
-          "MD (Pulmonary Medicine)",
-          "Indian Diploma in Critical Care Medicine (IDCCM)",
-          "European Diploma in Adult Respiratory Medicine (EDARM)"
+      "MBBS",
+      "MD (Pulmonary Medicine)",
+      "Indian Diploma in Critical Care Medicine (IDCCM)",
+      "European Diploma in Adult Respiratory Medicine (EDARM)"
     ],
     highlights: [
-          "Over 8 years of intensive respiratory and critical care management experience",
-          "Certified with European Diploma in Adult Respiratory Medicine",
-          "Expert in pleural disease management, chest drain insertions, and medical thoracoscopy",
-          "Specialist in respiratory failure, ARDS, and complex pulmonary infections",
-          "Advanced training in lung ultrasound, bronchoscopic diagnostics, and mechanical ventilation"
+      "Over 8 years of intensive respiratory and critical care management experience",
+      "Certified with European Diploma in Adult Respiratory Medicine",
+      "Expert in pleural disease management, chest drain insertions, and medical thoracoscopy",
+      "Specialist in respiratory failure, ARDS, and complex pulmonary infections",
+      "Advanced training in lung ultrasound, bronchoscopic diagnostics, and mechanical ventilation"
     ],
     experience: [
-          "Consultant, Pulmonary & Critical Care Medicine, Livasa Hospital, Mohali",
-          "Intensivist and Pulmonologist at apex tertiary care hospitals"
+      "Consultant, Pulmonary & Critical Care Medicine, Livasa Hospital, Mohali",
+      "Intensivist and Pulmonologist at apex tertiary care hospitals"
     ],
     treatments: [],
     bio: [
-          "Dr. Kritarth is a pulmonary medicine and critical care specialist dedicated to treating severe lung diseases and managing acute respiratory distress.",
-          "Holding the prestigious European Diploma in Adult Respiratory Medicine (EDARM), he specializes in interventional pulmonology, intercostal drainages, and specialized medical management of interstitial lung disease, pneumonia, and sleep-disordered breathing.",
-          "He assists international patients who need comprehensive lung function testing, second opinions on complex lung shadows or nodules, and post-illness rehabilitation."
+      "Dr. Kritarth is a pulmonary medicine and critical care specialist dedicated to treating severe lung diseases and managing acute respiratory distress.",
+      "Holding the prestigious European Diploma in Adult Respiratory Medicine (EDARM), he specializes in interventional pulmonology, intercostal drainages, and specialized medical management of interstitial lung disease, pneumonia, and sleep-disordered breathing.",
+      "He assists international patients who need comprehensive lung function testing, second opinions on complex lung shadows or nodules, and post-illness rehabilitation."
     ],
   },
   {
@@ -2548,28 +2909,28 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Srivastava',
     quals: [
-          "MBBS",
-          "MS (General Surgery)",
-          "M.Ch. (Urology)",
-          "Fellowship in Endourology and Laparoscopic Urological Surgery",
-          "Member of the Urological Society of India (USI)"
+      "MBBS",
+      "MS (General Surgery)",
+      "M.Ch. (Urology)",
+      "Fellowship in Endourology and Laparoscopic Urological Surgery",
+      "Member of the Urological Society of India (USI)"
     ],
     highlights: [
-          "Senior Director with over 20 years of surgical expertise in urology and transplantation",
-          "Extensive track record in living-donor renal transplant surgeries and laparoscopic donor nephrectomies",
-          "Pioneer in laser prostatectomies (HoLEP/TURP) and advanced stone surgery (RIRS & Mini-PCNL)",
-          "Expert in reconstructive urology, urethral stricture repair, and uro-oncological procedures",
-          "Performed thousands of minimally invasive endourological operations"
+      "Senior Director with over 20 years of surgical expertise in urology and transplantation",
+      "Extensive track record in living-donor renal transplant surgeries and laparoscopic donor nephrectomies",
+      "Pioneer in laser prostatectomies (HoLEP/TURP) and advanced stone surgery (RIRS & Mini-PCNL)",
+      "Expert in reconstructive urology, urethral stricture repair, and uro-oncological procedures",
+      "Performed thousands of minimally invasive endourological operations"
     ],
     experience: [
-          "Senior Director, Urology & Kidney Transplant, Livasa Hospital, Mohali",
-          "Former Head of Urology at major regional tertiary teaching hospitals"
+      "Senior Director, Urology & Kidney Transplant, Livasa Hospital, Mohali",
+      "Former Head of Urology at major regional tertiary teaching hospitals"
     ],
     treatments: [],
     bio: [
-          "Dr. Avinash Srivastava is a distinguished urologist and kidney transplant surgeon with over two decades of clinical mastery in minimally invasive endourology and renal surgery.",
-          "He specializes in laser stone removals using flexible ureterorenoscopy (RIRS), holmium laser enucleation of the prostate (HoLEP), laparoscopic donor nephrectomies, and bladder tumor resections.",
-          "For international patients, Dr. Srivastava offers quick-recovery, scarless, or keyhole procedures designed to resolve urinary conditions with minimal downtime."
+      "Dr. Avinash Srivastava is a distinguished urologist and kidney transplant surgeon with over two decades of clinical mastery in minimally invasive endourology and renal surgery.",
+      "He specializes in laser stone removals using flexible ureterorenoscopy (RIRS), holmium laser enucleation of the prostate (HoLEP), laparoscopic donor nephrectomies, and bladder tumor resections.",
+      "For international patients, Dr. Srivastava offers quick-recovery, scarless, or keyhole procedures designed to resolve urinary conditions with minimal downtime."
     ],
   },
   {
@@ -2587,28 +2948,28 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Srivastava',
     quals: [
-          "MBBS",
-          "MS (Obstetrics & Gynaecology)",
-          "Fellowship in Minimal Access Surgery (FMAS)",
-          "Certified Robotic Gynaecological Surgeon",
-          "Fellowship in Reproductive Medicine & Infertility"
+      "MBBS",
+      "MS (Obstetrics & Gynaecology)",
+      "Fellowship in Minimal Access Surgery (FMAS)",
+      "Certified Robotic Gynaecological Surgeon",
+      "Fellowship in Reproductive Medicine & Infertility"
     ],
     highlights: [
-          "Over 12 years of specialized surgical practice in gynaecology",
-          "Expert in robotic and advanced laparoscopic uterine-preserving surgeries",
-          "Specialist in laparoscopic hysterectomies, myomectomies, and ovarian cystectomies",
-          "Advanced treatment of severe endometriosis, adenomyosis, and chronic pelvic pain",
-          "Fertility-enhancing minimally invasive endoscopic procedures"
+      "Over 12 years of specialized surgical practice in gynaecology",
+      "Expert in robotic and advanced laparoscopic uterine-preserving surgeries",
+      "Specialist in laparoscopic hysterectomies, myomectomies, and ovarian cystectomies",
+      "Advanced treatment of severe endometriosis, adenomyosis, and chronic pelvic pain",
+      "Fertility-enhancing minimally invasive endoscopic procedures"
     ],
     experience: [
-          "Consultant Gynaecologist & Robotic Surgeon, Livasa Hospital, Mohali",
-          "Senior Consultant in Minimally Invasive Gynaecology at leading women's healthcare centers"
+      "Consultant Gynaecologist & Robotic Surgeon, Livasa Hospital, Mohali",
+      "Senior Consultant in Minimally Invasive Gynaecology at leading women's healthcare centers"
     ],
     treatments: [],
     bio: [
-          "Dr. Sakshi Srivastava is a consultant gynaecologist specializing in robotic and laparoscopic keyhole procedures for benign gynaecological disorders.",
-          "Her surgical focus includes robotic-assisted myomectomies (fibroid removal), minimally invasive total laparoscopic hysterectomies, and radical excision of deep infiltrating endometriosis with minimal blood loss and fast convalescence.",
-          "International patients benefit from her holistic approach that prioritizes uterine conservation and fertility preservation wherever clinically viable."
+      "Dr. Sakshi Srivastava is a consultant gynaecologist specializing in robotic and laparoscopic keyhole procedures for benign gynaecological disorders.",
+      "Her surgical focus includes robotic-assisted myomectomies (fibroid removal), minimally invasive total laparoscopic hysterectomies, and radical excision of deep infiltrating endometriosis with minimal blood loss and fast convalescence.",
+      "International patients benefit from her holistic approach that prioritizes uterine conservation and fertility preservation wherever clinically viable."
     ],
   },
   {
@@ -2626,27 +2987,27 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Pandher',
     quals: [
-          "MBBS",
-          "MD (Medicine)",
-          "Post-Doctoral Fellowship in Clinical Rheumatology",
-          "Life Member of the Indian Rheumatology Association (IRA)"
+      "MBBS",
+      "MD (Medicine)",
+      "Post-Doctoral Fellowship in Clinical Rheumatology",
+      "Life Member of the Indian Rheumatology Association (IRA)"
     ],
     highlights: [
-          "Over 15 years of dedicated practice in clinical rheumatology and autoimmune diseases",
-          "Expert in targeted biologic therapy for rheumatoid arthritis and ankylosing spondylitis",
-          "Specialist in lupus (SLE), scleroderma, vasculitis, and Sjogren's syndrome",
-          "Skilled in ultrasound-guided joint injections and synovial fluid aspiration",
-          "Structured multidisciplinary management of osteoporosis and metabolic bone diseases"
+      "Over 15 years of dedicated practice in clinical rheumatology and autoimmune diseases",
+      "Expert in targeted biologic therapy for rheumatoid arthritis and ankylosing spondylitis",
+      "Specialist in lupus (SLE), scleroderma, vasculitis, and Sjogren's syndrome",
+      "Skilled in ultrasound-guided joint injections and synovial fluid aspiration",
+      "Structured multidisciplinary management of osteoporosis and metabolic bone diseases"
     ],
     experience: [
-          "Consultant Rheumatologist, Livasa Hospital, Mohali",
-          "Senior Rheumatology Consultant across premier medical networks in Punjab and North India"
+      "Consultant Rheumatologist, Livasa Hospital, Mohali",
+      "Senior Rheumatology Consultant across premier medical networks in Punjab and North India"
     ],
     treatments: [],
     bio: [
-          "Dr. Jagpal Pandher is a consultant rheumatologist specializing in the diagnosis and evidence-based treatment of autoimmune and musculoskeletal disorders.",
-          "He has broad expertise in modern biologic and small-molecule treatments for rheumatoid arthritis, psoriatic arthritis, ankylosing spondylitis, and systemic lupus erythematosus (SLE), helping prevent irreversible joint and organ damage.",
-          "Overseas patients consult Dr. Pandher for in-depth diagnostic clarification, biologic protocol formulation, and coordinated long-term management."
+      "Dr. Jagpal Pandher is a consultant rheumatologist specializing in the diagnosis and evidence-based treatment of autoimmune and musculoskeletal disorders.",
+      "He has broad expertise in modern biologic and small-molecule treatments for rheumatoid arthritis, psoriatic arthritis, ankylosing spondylitis, and systemic lupus erythematosus (SLE), helping prevent irreversible joint and organ damage.",
+      "Overseas patients consult Dr. Pandher for in-depth diagnostic clarification, biologic protocol formulation, and coordinated long-term management."
     ],
   },
   {
@@ -2664,29 +3025,29 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Sarin',
     quals: [
-          "MBBS",
-          "MD (Internal Medicine)",
-          "DM (Medical Oncology)",
-          "Certified by the European Society for Medical Oncology (ESMO)",
-          "Member of American Society of Clinical Oncology (ASCO)"
+      "MBBS",
+      "MD (Internal Medicine)",
+      "DM (Medical Oncology)",
+      "Certified by the European Society for Medical Oncology (ESMO)",
+      "Member of American Society of Clinical Oncology (ASCO)"
     ],
     highlights: [
-          "Over 25 years of recognized expertise in clinical oncology and cancer therapeutics",
-          "Pioneer in targeted therapies, precision oncology, and cancer immunotherapy in the region",
-          "Principal Investigator in numerous international oncology clinical trials",
-          "Multidisciplinary tumor board leader for lung, breast, GI, and haematological malignancies",
-          "Extensive international experience delivering personalized, evidence-based cancer regimens"
+      "Over 25 years of recognized expertise in clinical oncology and cancer therapeutics",
+      "Pioneer in targeted therapies, precision oncology, and cancer immunotherapy in the region",
+      "Principal Investigator in numerous international oncology clinical trials",
+      "Multidisciplinary tumor board leader for lung, breast, GI, and haematological malignancies",
+      "Extensive international experience delivering personalized, evidence-based cancer regimens"
     ],
     experience: [
-          "Director, Medical Oncology, Livasa Hospital, Mohali",
-          "Former Head of Medical Oncology at leading regional cancer institutes",
-          "Invited speaker and faculty at major international oncology conferences"
+      "Director, Medical Oncology, Livasa Hospital, Mohali",
+      "Former Head of Medical Oncology at leading regional cancer institutes",
+      "Invited speaker and faculty at major international oncology conferences"
     ],
     treatments: [],
     bio: [
-          "Dr. Jatin Sarin is one of Northern India's most revered medical oncologists, possessing over 25 years of experience treating solid tumors and haematological cancers.",
-          "Certified by the European Society for Medical Oncology (ESMO), Dr. Sarin specializes in next-generation targeted molecular therapy, cancer immunotherapy, and individualized chemotherapy protocols designed to maximize clinical response while preserving quality of life.",
-          "For international cancer patients, Dr. Sarin coordinates multidisciplinary tumor board reviews and establishes comprehensive pre-travel and ongoing medical oncology treatment schedules."
+      "Dr. Jatin Sarin is one of Northern India's most revered medical oncologists, possessing over 25 years of experience treating solid tumors and haematological cancers.",
+      "Certified by the European Society for Medical Oncology (ESMO), Dr. Sarin specializes in next-generation targeted molecular therapy, cancer immunotherapy, and individualized chemotherapy protocols designed to maximize clinical response while preserving quality of life.",
+      "For international cancer patients, Dr. Sarin coordinates multidisciplinary tumor board reviews and establishes comprehensive pre-travel and ongoing medical oncology treatment schedules."
     ],
   },
   {
@@ -2704,28 +3065,28 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Bansal',
     quals: [
-          "MBBS",
-          "MS (General Surgery)",
-          "M.Ch. (Surgical Oncology)",
-          "Fellow of the International College of Surgeons (FICS)",
-          "Fellowship in Minimal Access Cancer Surgery"
+      "MBBS",
+      "MS (General Surgery)",
+      "M.Ch. (Surgical Oncology)",
+      "Fellow of the International College of Surgeons (FICS)",
+      "Fellowship in Minimal Access Cancer Surgery"
     ],
     highlights: [
-          "Director of Surgical Oncology with over 18 years of specialized cancer surgical experience",
-          "More than 4,000 complex oncological surgeries performed with high surgical precision",
-          "Specialist in breast-conserving surgery, oncoplasty, and sentinel lymph node biopsies",
-          "Expert in head and neck cancer resections, microvascular reconstructions, and thyroidectomies",
-          "Advanced gastrointestinal and thoracic cancer resections (HIPEC, PIPAC, and esophagectomies)"
+      "Director of Surgical Oncology with over 18 years of specialized cancer surgical experience",
+      "More than 4,000 complex oncological surgeries performed with high surgical precision",
+      "Specialist in breast-conserving surgery, oncoplasty, and sentinel lymph node biopsies",
+      "Expert in head and neck cancer resections, microvascular reconstructions, and thyroidectomies",
+      "Advanced gastrointestinal and thoracic cancer resections (HIPEC, PIPAC, and esophagectomies)"
     ],
     experience: [
-          "Director, Surgical Oncology, Livasa Hospital, Mohali",
-          "Former Chief Surgical Oncologist at leading tertiary cancer centers and teaching hospitals"
+      "Director, Surgical Oncology, Livasa Hospital, Mohali",
+      "Former Chief Surgical Oncologist at leading tertiary cancer centers and teaching hospitals"
     ],
     treatments: [],
     bio: [
-          "Dr. Vijay Bansal is a prominent surgical oncologist with over 18 years of experience in radical, organ-sparing, and minimally invasive cancer surgeries.",
-          "He specializes in onco-plastic breast surgery, head and neck resections with reconstructive flaps, and comprehensive gastrointestinal cancer operations. His surgical philosophy balances rigorous oncological clearance with aesthetic and functional preservation.",
-          "Overseas patients receive clear surgical roadmaps, anticipated recovery timeframes, and dedicated post-operative monitoring."
+      "Dr. Vijay Bansal is a prominent surgical oncologist with over 18 years of experience in radical, organ-sparing, and minimally invasive cancer surgeries.",
+      "He specializes in onco-plastic breast surgery, head and neck resections with reconstructive flaps, and comprehensive gastrointestinal cancer operations. His surgical philosophy balances rigorous oncological clearance with aesthetic and functional preservation.",
+      "Overseas patients receive clear surgical roadmaps, anticipated recovery timeframes, and dedicated post-operative monitoring."
     ],
   },
   {
@@ -2743,28 +3104,28 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Mittal',
     quals: [
-          "MBBS",
-          "MD (Radiotherapy / Radiation Oncology)",
-          "Specialized Training in Image-Guided Radiotherapy (IGRT) and Stereotactic Radiosurgery (SRS/SBRT)",
-          "Member of Association of Radiation Oncologists of India (AROI)"
+      "MBBS",
+      "MD (Radiotherapy / Radiation Oncology)",
+      "Specialized Training in Image-Guided Radiotherapy (IGRT) and Stereotactic Radiosurgery (SRS/SBRT)",
+      "Member of Association of Radiation Oncologists of India (AROI)"
     ],
     highlights: [
-          "Over 23 years of specialized leadership in modern radiation oncology",
-          "Pioneer in high-precision radiotherapy modalities: IMRT, IGRT, VMAT, and CT/MRI-based brachytherapy",
-          "Specialist in breast, prostate, head & neck, and gynaecological malignancies",
-          "Former Course Coordinator for Post-Graduate Oncology Programs and Principal Investigator in Cancer Registries",
-          "Active educator in public cancer awareness and early detection initiatives"
+      "Over 23 years of specialized leadership in modern radiation oncology",
+      "Pioneer in high-precision radiotherapy modalities: IMRT, IGRT, VMAT, and CT/MRI-based brachytherapy",
+      "Specialist in breast, prostate, head & neck, and gynaecological malignancies",
+      "Former Course Coordinator for Post-Graduate Oncology Programs and Principal Investigator in Cancer Registries",
+      "Active educator in public cancer awareness and early detection initiatives"
     ],
     experience: [
-          "Director, Radiation Oncology, Livasa Hospital, Mohali",
-          "Senior Radiation Oncologist and Course Coordinator at Mohan Dai Oswal Cancer Hospital",
-          "Principal Investigator in the Punjab Cancer Registry Programme"
+      "Director, Radiation Oncology, Livasa Hospital, Mohali",
+      "Senior Radiation Oncologist and Course Coordinator at Mohan Dai Oswal Cancer Hospital",
+      "Principal Investigator in the Punjab Cancer Registry Programme"
     ],
     treatments: [],
     bio: [
-          "Dr. Meenakshi Mittal is an accomplished radiation oncologist with 23 years of dedicated clinical practice in high-precision radiation treatments.",
-          "She specializes in image-guided radiotherapy (IGRT), intensity-modulated radiotherapy (IMRT), volumetric modulated arc therapy (VMAT), and stereotactic radiosurgery (SRS/SBRT). These modern technologies enable focused radiation delivery directly to tumor sites while sparing critical healthy adjacent tissue.",
-          "Dr. Mittal works with international oncology patients to structure efficient, highly focused radiation schedules that minimize duration of stay abroad."
+      "Dr. Meenakshi Mittal is an accomplished radiation oncologist with 23 years of dedicated clinical practice in high-precision radiation treatments.",
+      "She specializes in image-guided radiotherapy (IGRT), intensity-modulated radiotherapy (IMRT), volumetric modulated arc therapy (VMAT), and stereotactic radiosurgery (SRS/SBRT). These modern technologies enable focused radiation delivery directly to tumor sites while sparing critical healthy adjacent tissue.",
+      "Dr. Mittal works with international oncology patients to structure efficient, highly focused radiation schedules that minimize duration of stay abroad."
     ],
   },
   {
@@ -2782,27 +3143,27 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Parekh',
     quals: [
-          "MBBS",
-          "MS (ENT / Otorhinolaryngology)",
-          "Fellowship in Implant Otology & Cochlear Implants",
-          "Member of the Association of Otolaryngologists of India (AOI)"
+      "MBBS",
+      "MS (ENT / Otorhinolaryngology)",
+      "Fellowship in Implant Otology & Cochlear Implants",
+      "Member of the Association of Otolaryngologists of India (AOI)"
     ],
     highlights: [
-          "Over 15 years of surgical experience in otorhinolaryngology and head-neck surgery",
-          "Fellowship-trained in implant otology and advanced middle ear microscopic reconstruction",
-          "Expert in functional endoscopic sinus surgery (FESS), septoplasty, and turbinoplasty",
-          "Specialist in tympanoplasty, mastoidectomy, and stapes surgery for hearing restoration",
-          "Comprehensive management of pediatric ENT disorders, tonsillectomy, and sleep apnea"
+      "Over 15 years of surgical experience in otorhinolaryngology and head-neck surgery",
+      "Fellowship-trained in implant otology and advanced middle ear microscopic reconstruction",
+      "Expert in functional endoscopic sinus surgery (FESS), septoplasty, and turbinoplasty",
+      "Specialist in tympanoplasty, mastoidectomy, and stapes surgery for hearing restoration",
+      "Comprehensive management of pediatric ENT disorders, tonsillectomy, and sleep apnea"
     ],
     experience: [
-          "Consultant ENT Surgeon, Livasa Hospital, Mohali",
-          "Senior ENT Specialist across major regional and national ENT referral hospitals"
+      "Consultant ENT Surgeon, Livasa Hospital, Mohali",
+      "Senior ENT Specialist across major regional and national ENT referral hospitals"
     ],
     treatments: [],
     bio: [
-          "Dr. Manika Saluja Parekh is an expert ENT surgeon with 15 years of specialized clinical experience in ear, nose, and throat diseases and head-neck surgery.",
-          "She holds a super-specialized fellowship in implant otology and performs delicate microscopic ear surgeries (tympanoplasty, mastoidectomy) and endoscopic sinus interventions (FESS) to treat chronic sinusitis, hearing loss, and nasal obstruction.",
-          "For travelers seeking ear or sinus procedures, Dr. Parekh plans compact, efficient surgical itineraries that permit safe flying within days."
+      "Dr. Manika Saluja Parekh is an expert ENT surgeon with 15 years of specialized clinical experience in ear, nose, and throat diseases and head-neck surgery.",
+      "She holds a super-specialized fellowship in implant otology and performs delicate microscopic ear surgeries (tympanoplasty, mastoidectomy) and endoscopic sinus interventions (FESS) to treat chronic sinusitis, hearing loss, and nasal obstruction.",
+      "For travelers seeking ear or sinus procedures, Dr. Parekh plans compact, efficient surgical itineraries that permit safe flying within days."
     ],
   },
   {
@@ -2820,30 +3181,30 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Singh',
     quals: [
-          "MBBS",
-          "MS (General Surgery)",
-          "M.Ch. (Neurosurgery)",
-          "Specialized Training in MISS & Endoscopic Spine Surgery",
-          "Member of Neurological Society of India (NSI)"
+      "MBBS",
+      "MS (General Surgery)",
+      "M.Ch. (Neurosurgery)",
+      "Specialized Training in MISS & Endoscopic Spine Surgery",
+      "Member of Neurological Society of India (NSI)"
     ],
     highlights: [
-          "Specialist in endoscopic and minimally invasive spine surgeries (MISS)",
-          "Expert in keyhole lumbar discectomy, spinal decompression, and dynamic spinal fixations",
-          "Proficient in microscopic brain tumor resections, trauma neurosurgery, and cranial decompression",
-          "Former Senior Resident at SMS Medical College, Jaipur",
-          "Focus on rapid postoperative ambulation and minimal soft-tissue disruption"
+      "Specialist in endoscopic and minimally invasive spine surgeries (MISS)",
+      "Expert in keyhole lumbar discectomy, spinal decompression, and dynamic spinal fixations",
+      "Proficient in microscopic brain tumor resections, trauma neurosurgery, and cranial decompression",
+      "Former Senior Resident at SMS Medical College, Jaipur",
+      "Focus on rapid postoperative ambulation and minimal soft-tissue disruption"
     ],
     experience: [
-          "Consultant Neurosurgeon, Livasa Hospital, Mohali",
-          "Former Consultant Neurosurgeon at Ivy Hospital (Mohali & Amritsar)",
-          "Former Consultant Neurosurgeon at Healing Hospital and Bahra Hospital",
-          "Ex-Senior Resident, SMS Medical College, Jaipur"
+      "Consultant Neurosurgeon, Livasa Hospital, Mohali",
+      "Former Consultant Neurosurgeon at Ivy Hospital (Mohali & Amritsar)",
+      "Former Consultant Neurosurgeon at Healing Hospital and Bahra Hospital",
+      "Ex-Senior Resident, SMS Medical College, Jaipur"
     ],
     treatments: ["minimal-invasive-spine-surgery", "acdf-surgery", "spine-surgery"],
     bio: [
-          "Dr. Ajay Singh is a skilled neurosurgeon and spine specialist focusing on minimally invasive spine surgery (MISS) and microscopic neuro-interventions.",
-          "He performs endoscopic discectomies, spinal instrumentation, and cranial tumor surgeries using cutting-edge keyhole techniques designed to minimize tissue trauma and expedite physical rehabilitation.",
-          "International patients requiring spine evaluations can send MRI scans for Dr. Singh's direct pre-travel assessment."
+      "Dr. Ajay Singh is a skilled neurosurgeon and spine specialist focusing on minimally invasive spine surgery (MISS) and microscopic neuro-interventions.",
+      "He performs endoscopic discectomies, spinal instrumentation, and cranial tumor surgeries using cutting-edge keyhole techniques designed to minimize tissue trauma and expedite physical rehabilitation.",
+      "International patients requiring spine evaluations can send MRI scans for Dr. Singh's direct pre-travel assessment."
     ],
   },
   {
@@ -2861,27 +3222,27 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Rathod',
     quals: [
-          "MBBS",
-          "MS (General Surgery) - PGIMER, Chandigarh",
-          "Fellow in Minimal Access Surgery (FMAS)",
-          "Fellow of the Association of Minimal Access Surgeons of India (AMASI)"
+      "MBBS",
+      "MS (General Surgery) - PGIMER, Chandigarh",
+      "Fellow in Minimal Access Surgery (FMAS)",
+      "Fellow of the Association of Minimal Access Surgeons of India (AMASI)"
     ],
     highlights: [
-          "Over a decade of surgical experience trained at the premier PGIMER Chandigarh",
-          "Specialist in laparoscopic hernia repairs (TEP, TAPP, and ventral hernia repairs)",
-          "Expert in laparoscopic cholecystectomy (gallbladder) and laparoscopic appendectomy",
-          "Trained in robotic-assisted abdominal wall reconstructions and gastrointestinal surgeries",
-          "Focus on day-care and short-stay surgical procedures with aesthetic wound closure"
+      "Over a decade of surgical experience trained at the premier PGIMER Chandigarh",
+      "Specialist in laparoscopic hernia repairs (TEP, TAPP, and ventral hernia repairs)",
+      "Expert in laparoscopic cholecystectomy (gallbladder) and laparoscopic appendectomy",
+      "Trained in robotic-assisted abdominal wall reconstructions and gastrointestinal surgeries",
+      "Focus on day-care and short-stay surgical procedures with aesthetic wound closure"
     ],
     experience: [
-          "Senior Consultant & Associate Director, General & Laparoscopic Surgery, Livasa Hospital",
-          "Former Surgical Specialist at PGIMER, Chandigarh"
+      "Senior Consultant & Associate Director, General & Laparoscopic Surgery, Livasa Hospital",
+      "Former Surgical Specialist at PGIMER, Chandigarh"
     ],
     treatments: [],
     bio: [
-          "Dr. Srinath Shankar Rathod is a general and laparoscopic surgeon trained at PGIMER Chandigarh, with more than 10 years of surgical experience.",
-          "He specializes in keyhole abdominal surgeries, complex laparoscopic hernia reconstructions, gallbladder removals, and emergency surgical care. His minimal-access techniques ensure minimal scarring, minimal pain, and rapid discharge.",
-          "Dr. Rathod ensures overseas patients enjoy streamlined pre-operative clearance, smooth operative care, and prompt fit-to-fly certifications."
+      "Dr. Srinath Shankar Rathod is a general and laparoscopic surgeon trained at PGIMER Chandigarh, with more than 10 years of surgical experience.",
+      "He specializes in keyhole abdominal surgeries, complex laparoscopic hernia reconstructions, gallbladder removals, and emergency surgical care. His minimal-access techniques ensure minimal scarring, minimal pain, and rapid discharge.",
+      "Dr. Rathod ensures overseas patients enjoy streamlined pre-operative clearance, smooth operative care, and prompt fit-to-fly certifications."
     ],
   },
   {
@@ -2899,27 +3260,27 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Kumar',
     quals: [
-          "MBBS - Government Medical College (PMCH, Dhanbad)",
-          "MD (Internal Medicine) - PGIMER, Chandigarh",
-          "DM (Hepatology) - PGIMER, Chandigarh",
-          "Member of Indian National Association for Study of the Liver (INASL)"
+      "MBBS - Government Medical College (PMCH, Dhanbad)",
+      "MD (Internal Medicine) - PGIMER, Chandigarh",
+      "DM (Hepatology) - PGIMER, Chandigarh",
+      "Member of Indian National Association for Study of the Liver (INASL)"
     ],
     highlights: [
-          "Super-specialized in Hepatology from the apex institute PGIMER Chandigarh",
-          "Over 8 years of clinical practice in advanced liver diseases and digestive disorders",
-          "Expert in viral hepatitis (Hepatitis B & C), cirrhosis, fatty liver disease, and liver failure",
-          "Proficient in diagnostic and therapeutic upper GI endoscopy, colonoscopy, and variceal banding",
-          "Specialist in pancreatico-biliary disorders and chronic inflammatory bowel diseases (IBD)"
+      "Super-specialized in Hepatology from the apex institute PGIMER Chandigarh",
+      "Over 8 years of clinical practice in advanced liver diseases and digestive disorders",
+      "Expert in viral hepatitis (Hepatitis B & C), cirrhosis, fatty liver disease, and liver failure",
+      "Proficient in diagnostic and therapeutic upper GI endoscopy, colonoscopy, and variceal banding",
+      "Specialist in pancreatico-biliary disorders and chronic inflammatory bowel diseases (IBD)"
     ],
     experience: [
-          "Senior Consultant, Gastroenterology & Hepatology, Livasa Hospital, Mohali",
-          "Specialist Hepatologist and Gastroenterologist at PGIMER Chandigarh"
+      "Senior Consultant, Gastroenterology & Hepatology, Livasa Hospital, Mohali",
+      "Specialist Hepatologist and Gastroenterologist at PGIMER Chandigarh"
     ],
     treatments: [],
     bio: [
-          "Dr. Yogendra Kumar is a PGIMER-trained hepatologist and gastroenterologist dedicated to comprehensive management of liver and digestive tract diseases.",
-          "He specializes in viral hepatitis, non-alcoholic fatty liver disease (NAFLD), cirrhosis management, and diagnostic endoscopies, delivering clear medical plans based on the latest international guidelines.",
-          "Dr. Kumar provides overseas patients with thorough evaluations and long-term care plans for chronic digestive and hepatobiliary conditions."
+      "Dr. Yogendra Kumar is a PGIMER-trained hepatologist and gastroenterologist dedicated to comprehensive management of liver and digestive tract diseases.",
+      "He specializes in viral hepatitis, non-alcoholic fatty liver disease (NAFLD), cirrhosis management, and diagnostic endoscopies, delivering clear medical plans based on the latest international guidelines.",
+      "Dr. Kumar provides overseas patients with thorough evaluations and long-term care plans for chronic digestive and hepatobiliary conditions."
     ],
   },
   {
@@ -2937,28 +3298,28 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Kapoor',
     quals: [
-          "MBBS - Indira Gandhi Medical College (IGMC), Shimla",
-          "MD (Internal Medicine) - PGIMER, Chandigarh",
-          "DM (Gastroenterology) - PGIMER, Chandigarh",
-          "Member of Society of Gastrointestinal Endoscopy of India (SGEI)"
+      "MBBS - Indira Gandhi Medical College (IGMC), Shimla",
+      "MD (Internal Medicine) - PGIMER, Chandigarh",
+      "DM (Gastroenterology) - PGIMER, Chandigarh",
+      "Member of Society of Gastrointestinal Endoscopy of India (SGEI)"
     ],
     highlights: [
-          "Over 13 years of advanced clinical practice in gastroenterology and therapeutic endoscopy",
-          "Super-specialist in ERCP (bile duct stone extraction and biliary stenting)",
-          "Expert in diagnostic and therapeutic Endoscopic Ultrasound (EUS)",
-          "Specialist in acute and chronic pancreatitis, GI bleeds, and luminal stentings",
-          "Performed thousands of complex upper and lower endoscopic procedures"
+      "Over 13 years of advanced clinical practice in gastroenterology and therapeutic endoscopy",
+      "Super-specialist in ERCP (bile duct stone extraction and biliary stenting)",
+      "Expert in diagnostic and therapeutic Endoscopic Ultrasound (EUS)",
+      "Specialist in acute and chronic pancreatitis, GI bleeds, and luminal stentings",
+      "Performed thousands of complex upper and lower endoscopic procedures"
     ],
     experience: [
-          "Associate Director, Gastroenterology & Hepatology, Livasa Hospital, Mohali",
-          "Former Consultant Gastroenterologist at Paras Hospital and Ojas Superspeciality Hospital, Panchkula",
-          "Consultant Gastroenterologist at Ivy Hospital, Hoshiarpur"
+      "Associate Director, Gastroenterology & Hepatology, Livasa Hospital, Mohali",
+      "Former Consultant Gastroenterologist at Paras Hospital and Ojas Superspeciality Hospital, Panchkula",
+      "Consultant Gastroenterologist at Ivy Hospital, Hoshiarpur"
     ],
     treatments: [],
     bio: [
-          "Dr. Pankaj Kapoor is an accomplished gastroenterologist and interventional endoscopist with over 13 years of advanced clinical experience, trained at PGIMER Chandigarh.",
-          "He is widely recognized for his expertise in therapeutic ERCP, endoscopic ultrasound (EUS) with fine-needle aspiration, and the management of difficult bile duct stones, pancreatitis, and gastrointestinal cancers.",
-          "International patients consult Dr. Kapoor for complex diagnostic endoscopic evaluations and minimally invasive gastrointestinal procedures."
+      "Dr. Pankaj Kapoor is an accomplished gastroenterologist and interventional endoscopist with over 13 years of advanced clinical experience, trained at PGIMER Chandigarh.",
+      "He is widely recognized for his expertise in therapeutic ERCP, endoscopic ultrasound (EUS) with fine-needle aspiration, and the management of difficult bile duct stones, pancreatitis, and gastrointestinal cancers.",
+      "International patients consult Dr. Kapoor for complex diagnostic endoscopic evaluations and minimally invasive gastrointestinal procedures."
     ],
   },
   {
@@ -2976,29 +3337,29 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Gandotra',
     quals: [
-          "MBBS - ASCOMS, Jammu",
-          "MD (Internal Medicine) - Government Medical College (GMC), Jammu",
-          "DM (Hepatology) - PGIMER, Chandigarh",
-          "Fellowship in Bariatric Endoscopy - IRCAD, Indore/France"
+      "MBBS - ASCOMS, Jammu",
+      "MD (Internal Medicine) - Government Medical College (GMC), Jammu",
+      "DM (Hepatology) - PGIMER, Chandigarh",
+      "Fellowship in Bariatric Endoscopy - IRCAD, Indore/France"
     ],
     highlights: [
-          "Over 10 years of clinical and procedural experience in gastroenterology and hepatology",
-          "Trained in Hepatology at PGIMER Chandigarh with fellowship in bariatric endoscopy",
-          "Specialist in liver transplantation assessment, living donor evaluations, and post-transplant care",
-          "Expert in non-surgical endoscopic bariatric treatments for obesity and metabolic syndrome",
-          "Advanced diagnostic colonoscopy, polypectomy, and therapeutic endoscopy"
+      "Over 10 years of clinical and procedural experience in gastroenterology and hepatology",
+      "Trained in Hepatology at PGIMER Chandigarh with fellowship in bariatric endoscopy",
+      "Specialist in liver transplantation assessment, living donor evaluations, and post-transplant care",
+      "Expert in non-surgical endoscopic bariatric treatments for obesity and metabolic syndrome",
+      "Advanced diagnostic colonoscopy, polypectomy, and therapeutic endoscopy"
     ],
     experience: [
-          "Consultant Gastroenterologist & Liver Transplant Specialist, Paras Health, Panchkula",
-          "Senior Resident, DM Hepatology, PGIMER Chandigarh",
-          "Consultant at Parvati Devi Hospital, Amritsar",
-          "Senior Resident, Sharda Hospital and Adesh Medical College"
+      "Consultant Gastroenterologist & Liver Transplant Specialist, Paras Health, Panchkula",
+      "Senior Resident, DM Hepatology, PGIMER Chandigarh",
+      "Consultant at Parvati Devi Hospital, Amritsar",
+      "Senior Resident, Sharda Hospital and Adesh Medical College"
     ],
     treatments: [],
     bio: [
-          "Dr. Akash Gandotra is a PGIMER-trained hepatologist and certified bariatric endoscopist with over 10 years of clinical and interventional practice.",
-          "He provides comprehensive evaluations for liver transplant candidates and recipients, as well as minimally invasive endoscopic bariatric solutions for weight management and non-alcoholic steatohepatitis (NASH).",
-          "He assists overseas visitors with detailed liver health assessments, endoscopic screenings, and personalized digestive health programs."
+      "Dr. Akash Gandotra is a PGIMER-trained hepatologist and certified bariatric endoscopist with over 10 years of clinical and interventional practice.",
+      "He provides comprehensive evaluations for liver transplant candidates and recipients, as well as minimally invasive endoscopic bariatric solutions for weight management and non-alcoholic steatohepatitis (NASH).",
+      "He assists overseas visitors with detailed liver health assessments, endoscopic screenings, and personalized digestive health programs."
     ],
   },
   {
@@ -3016,28 +3377,28 @@ export const DOCTORS: Doctor[] = [
     type: 'doctor',
     shortName: 'Dr. Chawla',
     quals: [
-          "MBBS",
-          "MD (Internal Medicine)",
-          "DrNB (Clinical Haematology) - National Board of Examinations",
-          "Fellowship in Bone Marrow Transplantation (BMT)",
-          "Member of the Indian Society of Haematology and Blood Transfusion (ISHBT)"
+      "MBBS",
+      "MD (Internal Medicine)",
+      "DrNB (Clinical Haematology) - National Board of Examinations",
+      "Fellowship in Bone Marrow Transplantation (BMT)",
+      "Member of the Indian Society of Haematology and Blood Transfusion (ISHBT)"
     ],
     highlights: [
-          "Over 12 years of specialized clinical experience in haematology and stem cell transplantation",
-          "Expert in treatment of acute and chronic leukemias (AML, ALL, CML, CLL)",
-          "Specialist in Hodgkin & Non-Hodgkin lymphomas and multiple myeloma",
-          "Advanced management of myelodysplastic syndrome (MDS) and aplastic anemia",
-          "Comprehensive autologous and allogeneic bone marrow transplantation programs"
+      "Over 12 years of specialized clinical experience in haematology and stem cell transplantation",
+      "Expert in treatment of acute and chronic leukemias (AML, ALL, CML, CLL)",
+      "Specialist in Hodgkin & Non-Hodgkin lymphomas and multiple myeloma",
+      "Advanced management of myelodysplastic syndrome (MDS) and aplastic anemia",
+      "Comprehensive autologous and allogeneic bone marrow transplantation programs"
     ],
     experience: [
-          "Senior Consultant, Clinical Haematology & BMT Physician, Livasa Hospital, Mohali",
-          "Senior Haematologist and BMT Consultant at leading tertiary blood cancer institutions"
+      "Senior Consultant, Clinical Haematology & BMT Physician, Livasa Hospital, Mohali",
+      "Senior Haematologist and BMT Consultant at leading tertiary blood cancer institutions"
     ],
     treatments: [],
     bio: [
-          "Dr. Mukesh Chawla is a specialist clinical haematologist and bone marrow transplant physician with more than 12 years of clinical excellence.",
-          "He specializes in managing malignant and non-malignant blood conditions including leukemia, lymphoma, multiple myeloma, thalassemia, and aplastic anemia. He is experienced in conducting autologous and allogeneic stem cell transplants.",
-          "For overseas patients requiring hematology consultations or bone marrow transplant planning, Dr. Chawla conducts rigorous diagnostic reviews and treatment sequencing."
+      "Dr. Mukesh Chawla is a specialist clinical haematologist and bone marrow transplant physician with more than 12 years of clinical excellence.",
+      "He specializes in managing malignant and non-malignant blood conditions including leukemia, lymphoma, multiple myeloma, thalassemia, and aplastic anemia. He is experienced in conducting autologous and allogeneic stem cell transplants.",
+      "For overseas patients requiring hematology consultations or bone marrow transplant planning, Dr. Chawla conducts rigorous diagnostic reviews and treatment sequencing."
     ],
   },
 ];
