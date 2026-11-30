@@ -133,8 +133,6 @@ export type ConsultationFormValues = z.infer<typeof consultationSchema>;
 /* Constants & Options                                                */
 /* ------------------------------------------------------------------ */
 
-const COUNTRY_OPTIONS = COUNTRIES.map((c) => c.name);
-
 const TREATMENT_OPTIONS = [
   'Orthopaedics & Joint Care',
   'Cosmetic Surgery',

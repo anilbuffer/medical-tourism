@@ -187,6 +187,7 @@ export const CHANDIGARH_TRICITY_CONFIG = {
     UZ: { city: 'Tashkent', line: 'One stop via Delhi' },
     KZ: { city: 'Almaty', line: 'One stop via Delhi' },
     GB: { city: 'London', line: 'One stop via Delhi' },
+    US: { city: 'New York', line: 'One stop via Delhi' },
     CA: { city: 'Toronto', line: 'One stop via Delhi' },
     DE: { city: 'Frankfurt', line: 'One stop via Delhi' },
   } as Record<string, { city: string; line: string }>,
