@@ -22,7 +22,7 @@ import {
 } from 'lucide-react';
 
 type FilterType = 'all' | 'ortho' | 'dental' | 'cosmetic' | 'fertility' | 'eye' | 'cardiac';
-type HospitalFilter = 'all' | 'ace-heart-institute' | 'fortis-mohali' | 'max-super-speciality-mohali' | 'landmark-chandigarh' | 'livasa-mohali';
+type HospitalFilter = 'all' | 'ace-heart-institute' | 'fortis-mohali' | 'max-super-speciality-mohali' | 'landmark-chandigarh' | 'livasa-mohali' | 'sohana-mohali' | 'sangam-netralaya';
 
 const HOSPITAL_NAMES: Record<string, string> = {
   'ace-heart-institute': 'ACE Heart Institute',
@@ -30,6 +30,8 @@ const HOSPITAL_NAMES: Record<string, string> = {
   'max-super-speciality-mohali': 'Max Super Speciality',
   'landmark-chandigarh': 'Landmark Hospital',
   'livasa-mohali': 'Livasa Hospital',
+  'sohana-mohali': 'Sohana Hospital',
+  'sangam-netralaya': 'Sangam Netralaya',
 };
 
 export function DoctorsGrid() {
@@ -66,6 +68,8 @@ export function DoctorsGrid() {
     { id: 'max-super-speciality-mohali', label: 'Max Mohali' },
     { id: 'landmark-chandigarh', label: 'Landmark Hospital' },
     { id: 'livasa-mohali', label: 'Livasa Hospital' },
+    { id: 'sohana-mohali', label: 'Sohana Hospital' },
+    { id: 'sangam-netralaya', label: 'Sangam Netralaya' },
   ] as const;
 
   const filteredDoctors = DOCTORS.filter((doc) => {
@@ -102,7 +106,7 @@ export function DoctorsGrid() {
             </span>
           </h2>
           <p className="mt-2 text-sm sm:text-base text-gray-600">
-            Verified specialists across ACE Heart Institute, Fortis Mohali, Max Super Speciality Mohali, Landmark Hospital Chandigarh, and Livasa Hospital.
+            Verified specialists across ACE Heart Institute, Fortis Mohali, Max Super Speciality Mohali, Landmark Hospital Chandigarh, Livasa Hospital, Sohana Hospital, and Sangam Netralaya.
           </p>
         </div>
 
