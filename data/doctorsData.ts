@@ -2450,7 +2450,7 @@ export const DOCTORS: Doctor[] = [
     group: 'fertility',
     groupLabel: 'Fertility & IVF',
     years: '22+',
-    img: '/images/doctors/dr-vijaya-gupta.jpg',
+    img: '/images/doctors/dr-vijaya-gupta.png',
     initials: 'VG',
     hospital: 'landmark-chandigarh',
     type: 'doctor',
