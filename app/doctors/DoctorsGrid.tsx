@@ -64,7 +64,7 @@ export function DoctorsGrid() {
   const hospitalTabs = [
     { id: 'all', label: 'All Hospitals' },
     { id: 'ace-heart-institute', label: 'ACE Heart Institute' },
-    { id: 'fortis-mohali', label: 'Fortis Mohali' },
+    // { id: 'fortis-mohali', label: 'Fortis Mohali' },
     { id: 'max-super-speciality-mohali', label: 'Max Mohali' },
     { id: 'landmark-chandigarh', label: 'Landmark Hospital' },
     { id: 'livasa-mohali', label: 'Livasa Hospital' },
