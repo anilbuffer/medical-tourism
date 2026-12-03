@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useCallback, useRef } from 'react';
+import React, { useState, useEffect, useCallback, useRef, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion, useInView } from 'framer-motion';
@@ -11,14 +11,26 @@ interface HospitalsSectionProps {
   onOpenConsultation?: (hospitalName?: string) => void;
 }
 
+const getCircularOffset = (idx: number, activeIndex: number, total: number): number => {
+  let offset = idx - activeIndex;
+  if (offset > total / 2) offset -= total;
+  if (offset < -total / 2) offset += total;
+  return offset;
+};
+
 export const HospitalsSection: React.FC<HospitalsSectionProps> = ({ onOpenConsultation }) => {
   const sectionRef = useRef<HTMLElement>(null);
-  const isInView = useInView(sectionRef, { once: true, amount: 0.2 });
+  const isInView = useInView(sectionRef, { amount: 0.2 });
 
   const [selectedCountry, setSelectedCountry] = useState<string>('all');
-  const [activeIndex, setActiveIndex] = useState<number>(0);
+  const [{ activeIndex, prevActiveIndex, prevCountry }, setSlideState] = useState<{
+    activeIndex: number;
+    prevActiveIndex: number | null;
+    prevCountry: string;
+  }>({ activeIndex: 0, prevActiveIndex: null, prevCountry: 'all' });
   const [windowWidth, setWindowWidth] = useState<number>(1200);
   const [isHovered, setIsHovered] = useState<boolean>(false);
+  const [isPageVisible, setIsPageVisible] = useState<boolean>(true);
 
   // Mouse drag navigation state
   const [isMouseDown, setIsMouseDown] = useState<boolean>(false);
@@ -26,12 +38,15 @@ export const HospitalsSection: React.FC<HospitalsSectionProps> = ({ onOpenConsul
   const [dragDeltaX, setDragDeltaX] = useState<number>(0);
   const hasDraggedRef = useRef<boolean>(false);
 
-  const prevOffsetsRef = useRef<{ [id: string]: number }>({});
   const touchStartXRef = useRef<number | null>(null);
 
-  const filteredCards = selectedCountry === 'all'
-    ? HOSPITALS_SECTION.cards
-    : HOSPITALS_SECTION.cards.filter(c => c.country === selectedCountry);
+  const filteredCards = useMemo(
+    () =>
+      selectedCountry === 'all'
+        ? HOSPITALS_SECTION.cards
+        : HOSPITALS_SECTION.cards.filter((c) => c.country === selectedCountry),
+    [selectedCountry]
+  );
 
   const total = filteredCards.length;
 
@@ -43,23 +58,54 @@ export const HospitalsSection: React.FC<HospitalsSectionProps> = ({ onOpenConsul
     return () => window.removeEventListener('resize', handleResize);
   }, []);
 
+  const goToIndex = useCallback(
+    (nextOrUpdater: number | ((prev: number) => number)) => {
+      setSlideState((prev) => {
+        const nextIndex =
+          typeof nextOrUpdater === 'function' ? nextOrUpdater(prev.activeIndex) : nextOrUpdater;
+        return {
+          activeIndex: nextIndex,
+          prevActiveIndex: prev.activeIndex,
+          prevCountry: selectedCountry,
+        };
+      });
+    },
+    [selectedCountry]
+  );
+
   // Circular navigation functions (never ends)
   const scrollNext = useCallback(() => {
-    setActiveIndex((prev) => (prev + 1) % total);
-  }, [total]);
+    goToIndex((prev) => (prev + 1) % total);
+  }, [goToIndex, total]);
 
   const scrollPrev = useCallback(() => {
-    setActiveIndex((prev) => (prev - 1 + total) % total);
-  }, [total]);
+    goToIndex((prev) => (prev - 1 + total) % total);
+  }, [goToIndex, total]);
 
-  // Autoplay with hover/drag pause (starts only once user reaches the section)
+  // Pause autoplay and reset drag state when tab is hidden or minimized
   useEffect(() => {
-    if (!isInView || isHovered || isMouseDown || total <= 1) return;
+    const handleVisibilityChange = () => {
+      const visible = !document.hidden;
+      setIsPageVisible(visible);
+      if (visible) {
+        setIsMouseDown(false);
+        setDragStartX(null);
+        setDragDeltaX(0);
+      }
+    };
+    handleVisibilityChange();
+    document.addEventListener('visibilitychange', handleVisibilityChange);
+    return () => document.removeEventListener('visibilitychange', handleVisibilityChange);
+  }, []);
+
+  // Autoplay with visibility, viewport, hover, and drag pause
+  useEffect(() => {
+    if (!isInView || !isPageVisible || isHovered || isMouseDown || total <= 1) return;
     const timer = setInterval(() => {
-      setActiveIndex((prev) => (prev + 1) % total);
+      goToIndex((prev) => (prev + 1) % total);
     }, 5000);
     return () => clearInterval(timer);
-  }, [isInView, activeIndex, total, isHovered, isMouseDown]);
+  }, [isInView, isPageVisible, total, isHovered, isMouseDown, goToIndex]);
 
   // Touch Swipe handlers
   const onTouchStart = (e: React.TouchEvent) => {
@@ -202,7 +248,7 @@ export const HospitalsSection: React.FC<HospitalsSectionProps> = ({ onOpenConsul
                   key={c.id}
                   onClick={() => {
                     setSelectedCountry(c.id);
-                    setActiveIndex(0);
+                    setSlideState({ activeIndex: 0, prevActiveIndex: null, prevCountry: c.id });
                   }}
                   type="button"
                   className={`h-[38px] px-5 rounded-full text-sm sm:text-base font-medium inline-flex items-center justify-center transition-all cursor-pointer ${
@@ -241,10 +287,7 @@ export const HospitalsSection: React.FC<HospitalsSectionProps> = ({ onOpenConsul
           onMouseUp={onMouseUp}
         >
           {filteredCards.map((hospital, idx) => {
-            // Circular offset around activeIndex
-            let offset = idx - activeIndex;
-            if (offset > total / 2) offset -= total;
-            if (offset < -total / 2) offset += total;
+            const offset = getCircularOffset(idx, activeIndex, total);
 
             const isActive = offset === 0;
             const style = getCardStyle(offset);
@@ -253,30 +296,25 @@ export const HospitalsSection: React.FC<HospitalsSectionProps> = ({ onOpenConsul
             const animatedX = Math.round(style.x + (isMouseDown ? dragDeltaX * 0.25 : 0));
 
             // Avoid long cross-screen animations when items wrap across the far edges
-            const prevOffset = prevOffsetsRef.current[hospital.id];
-            const isWrapping = 
-              (prevOffset !== undefined && Math.abs(prevOffset - offset) > 2);
-            prevOffsetsRef.current[hospital.id] = offset;
+            const prevOffset =
+              prevActiveIndex !== null && prevCountry === selectedCountry
+                ? getCircularOffset(idx, prevActiveIndex, total)
+                : undefined;
+            const isWrapping =
+              prevOffset !== undefined && Math.abs(prevOffset - offset) > 2;
 
             return (
-              <motion.div
+              <div
                 key={hospital.id}
-                animate={{
-                  x: animatedX,
-                  scale: style.scale,
-                  rotateY: style.rotateY,
-                  z: style.translateZ,
-                  opacity: style.opacity,
-                }}
-                transition={
-                  isWrapping
-                    ? { duration: 0 }
-                    : isMouseDown
-                    ? { duration: 0.05, ease: 'linear' }
-                    : { duration: 0.55, ease: [0.16, 1, 0.3, 1] }
-                }
                 style={{
                   zIndex: style.zIndex,
+                  opacity: style.opacity,
+                  transform: `translate3d(${animatedX}px, 0, ${style.translateZ}px) scale(${style.scale}) rotateY(${style.rotateY}deg)`,
+                  transition: isMouseDown
+                    ? 'transform 50ms linear'
+                    : isWrapping
+                    ? 'none'
+                    : 'transform 550ms cubic-bezier(0.16, 1, 0.3, 1)',
                   transformStyle: 'flat',
                   backfaceVisibility: 'hidden',
                   WebkitBackfaceVisibility: 'hidden',
@@ -287,7 +325,7 @@ export const HospitalsSection: React.FC<HospitalsSectionProps> = ({ onOpenConsul
                     return;
                   }
                   if (!isActive) {
-                    setActiveIndex(idx);
+                    goToIndex(idx);
                   } else if (onOpenConsultation) {
                     onOpenConsultation(hospital.name);
                   }
@@ -394,7 +432,7 @@ export const HospitalsSection: React.FC<HospitalsSectionProps> = ({ onOpenConsul
                   )}
                 </div>
 
-              </motion.div>
+              </div>
             );
           })}
         </div>
@@ -459,7 +497,7 @@ export const HospitalsSection: React.FC<HospitalsSectionProps> = ({ onOpenConsul
               {filteredCards.map((_, index) => (
                 <button
                   key={index}
-                  onClick={() => setActiveIndex(index)}
+                  onClick={() => goToIndex(index)}
                   type="button"
                   className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
                     index === activeIndex
