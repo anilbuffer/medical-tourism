@@ -153,7 +153,7 @@ export const TREATMENTS: TreatmentItem[] = [
       },
       {
         "period": "Days 3–7",
-        "description": "In-hospital recovery and physiotherapy, then transfer to recovery suite."
+        "description": "In-hospital recovery and physiotherapy, then transfer to recovery accommodation."
       },
       {
         "period": "Weeks 2–3",
@@ -538,7 +538,7 @@ export const TREATMENTS: TreatmentItem[] = [
       },
       {
         "period": "Days 5–10",
-        "description": "Recovery suite recuperation and gentle core physio."
+        "description": "Post-discharge recuperation and gentle core physio."
       },
       {
         "period": "Days 11–14",
@@ -627,7 +627,7 @@ export const TREATMENTS: TreatmentItem[] = [
       },
       {
         "period": "Day 3",
-        "description": "Discharge to hotel or recovery suite."
+        "description": "Discharge to hotel or recovery accommodation."
       },
       {
         "period": "Day 7",
@@ -2344,7 +2344,7 @@ export const WELLNESS_PROGRAMS: WellnessProgram[] = [
   {
     "name": "Post-surgery recovery stay",
     "icon": "bed",
-    "description": "A private en-suite recovery suite in peaceful surroundings, so you leave hospital to somewhere calm and set up for recovery rather than a standard hotel room.",
+    "description": "Calm post-discharge accommodation in peaceful surroundings, arranged around your recovery needs with coordinator support.",
     "features": [
       "Peaceful recovery accommodation",
       "Doctor-approved meals",
@@ -2362,7 +2362,7 @@ export const WELLNESS_PROGRAMS: WellnessProgram[] = [
     ]
   },
   {
-    "name": "Hill recovery retreat",
+    "name": "Optional hill recovery retreat",
     "icon": "leaf",
     "description": "Once your doctor is happy for you to leave the city, some patients spend the last part of their stay in the Kasauli hills, about two hours away, before flying home.",
     "features": [

@@ -26,11 +26,11 @@ import {
 export const metadata = {
   title: 'Care Services: Everything Handled | Your Medicare Trip',
   description:
-    'Hill recovery stays, dedicated patient care coordination, curated nutrition, transfers, and experienced specialist doctors: what we arrange for every patient.',
+    'Dedicated patient care coordination, curated nutrition, transfers, experienced specialist doctors, and optional hill recovery stays: what we arrange for patients.',
   alternates: { canonical: 'https://www.yourmedicaretrip.com/care-services' },
   openGraph: {
     title: 'Care Services: Everything Handled | Your Medicare Trip',
-    description: 'Hill recovery stays, dedicated patient care coordination, transfers, curated nutrition, and experienced specialist doctors: what we arrange for every patient.',
+    description: 'Dedicated patient care coordination, curated nutrition, transfers, experienced specialist doctors, and optional hill recovery stays: what we arrange for patients.',
     url: 'https://www.yourmedicaretrip.com/care-services',
     type: 'website',
     images: [{ url: '/images/hero/care-services-hero.jpg', width: 1200, height: 630, alt: 'Care Services' }],
@@ -38,20 +38,20 @@ export const metadata = {
   twitter: {
     card: 'summary_large_image',
     title: 'Care Services: Everything Handled | Your Medicare Trip',
-    description: 'Hill recovery stays, dedicated patient care coordination, transfers, curated nutrition, and experienced specialist doctors: what we arrange for every patient.',
+    description: 'Dedicated patient care coordination, curated nutrition, transfers, experienced specialist doctors, and optional hill recovery stays: what we arrange for patients.',
     images: ['/images/hero/care-services-hero.jpg'],
   },
 };
 
 const INCLUDED_SERVICES = [
   {
-    title: 'Hill Recovery Stay',
+    title: 'Hill Recovery Stay (Optional)',
     icon: BedDouble,
     imageSrc: '/images/services/recovery-stay.jpg',
-    imageAlt: 'Private deluxe recovery suite with scenic views',
+    imageAlt: 'Optional hill recovery stay with scenic views',
     description:
-      'Private deluxe en-suite recovery accommodation in quiet, clean surroundings. You leave the hospital ward for somewhere peaceful, scenic, and set up for rest, not a busy hotel.',
-    pills: ['Private en-suite room', 'Tranquil recovery setting', 'Housekeeping and laundry'],
+      'Once your doctor clears you, you can choose an optional quiet stay in the nearby Kasauli hills for rest in peaceful, scenic surroundings before flying home.',
+    pills: ['Optional hill retreat', 'Tranquil recovery setting', 'Coordinator support'],
   },
   {
     title: 'Patient Care Coordinator',

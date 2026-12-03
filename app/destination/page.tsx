@@ -143,7 +143,7 @@ export default function DestinationPage() {
                   <span className="w-5 h-5 rounded-full bg-[#dcf1f8] text-[#0b383e] flex items-center justify-center shrink-0 mt-0.5">
                     <Check className="w-3.5 h-3.5 stroke-[2.5]" />
                   </span>
-                  <span>Recovery suites close to the hospitals</span>
+                  <span>Recovery accommodation close to the hospitals</span>
                 </li>
                 <li className="flex items-start gap-3 text-[16px] text-medium leading-relaxed">
                   <span className="w-5 h-5 rounded-full bg-[#dcf1f8] text-[#0b383e] flex items-center justify-center shrink-0 mt-0.5">
@@ -329,7 +329,7 @@ export default function DestinationPage() {
                         Partner Hospitals
                       </text>
                       <text x="0" y="20" textAnchor="middle" fontSize="8" fontWeight="600" fill="#d5f1fa">
-                        &amp; Recovery Suites
+                        &amp; Recovery Stays
                       </text>
                     </g>
 

@@ -400,7 +400,7 @@ export default async function HospitalDetailPage({ params }: HospitalPageProps) 
                   'Your written quote and the hospital\'s visa invitation letter',
                   'Admission paperwork, deposits and billing queries',
                   'A coordinator with you on admission, surgery day and discharge',
-                  'Transfers between the hospital, your recovery suite and the airport',
+                  'Transfers between the hospital, your accommodation and the airport',
                   'Your discharge summary, reports and images in English',
                 ].map((item, idx) => (
                   <li key={idx} className="flex items-start gap-3 text-[16px] text-medium leading-relaxed">

@@ -14,14 +14,14 @@ import { ContactSection } from '@/components/ContactSection';
 export const metadata: Metadata = {
   title: 'Your Medicare Trip | World-Class Medical Care & Surgery in India',
   description:
-    'Top specialist doctors and JCI-accredited hospital partners in India. Save up to 70% on orthopaedics, fertility, cardiac & cosmetic procedures with luxury aftercare recovery suites, 24/7 personal concierge, and comprehensive complication insurance.',
+    'Top specialist doctors and JCI-accredited hospital partners in India. Save up to 70% on orthopaedics, fertility, cardiac & cosmetic procedures, with dedicated care coordination and optional hill recovery.',
   alternates: {
     canonical: 'https://www.yourmedicaretrip.com',
   },
   openGraph: {
     title: 'Your Medicare Trip | World-Class Medical Care & Surgery in India',
     description:
-      'Top specialist doctors and JCI-accredited hospital partners in India. Save up to 70% on orthopaedics, fertility, cardiac & cosmetic procedures with luxury aftercare recovery suites, 24/7 personal concierge, and comprehensive complication insurance.',
+      'Top specialist doctors and JCI-accredited hospital partners in India. Save up to 70% on orthopaedics, fertility, cardiac & cosmetic procedures, with dedicated care coordination and optional hill recovery.',
     url: 'https://www.yourmedicaretrip.com',
     siteName: 'Your Medicare Trip',
     images: [
@@ -52,7 +52,7 @@ export const metadata: Metadata = {
     'top doctors in India medical travel',
     'JCI accredited hospitals India',
     'healthcare concierge service',
-    'medical travel aftercare recovery suites',
+    'medical travel aftercare India',
   ],
 };
 

@@ -61,7 +61,7 @@ const CRITERIA_CARDS = [
     icon: MapPin,
     title: 'Close together',
     description:
-      'All within the tricity, so your recovery suite, hospital and airport are short drives apart.',
+      'All within the tricity, so your accommodation, hospital and airport are short drives apart.',
     chipBg: 'bg-[#eef6f5] text-[#095458]',
   },
 ];
