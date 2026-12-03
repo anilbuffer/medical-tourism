@@ -179,7 +179,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 }) => {
   const titleId = useId();
 
-  const [step, setStep] = useState<1 | 2 | 3>(2);
+  const [step, setStep] = useState<1 | 2 | 3>(1);
   const [apiError, setApiError] = useState<string | null>(null);
   const [referenceId, setReferenceId] = useState<string>('PT-2026-000178');
   const [submittedData, setSubmittedData] = useState<ConsultationFormValues | null>(null);
