@@ -375,8 +375,6 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
           ? data.countryOther.trim()
           : data.country;
 
-      const preferredCity = data.preferredHospitalOrCity?.trim() || undefined;
-
       const payload: CreateLeadPayload = {
         fullName: data.fullName.trim(),
         email: data.email.trim().toLowerCase(),
@@ -386,7 +384,6 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
         notes,
         privacyConsentGiven: true,
         referralSource,
-        ...(preferredCity ? { preferredCity } : {}),
         ...(referralPartnerId ? { referralPartnerId } : {}),
         ...(referralSourceOther ? { referralSourceOther } : {}),
       };
