@@ -87,7 +87,7 @@ export const HOSPITALS: Hospital[] = [
     city: 'Sector 69, Mohali, Punjab',
     focus: 'Cardiovascular & chest medicine, complex angioplasty, TAVR & structural heart interventions',
     img: '/images/hospitals/ace-heart-hospital.png',
-    badge: 'Super-Speciality Heart Institute',
+    badge: 'NABH Accredited',
     specialties: ['cardiac'],
     treatments: ['coronary-angioplasty', 'heart-valve-replacement', 'pacemaker-aicd-implantation'],
     about:
