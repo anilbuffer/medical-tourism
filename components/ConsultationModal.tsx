@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useEffect, useState, useId, useCallback } from 'react';
+import React, { useEffect, useState, useId, useCallback, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Check, Loader2, AlertCircle } from 'lucide-react';
 import { useForm, Controller } from 'react-hook-form';
@@ -15,32 +15,27 @@ import {
   createLead,
   getReferralSources,
   type CreateLeadPayload,
-  type ReferralSourceOption,
   type ReferralSourceType,
   type ApiErrorResponse,
 } from '@/services/leads';
-
-/* ------------------------------------------------------------------ */
-/* Phone formatting & validation helpers (International format)      */
-/* ------------------------------------------------------------------ */
-
-/**
- * Standard international phone validation:
- * Allows optional leading '+', digits, spaces, hyphens, and parentheses.
- * Ensures total digit count is between 7 and 16 digits.
- */
-export function isValidInternationalPhone(value: string): boolean {
-  const digits = value.replace(/\D/g, '');
-  if (digits.length < 7 || digits.length > 16) return false;
-  return /^\+?[\d\s\-()]{7,25}$/.test(value.trim());
-}
-
-export function cleanPhone(value: string): string {
-  const trimmed = value.trim();
-  const hasPlus = trimmed.startsWith('+');
-  const digits = trimmed.replace(/\D/g, '');
-  return hasPlus ? `+${digits}` : digits;
-}
+import {
+  VALIDATION_LIMITS,
+  getCountryCallingCodeHint,
+  getPhoneExample,
+  sanitizePhoneInput,
+  validatePhoneNumber,
+  normalizePhoneToE164,
+  formatDobForDb,
+  requiredNameSchema,
+  requiredEmailSchema,
+  requiredDobSchema,
+  requiredSelectSchema,
+  optionalShortTextSchema,
+  optionalLongTextSchema,
+  requiredConsentSchema,
+  validateConditionalOtherField,
+} from '@/lib/validation';
+import { DobPicker } from '@/components/ui/DobPicker';
 
 /* ------------------------------------------------------------------ */
 /* Form Schema & Types (Zod)                                          */
@@ -49,82 +44,61 @@ export function cleanPhone(value: string): string {
 export const consultationSchema = z
   .object({
     // Part 1 fields
-    fullName: z
-      .string()
-      .trim()
-      .min(2, 'Please enter your full name'),
-    country: z
-      .string()
-      .trim()
-      .min(1, 'Please select your country')
-      .refine((val) => val !== 'Select', 'Please select your country'),
-    countryOther: z.string().optional(),
-    phone: z
-      .string()
-      .trim()
-      .min(1, 'Please enter your phone number')
-      .refine(
-        (val) => isValidInternationalPhone(val),
-        'Please enter a valid phone number (7 to 16 digits with optional +, spaces, or hyphens)'
-      ),
-    email: z
-      .string()
-      .trim()
-      .email('Please enter a valid email address'),
-    treatmentCategory: z
-      .string()
-      .trim()
-      .min(1, 'Please select a treatment')
-      .refine((val) => val !== 'Select', 'Please select a treatment'),
-    referralSourceKey: z
-      .string()
-      .trim()
-      .min(1, 'Please tell us where you heard about Your Medicare Trip')
-      .refine(
-        (val) => val !== 'Select',
-        'Please tell us where you heard about Your Medicare Trip'
-      ),
-    referralSourceOther: z.string().optional(),
-    tellUsMore: z.string().optional(),
-    privacyConsentGiven: z.boolean().refine((val) => val === true, {
-      message: 'You must agree to the privacy policy to continue',
-    }),
+    fullName: requiredNameSchema('full name'),
+    country: requiredSelectSchema('Please select your country'),
+    countryOther: z.string().trim().optional(),
+    phone: z.string().trim(),
+    email: requiredEmailSchema(),
+    treatmentCategory: requiredSelectSchema('Please select a treatment'),
+    referralSourceKey: requiredSelectSchema(
+      'Please tell us where you heard about Your Medicare Trip'
+    ),
+    referralSourceOther: z.string().trim().optional(),
+    tellUsMore: optionalLongTextSchema(
+      VALIDATION_LIMITS.LONG_TEXT_MAX,
+      'Additional details'
+    ),
+    privacyConsentGiven: requiredConsentSchema(
+      'You must agree to the privacy policy to continue'
+    ),
 
     // Part 2 fields
-    patientAgeOrDob: z
-      .string()
-      .trim()
-      .min(1, "Please provide the patient's age or date of birth"),
+    patientDob: requiredDobSchema(),
     doctorBudgetPreference: z
       .string()
       .min(1, 'Please select a doctor recommendation preference'),
     treatmentTimeline: z
       .string()
       .min(1, 'Please select your planned timeline'),
-    preferredHospitalOrCity: z.string().optional(),
+    preferredHospitalOrCity: optionalShortTextSchema(
+      VALIDATION_LIMITS.SHORT_TEXT_MAX,
+      'Preferred hospital or city'
+    ),
   })
   .superRefine((data, ctx) => {
-    if (
-      data.country === 'Other' &&
-      (!data.countryOther || !data.countryOther.trim())
-    ) {
+    const phoneResult = validatePhoneNumber(data.phone, data.country);
+    if (!phoneResult.valid) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: 'Please enter your country name',
-        path: ['countryOther'],
+        message: phoneResult.error || 'Please enter a valid phone number',
+        path: ['phone'],
       });
     }
 
-    if (
-      data.referralSourceKey === 'other' &&
-      (!data.referralSourceOther || !data.referralSourceOther.trim())
-    ) {
-      ctx.addIssue({
-        code: z.ZodIssueCode.custom,
-        message: 'Please specify where you heard about us',
-        path: ['referralSourceOther'],
-      });
-    }
+    validateConditionalOtherField(ctx, {
+      isRequired: data.country === 'Other',
+      value: data.countryOther,
+      path: 'countryOther',
+      emptyMessage: 'Please enter your country name',
+      requireLetters: true,
+    });
+
+    validateConditionalOtherField(ctx, {
+      isRequired: data.referralSourceKey === 'other',
+      value: data.referralSourceOther,
+      path: 'referralSourceOther',
+      emptyMessage: 'Please specify where you heard about us',
+    });
   });
 
 export type ConsultationFormValues = z.infer<typeof consultationSchema>;
@@ -205,7 +179,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 }) => {
   const titleId = useId();
 
-  const [step, setStep] = useState<1 | 2 | 3>(1);
+  const [step, setStep] = useState<1 | 2 | 3>(2);
   const [apiError, setApiError] = useState<string | null>(null);
   const [referenceId, setReferenceId] = useState<string>('PT-2026-000178');
   const [submittedData, setSubmittedData] = useState<ConsultationFormValues | null>(null);
@@ -243,9 +217,10 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
     control,
     trigger,
     setValue,
+    setError,
     reset,
     watch,
-    formState: { errors },
+    formState: { errors, touchedFields },
   } = useForm<ConsultationFormValues>({
     resolver: zodResolver(consultationSchema),
     mode: 'onTouched',
@@ -260,7 +235,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
       referralSourceOther: '',
       tellUsMore: '',
       privacyConsentGiven: false,
-      patientAgeOrDob: '',
+      patientDob: '',
       doctorBudgetPreference: '',
       treatmentTimeline: '',
       preferredHospitalOrCity: '',
@@ -269,6 +244,27 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
   const selectedReferralKey = watch('referralSourceKey');
   const selectedCountryValue = watch('country');
+  const phoneValue = watch('phone') ?? '';
+  const tellUsMoreValue = watch('tellUsMore') ?? '';
+  const countryDialHint = getCountryCallingCodeHint(selectedCountryValue);
+
+  const prevCountryRef = useRef(selectedCountryValue);
+
+  // Re-validate phone whenever country changes and user has typed/touched phone or has a phone error
+  useEffect(() => {
+    if (prevCountryRef.current === selectedCountryValue) return;
+    prevCountryRef.current = selectedCountryValue;
+
+    if (phoneValue.trim().length > 0 || errors.phone || touchedFields.phone) {
+      void trigger('phone');
+    }
+  }, [
+    selectedCountryValue,
+    phoneValue,
+    errors.phone,
+    touchedFields.phone,
+    trigger,
+  ]);
 
   // Keep defaults updated when preselected treatment or selected specialty changes
   useEffect(() => {
@@ -312,17 +308,21 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   // Step 1 -> Step 2 validation
   const handleContinue = async () => {
     setApiError(null);
-    const valid = await trigger([
-      'fullName',
-      'country',
-      'countryOther',
-      'phone',
-      'email',
-      'treatmentCategory',
-      'referralSourceKey',
-      'referralSourceOther',
-      'privacyConsentGiven',
-    ]);
+    const valid = await trigger(
+      [
+        'fullName',
+        'country',
+        'countryOther',
+        'phone',
+        'email',
+        'treatmentCategory',
+        'referralSourceKey',
+        'referralSourceOther',
+        'tellUsMore',
+        'privacyConsentGiven',
+      ],
+      { shouldFocus: true }
+    );
 
     if (valid) {
       setStep(2);
@@ -334,16 +334,15 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
     setApiError(null);
 
     try {
-      const formattedPhone = cleanPhone(data.phone) || data.phone.trim();
+      const formattedPhone = normalizePhoneToE164(data.phone, data.country);
+      const dobForDb = formatDobForDb(data.patientDob);
 
-      // Build structured notes format
+      // Build structured notes format (DOB is pure YYYY-MM-DD without timestamp)
       const noteParts: string[] = [];
       if (data.tellUsMore?.trim()) {
         noteParts.push(data.tellUsMore.trim());
       }
-      if (data.patientAgeOrDob?.trim()) {
-        noteParts.push(`Age / DOB: ${data.patientAgeOrDob.trim()}`);
-      }
+      noteParts.push(`DOB: ${dobForDb}`);
       if (data.doctorBudgetPreference) {
         noteParts.push(`Budget: ${data.doctorBudgetPreference}`);
       }
@@ -376,15 +375,18 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
           ? data.countryOther.trim()
           : data.country;
 
+      const preferredCity = data.preferredHospitalOrCity?.trim() || undefined;
+
       const payload: CreateLeadPayload = {
         fullName: data.fullName.trim(),
-        email: data.email.trim(),
+        email: data.email.trim().toLowerCase(),
         phone: formattedPhone,
         country: resolvedCountry,
         treatmentCategory: data.treatmentCategory,
         notes,
         privacyConsentGiven: true,
         referralSource,
+        ...(preferredCity ? { preferredCity } : {}),
         ...(referralPartnerId ? { referralPartnerId } : {}),
         ...(referralSourceOther ? { referralSourceOther } : {}),
       };
@@ -396,7 +398,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
         setSubmittedData({
           ...data,
           country: resolvedCountry,
-          phone: data.phone.trim(),
+          phone: formattedPhone,
         });
         setStep(3);
       } else {
@@ -405,6 +407,44 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
     } catch (err: unknown) {
       if (axios.isAxiosError<ApiErrorResponse>(err)) {
         const errorData = err.response?.data;
+        const step1FieldMap: Record<string, keyof ConsultationFormValues> = {
+          fullName: 'fullName',
+          email: 'email',
+          phone: 'phone',
+          country: 'country',
+          treatmentCategory: 'treatmentCategory',
+          referralSource: 'referralSourceKey',
+          referralSourceOther: 'referralSourceOther',
+          privacyConsentGiven: 'privacyConsentGiven',
+        };
+        const step2FieldMap: Record<string, keyof ConsultationFormValues> = {
+          preferredCity: 'preferredHospitalOrCity',
+        };
+
+        let shouldReturnToStep1 = false;
+        if (Array.isArray(errorData?.errors)) {
+          for (const item of errorData.errors) {
+            const firstMessage = item.messages?.[0];
+            if (!firstMessage) continue;
+
+            const step1Key = step1FieldMap[item.field];
+            if (step1Key) {
+              setError(step1Key, { type: 'server', message: firstMessage });
+              shouldReturnToStep1 = true;
+              continue;
+            }
+
+            const step2Key = step2FieldMap[item.field];
+            if (step2Key) {
+              setError(step2Key, { type: 'server', message: firstMessage });
+            }
+          }
+        }
+
+        if (shouldReturnToStep1) {
+          setStep(1);
+        }
+
         const errorMsg =
           errorData?.message ||
           (Array.isArray(errorData?.errors)
@@ -497,6 +537,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                   )}
 
                   <form
+                    noValidate
                     onSubmit={(e) => {
                       e.preventDefault();
                       handleContinue();
@@ -505,12 +546,22 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                   >
                     {/* Full Name */}
                     <div>
-                      <label className="block text-xs font-bold text-gray-800 mb-1.5">
-                        Full name
+                      <label
+                        htmlFor={`${titleId}-fullName`}
+                        className="block text-xs font-bold text-gray-800 mb-1.5"
+                      >
+                        Full name <span className="text-red-500">*</span>
                       </label>
                       <input
+                        id={`${titleId}-fullName`}
                         type="text"
+                        autoComplete="name"
+                        maxLength={VALIDATION_LIMITS.NAME_MAX}
                         placeholder="Enter full name"
+                        aria-invalid={!!errors.fullName}
+                        aria-describedby={
+                          errors.fullName ? `${titleId}-fullName-error` : undefined
+                        }
                         {...register('fullName')}
                         className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 ${
                           errors.fullName
@@ -519,7 +570,11 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                         }`}
                       />
                       {errors.fullName && (
-                        <p className="mt-1 text-xs text-red-600 font-medium">
+                        <p
+                          id={`${titleId}-fullName-error`}
+                          role="alert"
+                          className="mt-1 text-xs text-red-600 font-medium"
+                        >
                           {errors.fullName.message}
                         </p>
                       )}
@@ -529,10 +584,19 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
                       {/* Country */}
                       <div>
-                        <label className="block text-xs font-bold text-gray-800 mb-1.5">
-                          Country
+                        <label
+                          htmlFor={`${titleId}-country`}
+                          className="block text-xs font-bold text-gray-800 mb-1.5"
+                        >
+                          Country <span className="text-red-500">*</span>
                         </label>
                         <select
+                          id={`${titleId}-country`}
+                          autoComplete="country-name"
+                          aria-invalid={!!errors.country}
+                          aria-describedby={
+                            errors.country ? `${titleId}-country-error` : undefined
+                          }
                           {...register('country')}
                           className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white ${
                             errors.country
@@ -548,31 +612,65 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                           ))}
                         </select>
                         {errors.country && (
-                          <p className="mt-1 text-xs text-red-600 font-medium">
+                          <p
+                            id={`${titleId}-country-error`}
+                            role="alert"
+                            className="mt-1 text-xs text-red-600 font-medium"
+                          >
                             {errors.country.message}
                           </p>
                         )}
                       </div>
 
-                      {/* Phone / WhatsApp (International format) */}
+                      {/* Phone / WhatsApp (International / Country-aware format) */}
                       <div>
-                        <label className="block text-xs font-bold text-gray-800 mb-1.5">
-                          Phone / WhatsApp
+                        <label
+                          htmlFor={`${titleId}-phone`}
+                          className="block text-xs font-bold text-gray-800 mb-1.5"
+                        >
+                          Phone / WhatsApp{' '}
+                          {countryDialHint && (
+                            <span className="text-gray-500 font-semibold">
+                              ({countryDialHint})
+                            </span>
+                          )}{' '}
+                          <span className="text-red-500">*</span>
                         </label>
                         <Controller
                           name="phone"
                           control={control}
                           render={({ field }) => (
                             <input
+                              id={`${titleId}-phone`}
                               type="tel"
-                              placeholder="Enter phone number (e.g. +968 9123 4567)"
+                              inputMode="tel"
+                              autoComplete="tel"
+                              maxLength={VALIDATION_LIMITS.PHONE_INPUT_MAX}
+                              placeholder={`e.g. ${getPhoneExample(selectedCountryValue)}`}
+                              aria-invalid={!!errors.phone}
+                              aria-describedby={
+                                errors.phone ? `${titleId}-phone-error` : undefined
+                              }
                               value={field.value}
+                              onBlur={field.onBlur}
                               onChange={(e) => {
-                                const sanitized = e.target.value.replace(
-                                  /[^\d\s+\-()]/g,
-                                  ''
-                                );
+                                const input = e.target;
+                                const raw = input.value;
+                                const cursorPos = input.selectionStart ?? raw.length;
+                                const sanitized = sanitizePhoneInput(raw);
+
                                 field.onChange(sanitized);
+
+                                if (sanitized !== raw) {
+                                  const nextCursor = sanitizePhoneInput(
+                                    raw.slice(0, cursorPos)
+                                  ).length;
+                                  requestAnimationFrame(() => {
+                                    if (document.activeElement === input) {
+                                      input.setSelectionRange(nextCursor, nextCursor);
+                                    }
+                                  });
+                                }
                               }}
                               className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 ${
                                 errors.phone
@@ -583,7 +681,11 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                           )}
                         />
                         {errors.phone && (
-                          <p className="mt-1 text-xs text-red-600 font-medium">
+                          <p
+                            id={`${titleId}-phone-error`}
+                            role="alert"
+                            className="mt-1 text-xs text-red-600 font-medium"
+                          >
                             {errors.phone.message}
                           </p>
                         )}
@@ -593,12 +695,24 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                     {/* Conditional Other Country input */}
                     {selectedCountryValue === 'Other' && (
                       <div>
-                        <label className="block text-xs font-bold text-gray-800 mb-1.5">
+                        <label
+                          htmlFor={`${titleId}-countryOther`}
+                          className="block text-xs font-bold text-gray-800 mb-1.5"
+                        >
                           Enter your country name <span className="text-red-500">*</span>
                         </label>
                         <input
+                          id={`${titleId}-countryOther`}
                           type="text"
+                          autoComplete="country-name"
+                          maxLength={VALIDATION_LIMITS.SHORT_TEXT_MAX}
                           placeholder="Enter your country name"
+                          aria-invalid={!!errors.countryOther}
+                          aria-describedby={
+                            errors.countryOther
+                              ? `${titleId}-countryOther-error`
+                              : undefined
+                          }
                           {...register('countryOther')}
                           className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 ${
                             errors.countryOther
@@ -607,7 +721,11 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                           }`}
                         />
                         {errors.countryOther && (
-                          <p className="mt-1 text-xs text-red-600 font-medium">
+                          <p
+                            id={`${titleId}-countryOther-error`}
+                            role="alert"
+                            className="mt-1 text-xs text-red-600 font-medium"
+                          >
                             {errors.countryOther.message}
                           </p>
                         )}
@@ -616,12 +734,23 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
                     {/* Email */}
                     <div>
-                      <label className="block text-xs font-bold text-gray-800 mb-1.5">
-                        Email
+                      <label
+                        htmlFor={`${titleId}-email`}
+                        className="block text-xs font-bold text-gray-800 mb-1.5"
+                      >
+                        Email <span className="text-red-500">*</span>
                       </label>
                       <input
+                        id={`${titleId}-email`}
                         type="email"
+                        inputMode="email"
+                        autoComplete="email"
+                        maxLength={VALIDATION_LIMITS.EMAIL_MAX}
                         placeholder="Enter email address"
+                        aria-invalid={!!errors.email}
+                        aria-describedby={
+                          errors.email ? `${titleId}-email-error` : undefined
+                        }
                         {...register('email')}
                         className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 ${
                           errors.email
@@ -630,7 +759,11 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                         }`}
                       />
                       {errors.email && (
-                        <p className="mt-1 text-xs text-red-600 font-medium">
+                        <p
+                          id={`${titleId}-email-error`}
+                          role="alert"
+                          className="mt-1 text-xs text-red-600 font-medium"
+                        >
                           {errors.email.message}
                         </p>
                       )}
@@ -638,10 +771,20 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
                     {/* Treatment interested in */}
                     <div>
-                      <label className="block text-xs font-bold text-gray-800 mb-1.5">
-                        Treatment interested in
+                      <label
+                        htmlFor={`${titleId}-treatment`}
+                        className="block text-xs font-bold text-gray-800 mb-1.5"
+                      >
+                        Treatment interested in <span className="text-red-500">*</span>
                       </label>
                       <select
+                        id={`${titleId}-treatment`}
+                        aria-invalid={!!errors.treatmentCategory}
+                        aria-describedby={
+                          errors.treatmentCategory
+                            ? `${titleId}-treatment-error`
+                            : undefined
+                        }
                         {...register('treatmentCategory', {
                           onChange: (e) => {
                             const val = e.target.value;
@@ -662,7 +805,11 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                         ))}
                       </select>
                       {errors.treatmentCategory && (
-                        <p className="mt-1 text-xs text-red-600 font-medium">
+                        <p
+                          id={`${titleId}-treatment-error`}
+                          role="alert"
+                          className="mt-1 text-xs text-red-600 font-medium"
+                        >
                           {errors.treatmentCategory.message}
                         </p>
                       )}
@@ -671,7 +818,10 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                     {/* Where did you hear about Your Medicare Trip? (Loaded dynamically from API) */}
                     <div>
                       <div className="flex items-center justify-between mb-1.5">
-                        <label className="block text-xs font-bold text-gray-800">
+                        <label
+                          htmlFor={`${titleId}-referral`}
+                          className="block text-xs font-bold text-gray-800"
+                        >
                           Where did you hear about Your Medicare Trip?{' '}
                           <span className="text-red-500">*</span>
                         </label>
@@ -683,6 +833,13 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                         )}
                       </div>
                       <select
+                        id={`${titleId}-referral`}
+                        aria-invalid={!!errors.referralSourceKey}
+                        aria-describedby={
+                          errors.referralSourceKey
+                            ? `${titleId}-referral-error`
+                            : undefined
+                        }
                         {...register('referralSourceKey')}
                         disabled={isLoadingReferralSources}
                         className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white ${
@@ -711,7 +868,11 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                         })}
                       </select>
                       {errors.referralSourceKey && (
-                        <p className="mt-1 text-xs text-red-600 font-medium">
+                        <p
+                          id={`${titleId}-referral-error`}
+                          role="alert"
+                          className="mt-1 text-xs text-red-600 font-medium"
+                        >
                           {errors.referralSourceKey.message}
                         </p>
                       )}
@@ -737,12 +898,23 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                     {/* Conditional Other input */}
                     {selectedReferralKey === 'other' && (
                       <div>
-                        <label className="block text-xs font-bold text-gray-800 mb-1.5">
+                        <label
+                          htmlFor={`${titleId}-referralOther`}
+                          className="block text-xs font-bold text-gray-800 mb-1.5"
+                        >
                           Please specify <span className="text-red-500">*</span>
                         </label>
                         <input
+                          id={`${titleId}-referralOther`}
                           type="text"
+                          maxLength={VALIDATION_LIMITS.SHORT_TEXT_MAX}
                           placeholder="Please tell us where you heard about us"
+                          aria-invalid={!!errors.referralSourceOther}
+                          aria-describedby={
+                            errors.referralSourceOther
+                              ? `${titleId}-referralOther-error`
+                              : undefined
+                          }
                           {...register('referralSourceOther')}
                           className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 ${
                             errors.referralSourceOther
@@ -751,7 +923,11 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                           }`}
                         />
                         {errors.referralSourceOther && (
-                          <p className="mt-1 text-xs text-red-600 font-medium">
+                          <p
+                            id={`${titleId}-referralOther-error`}
+                            role="alert"
+                            className="mt-1 text-xs text-red-600 font-medium"
+                          >
                             {errors.referralSourceOther.message}
                           </p>
                         )}
@@ -760,15 +936,42 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
                     {/* Tell us more (optional) */}
                     <div>
-                      <label className="block text-xs font-bold text-gray-800 mb-1.5">
-                        Tell us more (optional)
-                      </label>
+                      <div className="flex items-center justify-between mb-1.5">
+                        <label
+                          htmlFor={`${titleId}-tellUsMore`}
+                          className="block text-xs font-bold text-gray-800"
+                        >
+                          Tell us more (optional)
+                        </label>
+                        <span className="text-[11px] text-gray-400 tabular-nums">
+                          {tellUsMoreValue.length}/{VALIDATION_LIMITS.LONG_TEXT_MAX}
+                        </span>
+                      </div>
                       <textarea
+                        id={`${titleId}-tellUsMore`}
                         rows={3}
+                        maxLength={VALIDATION_LIMITS.LONG_TEXT_MAX}
                         placeholder="Enter any details about your condition or requirements"
+                        aria-invalid={!!errors.tellUsMore}
+                        aria-describedby={
+                          errors.tellUsMore ? `${titleId}-tellUsMore-error` : undefined
+                        }
                         {...register('tellUsMore')}
-                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10 text-sm transition-all outline-none bg-white placeholder:text-gray-400 resize-none"
+                        className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 resize-none ${
+                          errors.tellUsMore
+                            ? 'border-red-500 focus:ring-2 focus:ring-red-200'
+                            : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
+                        }`}
                       />
+                      {errors.tellUsMore && (
+                        <p
+                          id={`${titleId}-tellUsMore-error`}
+                          role="alert"
+                          className="mt-1 text-xs text-red-600 font-medium"
+                        >
+                          {errors.tellUsMore.message}
+                        </p>
+                      )}
                     </div>
 
                     {/* Consent Checkbox */}
@@ -776,6 +979,12 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                       <label className="flex items-start gap-2.5 cursor-pointer select-none">
                         <input
                           type="checkbox"
+                          aria-invalid={!!errors.privacyConsentGiven}
+                          aria-describedby={
+                            errors.privacyConsentGiven
+                              ? `${titleId}-consent-error`
+                              : undefined
+                          }
                           {...register('privacyConsentGiven')}
                           className="mt-0.5 w-4 h-4 rounded border-gray-300 text-[#0b383e] focus:ring-[#0b383e] accent-[#0b383e] cursor-pointer"
                         />
@@ -784,7 +993,11 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                         </span>
                       </label>
                       {errors.privacyConsentGiven && (
-                        <p className="mt-1 text-xs text-red-600 font-medium">
+                        <p
+                          id={`${titleId}-consent-error`}
+                          role="alert"
+                          className="mt-1 text-xs text-red-600 font-medium"
+                        >
                           {errors.privacyConsentGiven.message}
                         </p>
                       )}
@@ -822,25 +1035,42 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                     </div>
                   )}
 
-                  <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
-                    {/* Patient Age or DOB */}
+                  <form noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+                    {/* Patient Date of Birth (MM-DD-YYYY in UI -> YYYY-MM-DD in DB) */}
                     <div>
-                      <label className="block text-xs font-bold text-gray-800 mb-1.5">
-                        Patient&apos;s age or date of birth <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        type="text"
-                        placeholder="Enter age or date of birth (e.g. 30 yrs or 29-05-1985)"
-                        {...register('patientAgeOrDob')}
-                        className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 ${
-                          errors.patientAgeOrDob
-                            ? 'border-red-500 focus:ring-2 focus:ring-red-200'
-                            : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
-                        }`}
+                      <div className="flex items-center justify-between mb-1.5">
+                        <label
+                          htmlFor={`${titleId}-patientDob`}
+                          className="block text-xs font-bold text-gray-800"
+                        >
+                          Patient&apos;s date of birth <span className="text-red-500">*</span>
+                        </label>
+                        <span className="text-[11px] text-gray-400">
+                          MM-DD-YYYY
+                        </span>
+                      </div>
+                      <Controller
+                        name="patientDob"
+                        control={control}
+                        render={({ field }) => (
+                          <DobPicker
+                            id={`${titleId}-patientDob`}
+                            value={field.value}
+                            onChange={field.onChange}
+                            onBlur={field.onBlur}
+                            hasError={!!errors.patientDob}
+                            errorId={`${titleId}-patientDob-error`}
+                            disabled={isSubmitting}
+                          />
+                        )}
                       />
-                      {errors.patientAgeOrDob && (
-                        <p className="mt-1 text-xs text-red-600 font-medium">
-                          {errors.patientAgeOrDob.message}
+                      {errors.patientDob && (
+                        <p
+                          id={`${titleId}-patientDob-error`}
+                          role="alert"
+                          className="mt-1 text-xs text-red-600 font-medium"
+                        >
+                          {errors.patientDob.message}
                         </p>
                       )}
                     </div>
@@ -947,15 +1177,39 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
                     {/* Preferred Hospital or City */}
                     <div>
-                      <label className="block text-xs font-bold text-gray-800 mb-1.5">
+                      <label
+                        htmlFor={`${titleId}-preferredCity`}
+                        className="block text-xs font-bold text-gray-800 mb-1.5"
+                      >
                         Do you have any preferred hospital or city?
                       </label>
                       <input
+                        id={`${titleId}-preferredCity`}
                         type="text"
+                        maxLength={VALIDATION_LIMITS.SHORT_TEXT_MAX}
                         placeholder="Enter preferred hospital or city"
+                        aria-invalid={!!errors.preferredHospitalOrCity}
+                        aria-describedby={
+                          errors.preferredHospitalOrCity
+                            ? `${titleId}-preferredCity-error`
+                            : undefined
+                        }
                         {...register('preferredHospitalOrCity')}
-                        className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10 text-sm transition-all outline-none bg-white placeholder:text-gray-400"
+                        className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 ${
+                          errors.preferredHospitalOrCity
+                            ? 'border-red-500 focus:ring-2 focus:ring-red-200'
+                            : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
+                        }`}
                       />
+                      {errors.preferredHospitalOrCity && (
+                        <p
+                          id={`${titleId}-preferredCity-error`}
+                          role="alert"
+                          className="mt-1 text-xs text-red-600 font-medium"
+                        >
+                          {errors.preferredHospitalOrCity.message}
+                        </p>
+                      )}
                     </div>
 
                     {/* Back & Submit Buttons */}

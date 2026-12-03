@@ -4,6 +4,7 @@ import React, { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, ArrowRight } from 'lucide-react';
 import { useChat } from '@/components/providers/ChatProvider';
+import { VALIDATION_LIMITS } from '@/lib/validation';
 
 export interface HeroSearchBoxProps {
   placeholders?: string[];
@@ -69,7 +70,7 @@ export const HeroSearchBox: React.FC<HeroSearchBoxProps> = ({
 
   const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const trimmed = query.trim();
+    const trimmed = query.trim().slice(0, VALIDATION_LIMITS.SEARCH_QUERY_MAX);
     if (onSearch) {
       onSearch(trimmed);
     } else {
@@ -86,6 +87,7 @@ export const HeroSearchBox: React.FC<HeroSearchBoxProps> = ({
     <form
       ref={formRef}
       role="search"
+      noValidate
       autoComplete="off"
       onSubmit={handleSubmit}
       onClick={handleContainerClick}
@@ -108,6 +110,7 @@ export const HeroSearchBox: React.FC<HeroSearchBoxProps> = ({
           ref={inputRef}
           id="ymt-hero-ai"
           type="text"
+          maxLength={VALIDATION_LIMITS.SEARCH_QUERY_MAX}
           value={query}
           onChange={(e) => setQuery(e.target.value)}
           onFocus={() => setIsFocused(true)}

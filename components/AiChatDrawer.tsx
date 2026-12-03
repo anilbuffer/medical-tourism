@@ -14,6 +14,7 @@ import {
 } from 'lucide-react';
 import { useChat } from '@/components/providers/ChatProvider';
 import { useConsultation } from '@/components/providers/AppProviders';
+import { VALIDATION_LIMITS } from '@/lib/validation';
 
 export const AiChatDrawer: React.FC = () => {
   const {
@@ -79,7 +80,7 @@ export const AiChatDrawer: React.FC = () => {
 
   const handleFormSubmit = (e: React.FormEvent) => {
     e.preventDefault();
-    const query = inputValue.trim();
+    const query = inputValue.trim().slice(0, VALIDATION_LIMITS.CHAT_MESSAGE_MAX);
     if (!query || isLoading) return;
     setInputValue('');
     sendMessage(query);
@@ -263,6 +264,7 @@ export const AiChatDrawer: React.FC = () => {
             {/* Footer Input Area */}
             <footer className="p-2.5 sm:p-3 border-t border-[#e6ecea] bg-white flex-none">
               <form
+                noValidate
                 onSubmit={handleFormSubmit}
                 autoComplete="off"
                 className="flex items-center gap-2 border-[1.5px] border-[#e6ecea] focus-within:border-[#5cc8e6] rounded-xl p-1 pl-3.5 bg-white transition-colors"
@@ -273,6 +275,7 @@ export const AiChatDrawer: React.FC = () => {
                 <input
                   id="ymt-chat-input"
                   ref={inputRef}
+                  maxLength={VALIDATION_LIMITS.CHAT_MESSAGE_MAX}
                   value={inputValue}
                   onChange={(e) => setInputValue(e.target.value)}
                   disabled={isLoading}
