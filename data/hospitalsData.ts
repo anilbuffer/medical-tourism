@@ -9,7 +9,7 @@ export const HOSPITALS: Hospital[] = [
     city: 'Mohali, Punjab',
     focus: 'Multi-speciality care, joint replacement & spine',
     img: '/images/hospitals/max-mohali.jpg',
-    badge: 'JCI & NABH Accredited',
+    badge: 'NABH Accredited',
     specialties: ['orthopaedics', 'cosmetic'],
     treatments: ['knee-replacement', 'hip-replacement', 'spine-surgery'],
     about:
