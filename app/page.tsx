@@ -8,6 +8,7 @@ import { HospitalsSection } from '@/components/HospitalsSection';
 import { DoctorsSection } from '@/components/DoctorsSection';
 import { StoriesSection } from '@/components/StoriesSection';
 import { PatientGuidesSection } from '@/components/PatientGuidesSection';
+import { BlogsSection } from '@/components/BlogsSection';
 import { FaqSection } from '@/components/FaqSection';
 import { ContactSection } from '@/components/ContactSection';
 
@@ -85,6 +86,9 @@ export default function HomePage() {
 
       {/* Patient Guides & Travel Advice */}
       <PatientGuidesSection />
+
+      {/* Latest Blog Posts Carousel */}
+      <BlogsSection />
 
       {/* Expert Medical Questions & Answers (SSR) */}
       <FaqSection />
