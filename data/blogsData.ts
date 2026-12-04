@@ -817,4 +817,296 @@ export const BLOGS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: 'is-surgery-in-india-safe',
+    title: 'Is Surgery in India Safe? Twelve Questions to Ask Before You Pay a Deposit',
+    excerpt:
+      'A plain checklist for patients: how to check hospital accreditation, verify your surgeon, read a quote, and plan follow-up before you travel for surgery.',
+    category: 'Safety Guide',
+    lastReviewed: 'December 2026',
+    reviewedBy: 'Your Medicare Trip',
+    publishedAt: '2026-12-04',
+    readMins: 7,
+    coverImage: '/images/hero/hospitals-hero.jpg',
+    coverImageAlt: 'Is Surgery in India Safe? 12 Questions to Ask',
+    seo: {
+      metaTitle: 'Is Surgery in India Safe? 12 Questions to Ask',
+      metaDescription:
+        'A plain checklist for patients: how to check hospital accreditation, verify your surgeon, read a quote, and plan follow-up before you travel for surgery.',
+      focusKeyword: 'is surgery in india safe',
+      secondaryKeywords: [
+        'is medical tourism in india safe',
+        'how to choose a hospital in india for surgery',
+        'medical tourism checklist',
+        'jci nabh hospitals india',
+        'surgery abroad safety',
+      ],
+    },
+    intro: [
+      {
+        type: 'paragraph',
+        text: 'Surgery in India can be safe when you choose an accredited hospital, a verified surgeon and a clear plan for follow-up care. It can go badly when you choose on price alone. No country and no accreditation guarantees a good result, so the useful question is not whether India is safe in general but whether this hospital, this surgeon and this plan are safe for you.',
+      },
+      {
+        type: 'paragraph',
+        text: 'We run a medical travel service, so read our advice with that in mind. We would still rather you ask us all twelve questions below and walk away than book without asking any. Get every answer in writing before you pay a deposit.',
+      },
+    ],
+    sections: [
+      {
+        id: 'why-does-medical-travel-feel-risky',
+        heading: 'Why Does Medical Travel Feel Risky?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Because part of it is. The US CDC says plainly that travelling abroad for care carries risks. Standards differ between facilities, your medical records do not travel with you, medicines can be counterfeit or poor quality in some places, flying after surgery raises the risk of blood clots, and follow-up care at home can be hard to arrange. Most of these risks shrink with planning, which is what the questions below are for.',
+          },
+        ],
+      },
+      {
+        id: 'does-my-own-doctor-agree-i-am-fit-to-travel',
+        heading: '1. Does My Own Doctor Agree I Am Fit to Travel?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Talk to your doctor at home before anything else, ideally four to six weeks before you leave. Ask whether your heart, diabetes, blood pressure or other conditions make travel or surgery riskier. A good overseas hospital will want your full history too, and a good coordinator will ask for it before quoting a price.',
+          },
+        ],
+      },
+      {
+        id: 'which-exact-hospital-and-which-named-surgeon-will-treat-me',
+        heading: '2. Which Exact Hospital and Which Named Surgeon Will Treat Me?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: "One of our partner hospitals is not an answer. You want a hospital name, a surgeon's name, their qualifications and how long they have practised. On our site every partner hospital has its own hospital page, and surgeons have profiles on the doctors page. If anyone you are talking to cannot tell you who will operate, stop there.",
+            links: [
+              {
+                label: 'hospital page',
+                href: '/hospitals',
+              },
+              {
+                label: 'doctors page',
+                href: '/doctors',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'is-the-hospital-accredited-and-can-i-check-that-myself',
+        heading: '3. Is the Hospital Accredited, and Can I Check That Myself?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: "In India, the accreditations to look for are NABH, the National Accreditation Board for Hospitals and Healthcare Providers, and JCI, Joint Commission International. Do not rely on a logo on a website. Search for the hospital on the accreditor's own site and check that the accreditation covers the hospital you will visit, not a sister branch.",
+          },
+          {
+            type: 'paragraph',
+            text: 'Keep in mind what accreditation means. It shows a hospital meets a set of safety and quality standards. It does not promise that your operation will go well, and the CDC makes the same point.',
+          },
+        ],
+      },
+      {
+        id: 'is-the-surgeon-registered-and-how-often-do-they-do-this-operation',
+        heading: '4. Is the Surgeon Registered, and How Often Do They Do This Operation?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: "India's National Medical Commission keeps a public register of doctors, so ask for the surgeon's registration number and check it. Then ask the question many patients feel awkward about: roughly how many of this exact operation do you perform each year? Experienced surgeons answer happily. A vague answer is information too.",
+          },
+        ],
+      },
+      {
+        id: 'which-implant-device-or-drug-will-be-used-and-why',
+        heading: '5. Which Implant, Device or Drug Will Be Used, and Why?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'For joint replacement, heart procedures, dental implants, IVF and cosmetic work, the product matters. Ask for the brand and model, whether it is approved and widely used, and what the alternative would cost. If the part may need servicing or replacing later, you want to know that now.',
+          },
+        ],
+      },
+      {
+        id: 'what-exactly-is-in-the-price',
+        heading: '6. What Exactly Is in the Price?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Ask for an itemised quote that lists the surgeon and anaesthetist fees, theatre costs, the implant, nights in hospital, room type, medicines, physiotherapy and follow-up. Then ask what is not included, and what an extra night costs. We go through this in detail in our guide to knee replacement costs in India and Saudi Arabia.',
+            links: [
+              {
+                label: 'guide to knee replacement costs in India and Saudi Arabia',
+                href: '/blog/knee-replacement-cost-india-vs-saudi-arabia',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'what-happens-and-who-pays-if-there-is-a-complication',
+        heading: '7. What Happens, and Who Pays, If There Is a Complication?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'This is the question that separates a serious provider from a brochure. Ask whether the surgeon will see you again at no extra charge, who covers an unplanned extra stay or revision surgery, and what your written agreement says. Get the answer on paper. Do not accept a verbal assurance, and do not assume your travel insurance will fill the gap without reading the policy.',
+          },
+        ],
+      },
+      {
+        id: 'how-does-the-company-arranging-my-trip-earn-its-money',
+        heading: '8. How Does the Company Arranging My Trip Earn Its Money?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Many facilitators earn a commission from the hospital, and that is not necessarily wrong. It does mean you should ask. Does the company charge you a fee, take a commission, or both? Are they free to recommend a hospital other than their partner? We are happy to explain how we are paid on the first call, and a company that dodges this question will probably dodge others.',
+          },
+        ],
+      },
+      {
+        id: 'how-will-i-communicate-with-the-team',
+        heading: '9. How Will I Communicate With the Team?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Check that doctors and nurses speak a language you can describe symptoms in. English, Hindi and Punjabi are widely used in the Chandigarh area, and we can arrange Arabic, Bengali and Russian interpreters on request. For consent forms, the surgeon should explain the risks to you directly, not only through a coordinator.',
+          },
+        ],
+      },
+      {
+        id: 'where-do-my-attendant-and-i-stay-between-discharge-and-flying-home',
+        heading: '10. Where Do My Attendant and I Stay Between Discharge and Flying Home?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'The days after discharge are when people feel most alone. Ask where you will stay, how far it is from the hospital, whether the room is safe for someone with limited mobility, with grab bars, non-slip floors and a bed at a sensible height, and who you call at night if something feels wrong.',
+          },
+        ],
+      },
+      {
+        id: 'will-i-leave-with-my-medical-records-in-english',
+        heading: '11. Will I Leave With My Medical Records in English?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'You should leave with the operation notes, the implant details, your test results, your medication list and a discharge summary, all in English. The CDC recommends taking copies before you go home. Without them, a doctor in Riyadh or Dubai is working blind if you develop a problem.',
+          },
+        ],
+      },
+      {
+        id: 'who-will-look-after-me-when-i-am-back-home',
+        heading: '12. Who Will Look After Me When I Am Back Home?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'The CDC warns that follow-up care for complications can be expensive, may not be covered by your health insurance, and that some doctors may decline to treat problems that arise from surgery done abroad. So arrange a local doctor, and a physiotherapist if you need one, before you leave.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Ask your Indian surgeon how follow-up will work. With us, you get video follow-ups with your doctor once you are home, but they work best alongside someone who can examine you in person.',
+          },
+        ],
+      },
+      {
+        id: 'what-are-the-red-flags',
+        heading: 'What Are the Red Flags?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Slow down, or walk away, if you see any of these. A firm price arrives without any request for your reports or scans. There is no named surgeon or hospital until you have paid. You are pressed to pay a deposit quickly because of a limited offer. Someone guarantees results or says there is no risk. A price sits far below every other quote with no explanation. There are no written terms on refunds, cancellations or complications. Or the company is reluctant to let you speak to the surgeon before you commit.',
+          },
+        ],
+      },
+      {
+        id: 'is-it-safer-to-get-a-second-opinion-first',
+        heading: 'Is It Safer to Get a Second Opinion First?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Yes, and it costs far less than a mistake. A second opinion lets a specialist review your reports and tell you whether you need surgery at all, and which type. We offer one on request, and you do not have to book treatment with us afterwards.',
+          },
+        ],
+      },
+    ],
+    aboutAuthor: {
+      heading: 'About the Author',
+      paragraphs: [
+        {
+          text: 'Written by the Your Medicare Trip content team. Your Medicare Trip is a medical travel service that coordinates treatment for international patients at partner hospitals in Chandigarh and Mohali, India. Medically reviewed by [Dr. NAME, specialty, NMC registration no.]. This article is general information and not medical advice. See our work at yourmedicaretrip.com/guides.',
+          links: [
+            {
+              label: 'yourmedicaretrip.com/guides',
+              href: '/guides',
+            },
+          ],
+        },
+      ],
+    },
+    faqs: [
+      {
+        question: 'Is medical tourism in India safe?',
+        answer:
+          "It can be, when you choose an accredited hospital, a verified surgeon, a clear written price and a plan for follow-up at home. Risks rise when patients choose on price alone, skip their own doctor's advice or have no follow-up arranged.",
+      },
+      {
+        question: 'How do I check if an Indian hospital is accredited?',
+        answer:
+          "Search the hospital on the accreditor's own website: NABH for India's national accreditation and JCI for the international one. Confirm that the accreditation covers the specific hospital and location you will visit.",
+      },
+      {
+        question: "How do I check an Indian doctor's credentials?",
+        answer:
+          "Ask for the surgeon's registration number and look it up on the National Medical Commission's register. Also ask about their qualifications, their experience and how many of your type of operation they perform each year.",
+      },
+      {
+        question: 'What should I do if there is a complication after I go home?',
+        answer:
+          "Contact your local doctor or emergency services straight away and show them your English medical records. Also let your Indian surgeon's team know, so they can advise on what was done.",
+      },
+      {
+        question: 'Do I need travel insurance for surgery abroad?',
+        answer:
+          'We recommend it. Check whether the policy covers complications, an extended stay and medical evacuation, because many standard policies exclude planned treatment.',
+      },
+      {
+        question: 'Does accreditation guarantee a good result?',
+        answer:
+          'No. Accreditation shows that a hospital meets recognised safety and quality standards, but it cannot guarantee the outcome of any operation.',
+      },
+    ],
+    references: [
+      {
+        label: 'US CDC: Medical Tourism, Travel to Another Country for Medical Care',
+        url: 'https://wwwnc.cdc.gov/travel/page/medical-tourism',
+      },
+      {
+        label: 'US CDC Yellow Book 2026: Medical Tourism Chapter',
+        url: 'https://www.cdc.gov/yellow-book/hcp/health-care-abroad/medical-tourism.html',
+      },
+      {
+        label: 'American Academy of Orthopaedic Surgeons (AAOS), OrthoInfo: What to Know About Medical Tourism',
+        url: 'https://www.orthoinfo.org/treatment/surgical-treatment/what-to-know-about-medical-tourism/',
+      },
+      {
+        label: 'Asianet Newsable: Medical Tourism, 6 Red Flags You Should Never Ignore',
+        url: 'https://newsable.asianetnews.com/amp/lifestyle/medical-tourism-6-red-flags-you-should-never-ignore-before-booking-treatment-abroad-articleshow-0f9ipi8',
+      },
+      {
+        label: 'MENAFN: Medical Tourism, 6 Red Flags You Should Never Ignore',
+        url: 'https://menafn.com/1112000736/Medical-Tourism-6-Red-Flags-You-Should-Never-Ignore-Before-Booking-Treatment-Abroad',
+      },
+      {
+        label: 'National Medical Commission (India): Indian Medical Register',
+        url: 'https://www.nmc.org.in/information-desk/indian-medical-register/',
+      },
+      {
+        label: 'NABH: Accredited Hospitals Directory',
+        url: 'https://nabh.co/accredited-hospitals/',
+      },
+      {
+        label: 'Joint Commission International (JCI): Accredited Organizations Directory',
+        url: 'https://www.jointcommissioninternational.org/who-we-are/accredited-organizations/',
+      },
+    ],
+  },
 ];
