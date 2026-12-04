@@ -273,4 +273,282 @@ export const BLOGS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: 'knee-replacement-cost-india-vs-saudi-arabia',
+    title: 'Knee Replacement in India vs Saudi Arabia: What the Price Includes and What It Leaves Out',
+    excerpt:
+      'Compare knee replacement costs in India and Saudi Arabia, see what a package should include, and which extra costs to ask about before you book your trip.',
+    category: 'Cost Guide',
+    lastReviewed: 'December 2026',
+    reviewedBy: 'Your Medicare Trip',
+    publishedAt: '2026-12-04',
+    readMins: 7,
+    coverImage: '/images/treatments/knee-replacement.jpg',
+    coverImageAlt: 'Knee Replacement India vs Saudi Arabia: 2026 Costs',
+    seo: {
+      metaTitle: 'Knee Replacement India vs Saudi Arabia: 2026 Costs',
+      metaDescription:
+        'Compare knee replacement costs in India and Saudi Arabia, see what a package should include, and which extra costs to ask about before you book your trip.',
+      focusKeyword: 'knee replacement cost india vs saudi arabia',
+      secondaryKeywords: [
+        'knee replacement in india for saudi patients',
+        'total knee replacement cost chandigarh',
+        'knee replacement package india',
+        'cheap knee replacement abroad',
+        'hip replacement cost india',
+      ],
+    },
+    intro: [
+      {
+        type: 'paragraph',
+        text: 'People usually arrive at this question with one number and one fear. The number is whatever a hospital in Riyadh or Jeddah quoted them. The fear is that a price far below it must be hiding something.',
+      },
+      {
+        type: 'paragraph',
+        text: 'It is a fair instinct, and it deserves a straight answer. At our partner hospitals in Chandigarh and Mohali, a single total knee replacement starts at about $3,000 and runs to about $6,000. The Saudi private-hospital reference we compare against is SAR 40,000, about $10,700. Below, we explain where the gap comes from, what the India price covers, and which costs you have to add yourself.',
+      },
+    ],
+    sections: [
+      {
+        id: 'how-much-does-a-knee-replacement-cost-in-india',
+        heading: 'How Much Does a Knee Replacement Cost in India?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'For one knee at our partner hospitals, the starting range is about $3,000 to $6,000. The figure moves with the implant, the room, the surgeon and the number of nights you stay.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Other comparison sites publish prices for the same operation in India from roughly $3,900 to more than $11,000. That spread tells you something useful: nobody can give you an honest single price without seeing your X-rays and reports. If a quote arrives within an hour and nobody has asked for your scans, treat it as an advert, not a quote.',
+          },
+          {
+            type: 'paragraph',
+            text: 'You can see how we list starting prices on our treatment costs page, and the procedure itself is explained on our knee replacement page.',
+            links: [
+              {
+                label: 'treatment costs page',
+                href: '/treatment-costs',
+              },
+              {
+                label: 'knee replacement page',
+                href: '/treatments/knee-replacement',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'how-does-that-compare-with-saudi-arabia',
+        heading: 'How Does That Compare With Saudi Arabia?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Using SAR 40,000 as the private-sector reference, a $3,000 to $6,000 operation in India comes out roughly 44% to 72% cheaper. The smaller saving applies when your case sits at the top of our range, for example with a premium implant and a private room. For a total hip replacement, our range is $6,000 to $9,000 against a Saudi reference of SAR 42,000, about $11,200, which works out at roughly 20% to 46% lower.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Two caveats matter here. First, Saudi prices vary a lot between hospitals. Some third-party comparison sites list private knee replacement in Saudi Arabia between $10,000 and $20,000, so your own local quote may sit above or below our reference.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Second, many Saudi patients have insurance or government sponsorship that covers treatment at home. If that is you, the comparison changes. Ask your insurer or sponsor, in writing, whether treatment abroad can be reimbursed before you decide. Some will not cover it, and some will.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Price is not the only reason people travel. Some come because of waiting time, some because they want a particular implant or surgeon, and some because they want a second opinion from a high-volume joint centre. Whatever your reason, the lower price should come from lower operating costs, never from cut corners.',
+          },
+        ],
+      },
+      {
+        id: 'what-affects-the-price-of-a-knee-replacement',
+        heading: 'What Affects the Price of a Knee Replacement?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'The implant moves the bill more than anything else. Brand, material and design all change the cost, and a premium implant can add a large share to the total.',
+          },
+          {
+            type: 'paragraph',
+            text: "The room matters next. A shared ward and a private suite are priced very differently. The surgeon's seniority is reflected in professional fees, and every hospital night beyond the planned stay adds to the bill. Most patients stay three to five nights after a total knee replacement.",
+          },
+          {
+            type: 'paragraph',
+            text: 'Your own health plays a part too. Diabetes, a heart condition or a very deformed joint can mean extra tests or a longer stay. And there is the question of one knee or both. A bilateral operation costs less than two separate trips, but it is a bigger operation and it is not suitable for everyone. The surgeon decides after reviewing your reports.',
+          },
+        ],
+      },
+      {
+        id: 'what-should-a-knee-replacement-package-include',
+        heading: 'What Should a Knee Replacement Package Include?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: "Ask for the package in writing and check that it names each part. A proper quote lists the pre-operative tests and the surgeon's consultation, the fees for the surgeon, assistants and anaesthetist, and the operating theatre charges. It should name the implant by brand and model and say whether it is the standard or the premium version.",
+          },
+          {
+            type: 'paragraph',
+            text: 'It should also state the number of hospital nights and the room type, the medicines and consumables used during the stay, and the physiotherapy you will receive in hospital and afterwards. Finally, look for airport pickup, transfers, an interpreter if you need one, and follow-up consultations after you fly home.',
+          },
+          {
+            type: 'paragraph',
+            text: 'With us, a coordinator handles your appointments and paperwork, airport pickup is arranged, and you get video follow-ups with your doctor once you are home. The full service list is on our care services page.',
+            links: [
+              {
+                label: 'care services page',
+                href: '/care-services',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'which-costs-sit-outside-the-quote',
+        heading: 'Which Costs Sit Outside the Quote?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'This is where comparisons go wrong. A package price covers treatment. It rarely covers the trip.',
+          },
+          {
+            type: 'paragraph',
+            text: "Flights for you and your attendant are almost never included, so book fares you can change until the visa is approved. The attendant's accommodation is sometimes included and sometimes not, so ask how many nights are covered. Visa fees are set by the government portal. Meals and local transport may or may not be part of the recovery stay, and extra hospital nights are charged at a nightly rate you should ask for in advance.",
+          },
+          {
+            type: 'paragraph',
+            text: 'Travel and medical insurance is your own responsibility, and many standard policies exclude planned treatment, so read the exclusions. Physiotherapy at home after you return is another cost, so ask a local physiotherapist about availability before you travel.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Then there is the item that matters most: the treatment of a complication. Ask directly what happens, and who pays, if you need extra surgery or a longer stay. Do not assume the answer. Get it in writing and read it before you pay a deposit.',
+          },
+        ],
+      },
+      {
+        id: 'why-does-the-implant-change-the-price-so-much',
+        heading: 'Why Does the Implant Change the Price So Much?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'The implant is the part of the knee that stays in your body for years, so it deserves a direct question. Ask which brand and model will be used, why the surgeon chose it for you, and what the alternative would cost.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Some hospitals offer robotic-assisted surgery, and we describe it on our orthopaedics page. A robot is a tool, not a guarantee. Ask the surgeon what it changes for your particular knee, and be wary of anyone who treats the technology as the whole answer.',
+            links: [
+              {
+                label: 'orthopaedics page',
+                href: '/treatments?specialty=orthopaedics',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'how-do-you-compare-quotes-fairly',
+        heading: 'How Do You Compare Quotes Fairly?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: "Put every quote into the same shape before you compare totals. Ask each provider for an itemised quote, not one package number, and check that the same implant type, room type and number of nights are being compared. Add the cost of the trip: flights, the attendant's stay, visa fees and insurance.",
+          },
+          {
+            type: 'paragraph',
+            text: 'Ask what the rate is if you need extra days, and ask who the named surgeon is. You can look at our surgeons on the doctors page. Read the refund and cancellation terms before you pay anything.',
+            links: [
+              {
+                label: 'doctors page',
+                href: '/doctors',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'is-the-cheaper-option-riskier',
+        heading: 'Is the Cheaper Option Riskier?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: "Not automatically. India's private hospitals perform a high volume of joint replacements, and lower prices come mostly from lower labour and facility costs and from locally priced implants.",
+          },
+          {
+            type: 'paragraph',
+            text: 'But the American Academy of Orthopaedic Surgeons is right that safe treatment abroad takes careful planning, and the US CDC advises travellers to arrange follow-up care and to bring home their records in English. Choose the surgeon and the hospital first and the price second, and you are unlikely to go far wrong. We cover the full checklist in our guide on whether surgery in India is safe.',
+          },
+        ],
+      },
+    ],
+    aboutAuthor: {
+      heading: 'About the Author',
+      paragraphs: [
+        {
+          text: 'Written by the Your Medicare Trip content team. Your Medicare Trip is a medical travel service that coordinates treatment for international patients at partner hospitals in Chandigarh and Mohali, India. Medically reviewed by [Dr. NAME, orthopaedic surgeon, NMC registration no.]. Prices are starting ranges and may change, and this article is general information, not medical or financial advice. See our work at yourmedicaretrip.com/guides.',
+          links: [
+            {
+              label: 'yourmedicaretrip.com/guides',
+              href: '/guides',
+            },
+          ],
+        },
+      ],
+    },
+    faqs: [
+      {
+        question: 'How much does knee replacement cost in India for Saudi patients?',
+        answer:
+          'At our partner hospitals in Chandigarh and Mohali, a single total knee replacement starts at about $3,000 and runs to about $6,000, depending on implant and room type. Flights, attendant accommodation and visa fees are extra.',
+      },
+      {
+        question: 'Is knee replacement cheaper in India than in Saudi Arabia?',
+        answer:
+          "Usually, yes. Against a private-hospital reference of SAR 40,000, India's range is roughly 44% to 72% lower. The gap narrows with premium implants or private suites, and it changes again if your treatment at home is covered by insurance.",
+      },
+      {
+        question: 'What is usually not included in a knee replacement package?',
+        answer:
+          "Flights, visa fees, the attendant's stay, extra hospital nights, travel insurance and the cost of treating any complication are commonly outside the package. Ask for each one in writing.",
+      },
+      {
+        question: 'How many nights will I be in hospital?',
+        answer:
+          'Most patients stay three to five nights after a total knee replacement, followed by a recovery period nearby. Your surgeon decides the timing based on how you are walking and healing.',
+      },
+      {
+        question: 'Can I have both knees done at once?',
+        answer:
+          'Some patients can, and it can lower the total cost of one trip, but it is a bigger operation with a harder recovery. The surgeon decides after reviewing your health and reports.',
+      },
+      {
+        question: 'How much does hip replacement cost in India?',
+        answer:
+          'Our starting range for a total hip replacement is about $6,000 to $9,000, against a Saudi private-hospital reference of SAR 42,000, about $11,200.',
+      },
+    ],
+    references: [
+      {
+        label: 'Your Medicare Trip: Treatment Costs in India',
+        url: '/treatment-costs',
+      },
+      {
+        label: 'MediGence: Total Knee Replacement Surgery Cost in India',
+        url: 'https://medigence.com/packages/total-knee-replacement-ul/india?order=asc&sort=price',
+      },
+      {
+        label: 'PlacidWay: Knee Replacement Cost in India',
+        url: 'https://www.placidway.com/answer-detail/1261/How-Much-Does-a-Knee-Replacement-Cost-in-India',
+      },
+      {
+        label: 'Lyfboat: Knee Replacement Treatment in India',
+        url: 'https://www.lyfboat.com/',
+      },
+      {
+        label: 'American Academy of Orthopaedic Surgeons: What to Know About Medical Tourism',
+        url: 'https://www.orthoinfo.org/treatment/surgical-treatment/what-to-know-about-medical-tourism/',
+      },
+      {
+        label: 'CDC Yellow Book 2026: Medical Tourism',
+        url: 'https://www.cdc.gov/yellow-book/hcp/health-care-abroad/medical-tourism.html',
+      },
+    ],
+  },
 ];
