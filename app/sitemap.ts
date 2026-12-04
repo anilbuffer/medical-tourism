@@ -3,6 +3,7 @@ import { TREATMENTS } from '@/data/treatmentsData';
 import { DOCTORS } from '@/data/doctorsData';
 import { HOSPITALS } from '@/data/hospitalsData';
 import { GUIDES } from '@/data/guidesData';
+import { BLOGS } from '@/data/blogsData';
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const baseUrl = 'https://www.yourmedicaretrip.com';
@@ -19,6 +20,18 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/blog`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.7,
+    },
+    ...BLOGS.map((b) => ({
+      url: `${baseUrl}/blog/${b.slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.7,
+    })),
     ...GUIDES.map((g) => ({
       url: `${baseUrl}/guides/${g.slug}`,
       lastModified: new Date(),

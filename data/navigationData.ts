@@ -36,6 +36,7 @@ export const DEFAULT_PRIMARY_NAV: NavItem[] = [
       { label: 'Recovery & Aftercare', href: '/aftercare', description: "In India and once you're home" },
     ],
   },
+  { label: 'Blogs', href: '/blog' },
   {
     label: 'Login',
     href: LOGIN_URL,
@@ -51,6 +52,7 @@ export const DEFAULT_MENU_GROUPS: NavGroup[] = [
       { label: 'Treatment Costs', href: '/treatment-costs' },
       { label: 'Hospitals', href: '/hospitals' },
       { label: 'Doctors', href: '/doctors' },
+      { label: 'Blogs', href: '/blog' },
     ],
   },
   {

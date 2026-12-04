@@ -342,3 +342,97 @@ export interface ChatContextType {
   sendMessage: (text: string) => Promise<void>;
   resetChat: () => void;
 }
+
+/* ------------------------------------------------------------------ */
+/* Blog Types                                                         */
+/* ------------------------------------------------------------------ */
+
+export interface BlogSeo {
+  metaTitle: string;
+  metaDescription: string;
+  focusKeyword: string;
+  secondaryKeywords: string[];
+  canonicalUrl?: string;
+  ogImage?: string;
+}
+
+export interface BlogInlineLink {
+  label: string;
+  href: string;
+  external?: boolean;
+}
+
+export type BlogContentBlock =
+  | {
+      type: 'paragraph';
+      text: string;
+      links?: BlogInlineLink[];
+    }
+  | {
+      type: 'subheading';
+      text: string;
+    }
+  | {
+      type: 'list';
+      ordered?: boolean;
+      items: string[];
+    }
+  | {
+      type: 'callout';
+      title?: string;
+      text: string;
+    }
+  | {
+      type: 'table';
+      headers: string[];
+      rows: string[][];
+    }
+  | {
+      type: 'image';
+      src: string;
+      alt: string;
+      caption?: string;
+    };
+
+export interface BlogSection {
+  id: string;
+  heading: string;
+  blocks: BlogContentBlock[];
+}
+
+export interface BlogFaqItem {
+  question: string;
+  answer: string;
+}
+
+export interface BlogAuthorNote {
+  heading: string;
+  paragraphs: Array<{
+    text: string;
+    links?: BlogInlineLink[];
+  }>;
+}
+
+export interface BlogReference {
+  label: string;
+  url?: string;
+}
+
+export interface BlogPost {
+  slug: string;
+  title: string;
+  excerpt: string;
+  category?: string;
+  lastReviewed?: string;
+  reviewedBy?: string;
+  publishedAt?: string;
+  readMins?: number;
+  coverImage: string;
+  coverImageAlt?: string;
+  seo: BlogSeo;
+  intro: BlogContentBlock[];
+  sections: BlogSection[];
+  aboutAuthor?: BlogAuthorNote;
+  faqs?: BlogFaqItem[];
+  references?: Array<string | BlogReference>;
+}
