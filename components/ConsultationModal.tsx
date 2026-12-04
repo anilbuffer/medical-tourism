@@ -467,7 +467,6 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
           className="fixed inset-0 z-[1000] flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-sm overflow-y-auto"
-          onClick={handleClose}
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.94, y: 16 }}
