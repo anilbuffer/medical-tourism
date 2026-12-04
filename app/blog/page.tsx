@@ -3,7 +3,6 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { Calendar, Clock, ArrowRight } from 'lucide-react';
 import { PageHero } from '@/components/PageHero';
-import { CtaBand } from '@/components/CtaBand';
 import { BLOGS } from '@/data/blogsData';
 
 export const metadata: Metadata = {
@@ -124,8 +123,6 @@ export default function BlogsPage() {
           </div>
         </div>
       </section>
-
-      <CtaBand />
     </main>
   );
 }
