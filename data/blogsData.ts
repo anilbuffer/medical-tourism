@@ -551,4 +551,270 @@ export const BLOGS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: 'how-long-to-stay-in-india-after-knee-replacement',
+    title: 'How Long Should You Stay in India After a Knee or Hip Replacement, and When Can You Fly Home?',
+    excerpt:
+      'Plan your stay for knee or hip replacement in India: hospital nights, when surgeons clear you to fly, and how to lower clot risk on the way home.',
+    category: 'Recovery Guide',
+    lastReviewed: 'December 2026',
+    reviewedBy: 'Your Medicare Trip',
+    publishedAt: '2026-12-04',
+    readMins: 7,
+    coverImage: '/images/treatments/hip-replacement.jpg',
+    coverImageAlt: 'Stay in India After Knee Replacement: How Long?',
+    seo: {
+      metaTitle: 'Stay in India After Knee Replacement: How Long?',
+      metaDescription:
+        'Plan your stay for knee or hip replacement in India: hospital nights, when surgeons clear you to fly, and how to lower clot risk on the way home.',
+      focusKeyword: 'how long to stay in india after knee replacement',
+      secondaryKeywords: [
+        'flying after knee replacement',
+        'fly home after hip replacement',
+        'recovery after knee replacement abroad',
+        'knee replacement india recovery time',
+        'fit to fly after surgery',
+      ],
+    },
+    intro: [
+      {
+        type: 'paragraph',
+        text: "The question we hear most from patients and their families is some version of how long they have to be away. It matters for work, for the family left at home and for the attendant's leave. It also matters for safety, because the flight home is part of the treatment plan, whether it feels like it or not.",
+      },
+      {
+        type: 'paragraph',
+        text: 'Most published itineraries for a single knee or hip replacement in India run from about 10 to 19 days. That is a planning window, not a promise. Surgeons disagree on when long-haul flying is safe, so the date you fly should be set by your surgeon at a final check, with your own clot risk in mind.',
+      },
+    ],
+    sections: [
+      {
+        id: 'how-many-days-should-you-plan-for-in-india',
+        heading: 'How Many Days Should You Plan for in India?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Think of the trip in four phases. You spend one to three days before surgery on arrival, a consultation, tests and final planning. You then spend three to five nights in hospital for the operation, pain control and your first walking with a physiotherapist.',
+          },
+          {
+            type: 'paragraph',
+            text: 'After discharge comes a recovery stay of roughly one to two weeks, with physiotherapy, wound checks and the removal of stitches or staples if your surgeon uses them. The last step is a fit-to-fly review, where the surgeon checks your wound, your mobility and your clot risk before clearing you to travel.',
+          },
+          {
+            type: 'paragraph',
+            text: 'These timings are typical, not guaranteed. A patient with diabetes, a heart condition or a history of clots may need longer, and the surgeon sets the final plan.',
+          },
+        ],
+      },
+      {
+        id: 'how-long-will-you-be-in-hospital',
+        heading: 'How Long Will You Be in Hospital?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'After a total knee or hip replacement, three to five nights is the usual range. You will normally be helped out of bed and onto your feet soon after surgery, because early walking lowers the risk of clots and stiffness.',
+          },
+          {
+            type: 'paragraph',
+            text: 'The hospital team decides when you leave by looking at how you walk, how well your pain is controlled, how the wound looks and whether your blood tests have settled. Going home at the early end of the range is not better in itself. A calm, steady discharge is.',
+          },
+        ],
+      },
+      {
+        id: 'where-do-you-recover-after-leaving-hospital',
+        heading: 'Where Do You Recover After Leaving Hospital?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Once you are discharged you move to nearby accommodation where you keep doing physiotherapy and attending check-ups. With us, that means a recovery stay close to the partner hospitals in Chandigarh and Mohali, with your coordinator handling appointments and transport.',
+          },
+          {
+            type: 'paragraph',
+            text: 'If your surgeon approves, some patients spend part of the recovery in the hills near Kasauli, about two hours away, where the air is cooler and quieter. That is optional and only after clearance. Hill roads and stairs are not right for everyone in the first weeks, so ask the surgeon first and ask what the accommodation looks like. Our destination page shows the area.',
+            links: [
+              {
+                label: 'destination page',
+                href: '/destination',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'when-can-you-fly-home-after-a-knee-or-hip-replacement',
+        heading: 'When Can You Fly Home After a Knee or Hip Replacement?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Here the honest answer is that medicine has no single number.',
+          },
+          {
+            type: 'paragraph',
+            text: 'A published survey of orthopaedic consultants asked how long they advise patients to avoid flying after hip and knee replacement. For patients with no clot risk factors, advice on short flights ranged from 14 to 180 days, with a median of 45 days. For flights longer than four hours, it ranged from 35 to 180 days, with a median of 90 days. Patients with risk factors were advised to wait at least as long.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Other guidance sits on a different part of that range. The American Association of Hip and Knee Surgeons says that, with the right precautions, most patients can travel soon after joint replacement without a higher clot risk, and that people with higher risk should discuss travel with their surgeon before surgery. UK hospital patient leaflets we reviewed range from advising against long-haul flights for four weeks after surgery to advising three months.',
+          },
+          {
+            type: 'paragraph',
+            text: "We read that spread as follows. No clean trial settles the question, so the decision rests on your surgeon's judgement of your risk. That is why we ask the operating surgeon to document your clearance, and why we tell higher-risk patients to plan a longer stay. If your surgeon at home has a firm view, tell us before you book. It is better to plan around it than to argue about it in week two.",
+          },
+        ],
+      },
+      {
+        id: 'is-the-flight-from-saudi-arabia-to-india-long-haul',
+        heading: 'Is the Flight From Saudi Arabia to India Long-Haul?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'From Riyadh to Chandigarh, most itineraries have one stop in Delhi. The flight from Saudi Arabia to Delhi takes roughly four hours, which sits close to the line many studies use to separate short and long-haul flights.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Because that threshold is blurry, ask your surgeon to say in plain words how they want you to treat the journey. Then plan seats, medication and walking breaks around the longest leg.',
+          },
+        ],
+      },
+      {
+        id: 'who-has-a-higher-clot-risk',
+        heading: 'Who Has a Higher Clot Risk?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'The risk of deep vein thrombosis, a clot in a deep leg vein, is higher after joint replacement and higher again during long journeys, because sitting still lets blood pool in the legs. UK hospital guidance lists the factors that raise it further: a previous clot in the leg or lung, a clotting disorder, cancer, recent surgery or injury, limited mobility and being over 60.',
+          },
+          {
+            type: 'paragraph',
+            text: 'If any of these apply to you, say so when you send your reports. It changes the plan, and sometimes the length of your stay.',
+          },
+        ],
+      },
+      {
+        id: 'how-do-you-lower-the-risk-on-the-flight-home',
+        heading: 'How Do You Lower the Risk on the Flight Home?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: "Your surgeon's instructions come first. The usual measures are simple. Take any prescribed blood-thinning medicine exactly as directed and for as long as directed. Wear compression stockings if you were told to. Book an aisle seat with extra legroom if you can, and stand and walk every hour or so, doing calf and ankle movements in your seat in between.",
+          },
+          {
+            type: 'paragraph',
+            text: 'Drink water and go easy on alcohol. Ask for wheelchair assistance through the terminals, tell the airline about your surgery, and carry a fitness-to-fly letter if the airline asks for one. Keep your medication and your records in hand luggage, and carry the implant card the hospital gives you, because airport security can pick up a metal implant.',
+          },
+        ],
+      },
+      {
+        id: 'when-should-you-seek-urgent-help',
+        heading: 'When Should You Seek Urgent Help?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'In India or at home, treat the following as an emergency and do not wait for the next appointment: pain, swelling, warmth or redness in one calf; sudden shortness of breath; chest pain; coughing blood; or a fever with a hot, swollen or leaking wound. Call the hospital or local emergency services straight away, and tell any doctor you see about your recent surgery.',
+          },
+        ],
+      },
+      {
+        id: 'why-should-your-attendant-stay-for-the-whole-recovery',
+        heading: 'Why Should Your Attendant Stay for the Whole Recovery?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Your attendant should stay for the whole period, not only the hospital days. The recovery weeks are when you most need help with stairs, bathing, meals and getting to appointments. Sort out their visa and their leave at the same time as yours. Our guide to medical visas for Saudi patients explains how attendant visas work.',
+            links: [
+              {
+                label: 'guide to medical visas for Saudi patients',
+                href: '/blog/india-medical-visa-for-saudi-patients',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'what-happens-after-you-get-home',
+        heading: 'What Happens After You Get Home?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Before you leave, ask the hospital for your full medical records in English, including the operation notes, the implant details and your medication list. The US CDC gives the same advice.',
+          },
+          {
+            type: 'paragraph',
+            text: 'Then line up a local doctor and a physiotherapist before you travel, because some doctors are reluctant to take on complications from surgery done elsewhere. Our video follow-ups with your surgeon keep the link going, but you also need someone who can examine you in person. Tell them early what the implant is and when the surgery happened.',
+          },
+        ],
+      },
+    ],
+    aboutAuthor: {
+      heading: 'About the Author',
+      paragraphs: [
+        {
+          text: "Written by the Your Medicare Trip content team. Your Medicare Trip is a medical travel service that coordinates treatment for international patients at partner hospitals in Chandigarh and Mohali, India. Medically reviewed by [Dr. NAME, orthopaedic surgeon, NMC registration no.]. This article is general information, not personal medical advice. Follow your own surgeon's instructions. See our work at yourmedicaretrip.com/guides.",
+          links: [
+            {
+              label: 'yourmedicaretrip.com/guides',
+              href: '/guides',
+            },
+          ],
+        },
+      ],
+    },
+    faqs: [
+      {
+        question: 'How many days should I stay in India for a knee replacement?',
+        answer:
+          'Plan for about 10 to 19 days for one knee: three to five nights in hospital and then recovery nearby. Your surgeon confirms the date you can fly at a final check, and patients with clot risk factors may need longer.',
+      },
+      {
+        question: 'How long after hip or knee replacement can I fly?',
+        answer:
+          'There is no single rule. In one survey of orthopaedic consultants, advice on avoiding long-haul flights ranged from 35 to 180 days after surgery, with a median of 90, while other surgeons clear patients sooner with precautions. Ask your operating surgeon.',
+      },
+      {
+        question: 'Is a knee replacement patient more likely to get a blood clot on a flight?',
+        answer:
+          "Yes, in the first weeks. Surgery and sitting still both raise clot risk. Medication, movement, stockings where advised and the surgeon's clearance reduce it.",
+      },
+      {
+        question: 'Can I recover in the hills after surgery?',
+        answer:
+          'Some patients do, if the surgeon clears them. Kasauli is about two hours from the partner hospitals. Stairs and hill roads make it unsuitable for some patients, so check first.',
+      },
+      {
+        question: 'Does my attendant need to stay the whole time?',
+        answer:
+          'We strongly recommend it. Help with mobility, meals and appointments matters throughout recovery, not only in hospital.',
+      },
+      {
+        question: 'What are the warning signs of a blood clot after surgery?',
+        answer:
+          'Pain, swelling, warmth or redness in one calf, sudden breathlessness, chest pain or coughing blood. Treat these as emergencies and seek help immediately.',
+      },
+    ],
+    references: [
+      {
+        label: 'PubMed Central: Survey of Consultant Advice on Flying After Hip and Knee Arthroplasty (PMC10508977)',
+        url: 'https://pmc.ncbi.nlm.nih.gov/articles/PMC10508977/',
+      },
+      {
+        label: 'American Association of Hip and Knee Surgeons: Patient Travel Guidance',
+        url: 'https://hipknee.aahks.org/',
+      },
+      {
+        label: 'Royal Orthopaedic Hospital NHS Foundation Trust: Travel, Surgery and Deep Vein Thrombosis',
+        url: 'https://roh.nhs.uk/services-information/other-info/before-surgery/travel-surgery-and-dvt',
+      },
+      {
+        label: 'Norfolk and Norwich University Hospitals: Patient Information and Travel Guidance',
+        url: 'https://www.nnuh.nhs.uk/',
+      },
+      {
+        label: 'US CDC: Medical Tourism Guidance',
+        url: 'https://www.cdc.gov/yellow-book/hcp/health-care-abroad/medical-tourism.html',
+      },
+      {
+        label: 'US CDC Yellow Book 2026: Medical Tourism Chapter',
+        url: 'https://www.ncbi.nlm.nih.gov/books/NBK620895/',
+      },
+    ],
+  },
 ];
