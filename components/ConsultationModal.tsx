@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useEffect, useState, useId, useCallback, useRef } from 'react';
+import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Check, Loader2, AlertCircle } from 'lucide-react';
 import { useForm, Controller } from 'react-hook-form';
@@ -985,7 +986,29 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                           className="mt-0.5 w-4 h-4 rounded border-gray-300 text-[#0b383e] focus:ring-[#0b383e] accent-[#0b383e] cursor-pointer"
                         />
                         <span className="text-xs text-gray-600 leading-tight">
-                          I agree to the privacy policy and consent to being contacted about my enquiry.
+                          I agree to the{' '}
+                          <Link
+                            href="/privacy-policy"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleClose();
+                            }}
+                            className="underline hover:text-[#0b383e] transition-colors"
+                          >
+                            privacy policy
+                          </Link>{' '}
+                          and{' '}
+                          <Link
+                            href="/terms-of-use"
+                            onClick={(e) => {
+                              e.stopPropagation();
+                              handleClose();
+                            }}
+                            className="underline hover:text-[#0b383e] transition-colors"
+                          >
+                            terms of use
+                          </Link>{' '}
+                          to contacted about my enquiry.
                         </span>
                       </label>
                       {errors.privacyConsentGiven && (
