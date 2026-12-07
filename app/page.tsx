@@ -1,13 +1,20 @@
+import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { HeroSection } from '@/components/HeroSection';
 import { SpecialtiesSection } from '@/components/SpecialtiesSection';
 import { CareServicesSection } from '@/components/CareServicesSection';
-import { TreatmentCostsSection } from '@/components/TreatmentCostsSection';
 import { WhyTmtcSection } from '@/components/WhyTmtcSection';
-import { HospitalsSection } from '@/components/HospitalsSection';
-import { DoctorsSection } from '@/components/DoctorsSection';
-import { getDoctorCards } from '@/lib/website/data';
-import { getHomeHospitals, getHomeTreatmentPrices } from '@/lib/website/home';
+import {
+  HomeDoctorsSection,
+  HomeHospitalsSection,
+  HomeTreatmentCostsSection,
+} from '@/components/home/HomeApiSections';
+import {
+  HomeDoctorsSkeleton,
+  HomeHospitalsSkeleton,
+  HomeTreatmentCostsSkeleton,
+} from '@/components/feedback/PageSkeletons';
+import { SectionErrorBoundary } from '@/components/feedback/SectionErrorBoundary';
 import { StoriesSection } from '@/components/StoriesSection';
 import { PatientGuidesSection } from '@/components/PatientGuidesSection';
 import { BlogsSection } from '@/components/BlogsSection';
@@ -59,15 +66,7 @@ export const metadata: Metadata = {
   ],
 };
 
-export default async function HomePage() {
-  // The home page must not go down with the API: without it, the sections
-  // that read it are left out until the next refresh (about a minute).
-  const [doctors, prices, hospitals] = await Promise.all([
-    getDoctorCards().catch(() => []),
-    getHomeTreatmentPrices().catch(() => ({ categories: [], cards: [] })),
-    getHomeHospitals().catch(() => []),
-  ]);
-
+export default function HomePage() {
   return (
     <main className="min-h-screen bg-surface-base text-high flex flex-col font-sans transition-colors duration-300">
       {/* Hero Section */}
@@ -79,16 +78,44 @@ export default async function HomePage() {
       {/* Concierge & Care Details (SSR) */}
       <CareServicesSection />
 
-      {/* Treatments & Price Comparisons */}
-      {prices.cards.length > 0 && (
-        <TreatmentCostsSection categories={prices.categories} cards={prices.cards} />
-      )}
+      {/* Treatments & Price Comparisons (Streamed + isolated error boundary) */}
+      <SectionErrorBoundary
+        sectionId="treatments"
+        title="Treatment starting prices are temporarily unavailable"
+        description="We couldn't fetch the latest cost comparisons right now. Try refreshing this section or browse the full treatment costs page."
+        fallbackHref="/treatment-costs"
+        fallbackLabel="View Treatment Costs"
+      >
+        <Suspense fallback={<HomeTreatmentCostsSkeleton />}>
+          <HomeTreatmentCostsSection />
+        </Suspense>
+      </SectionErrorBoundary>
 
-      {/* Leading Hospital Partners */}
-      {hospitals.length > 0 && <HospitalsSection cards={hospitals} />}
+      {/* Leading Hospital Partners (Streamed + isolated error boundary) */}
+      <SectionErrorBoundary
+        sectionId="hospitals"
+        title="Partner hospitals are temporarily unavailable"
+        description="We couldn't load our hospital partners right now. Try refreshing this section or view our partner hospital directory."
+        fallbackHref="/hospitals"
+        fallbackLabel="View Hospitals"
+      >
+        <Suspense fallback={<HomeHospitalsSkeleton />}>
+          <HomeHospitalsSection />
+        </Suspense>
+      </SectionErrorBoundary>
 
-      {/* Doctors & Clinical Specialists Carousel */}
-      {doctors.length > 0 && <DoctorsSection doctors={doctors} />}
+      {/* Doctors & Clinical Specialists Carousel (Streamed + isolated error boundary) */}
+      <SectionErrorBoundary
+        sectionId="doctors"
+        title="Our specialist doctors list is temporarily unavailable"
+        description="We couldn't load the specialist carousel right now. Try refreshing this section or meet our care team on the doctors page."
+        fallbackHref="/doctors"
+        fallbackLabel="View Doctors"
+      >
+        <Suspense fallback={<HomeDoctorsSkeleton />}>
+          <HomeDoctorsSection />
+        </Suspense>
+      </SectionErrorBoundary>
 
       {/* Why Destination India & International Standards (SSR) */}
       <WhyTmtcSection />

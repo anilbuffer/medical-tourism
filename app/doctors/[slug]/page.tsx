@@ -48,7 +48,16 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: DoctorPageProps) {
   const { slug } = await params;
-  const [page, hospitals] = await Promise.all([getDoctorPage(slug), getHospitalCards()]);
+  let page;
+  let hospitals;
+  try {
+    [page, hospitals] = await Promise.all([getDoctorPage(slug), getHospitalCards()]);
+  } catch {
+    // Let the page component surface API failures to the route error boundary.
+    return {
+      title: 'Specialist Doctor | Your Medicare Trip',
+    };
+  }
   const doctor = page?.doctor;
   if (!doctor) return {};
 

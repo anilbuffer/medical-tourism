@@ -6,7 +6,12 @@ import { BLOGS } from '@/data/blogsData';
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.yourmedicaretrip.com';
   // Treatments, hospitals and doctors are managed in the admin portal.
-  const live = await getSitemap();
+  // Keep static routes intact if the API is temporarily unreachable.
+  const live = await getSitemap().catch(() => ({
+    treatments: [],
+    hospitals: [],
+    doctors: [],
+  }));
   return [
     {
       url: baseUrl,

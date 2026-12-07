@@ -130,7 +130,15 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }: HospitalPageProps) {
   const { slug } = await params;
-  const hospital = (await getHospitalPage(slug))?.hospital;
+  let hospital;
+  try {
+    hospital = (await getHospitalPage(slug))?.hospital;
+  } catch {
+    // Let the page component surface API failures to the route error boundary.
+    return {
+      title: 'Partner Hospital | Your Medicare Trip',
+    };
+  }
   if (!hospital) return {};
 
   const title = `${hospital.name}, ${hospital.city} | Your Medicare Trip`;

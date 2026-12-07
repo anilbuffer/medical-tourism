@@ -32,7 +32,15 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const effectiveSlug = SLUG_REDIRECTS[slug] ? SLUG_REDIRECTS[slug].split('/').pop()! : slug;
-  const treatment = (await getTreatmentPage(effectiveSlug))?.treatment;
+  let treatment;
+  try {
+    treatment = (await getTreatmentPage(effectiveSlug))?.treatment;
+  } catch {
+    // Let the page component surface API failures to the route error boundary.
+    return {
+      title: 'Medical Treatment | Your Medicare Trip',
+    };
+  }
 
   if (!treatment) {
     return {

@@ -5,6 +5,7 @@ import { CtaBand } from '@/components/CtaBand';
 import { MedicalTreatmentsFilter } from './MedicalTreatmentsFilter';
 import { getDoctorCards, getSpecialties, getTreatmentCards } from '@/lib/website/data';
 import { OpenConsultationButton } from '@/components/OpenConsultationButton';
+import { CardGridSkeleton } from '@/components/feedback/PageSkeletons';
 import { 
   ArrowRight, 
   ShieldCheck, 
@@ -95,7 +96,7 @@ export default async function TreatmentsPage() {
       {/* 2. Choose a Specialty & Grid */}
       <section className="py-16 sm:py-24">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-          <Suspense fallback={null}>
+          <Suspense fallback={<CardGridSkeleton count={6} columns={3} showFilterBar showCardImage />}>
             <MedicalTreatmentsFilter
               treatments={treatments}
               specialties={specialties}
