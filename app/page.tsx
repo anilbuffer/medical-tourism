@@ -6,6 +6,8 @@ import { TreatmentCostsSection } from '@/components/TreatmentCostsSection';
 import { WhyTmtcSection } from '@/components/WhyTmtcSection';
 import { HospitalsSection } from '@/components/HospitalsSection';
 import { DoctorsSection } from '@/components/DoctorsSection';
+import { getDoctorCards } from '@/lib/website/data';
+import { getHomeHospitals, getHomeTreatmentPrices } from '@/lib/website/home';
 import { StoriesSection } from '@/components/StoriesSection';
 import { PatientGuidesSection } from '@/components/PatientGuidesSection';
 import { BlogsSection } from '@/components/BlogsSection';
@@ -57,7 +59,15 @@ export const metadata: Metadata = {
   ],
 };
 
-export default function HomePage() {
+export default async function HomePage() {
+  // The home page must not go down with the API: without it, the sections
+  // that read it are left out until the next refresh (about a minute).
+  const [doctors, prices, hospitals] = await Promise.all([
+    getDoctorCards().catch(() => []),
+    getHomeTreatmentPrices().catch(() => ({ categories: [], cards: [] })),
+    getHomeHospitals().catch(() => []),
+  ]);
+
   return (
     <main className="min-h-screen bg-surface-base text-high flex flex-col font-sans transition-colors duration-300">
       {/* Hero Section */}
@@ -70,13 +80,15 @@ export default function HomePage() {
       <CareServicesSection />
 
       {/* Treatments & Price Comparisons */}
-      <TreatmentCostsSection />
+      {prices.cards.length > 0 && (
+        <TreatmentCostsSection categories={prices.categories} cards={prices.cards} />
+      )}
 
       {/* Leading Hospital Partners */}
-      <HospitalsSection />
+      {hospitals.length > 0 && <HospitalsSection cards={hospitals} />}
 
       {/* Doctors & Clinical Specialists Carousel */}
-      <DoctorsSection />
+      {doctors.length > 0 && <DoctorsSection doctors={doctors} />}
 
       {/* Why Destination India & International Standards (SSR) */}
       <WhyTmtcSection />

@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { PageHero } from '@/components/PageHero';
 import { CtaBand } from '@/components/CtaBand';
 import { MedicalTreatmentsFilter } from './MedicalTreatmentsFilter';
-import { SPECIALTIES } from '@/data/treatmentsData';
+import { getDoctorCards, getSpecialties, getTreatmentCards } from '@/lib/website/data';
 import { OpenConsultationButton } from '@/components/OpenConsultationButton';
 import { 
   ArrowRight, 
@@ -50,7 +50,13 @@ const SPECIALTY_ICONS: Record<string, React.ReactNode> = {
   cardiac: <HeartPulse className="w-5 h-5 text-[#0b383e]" />,
 };
 
-export default function TreatmentsPage() {
+export default async function TreatmentsPage() {
+  const [treatments, specialties, doctors] = await Promise.all([
+    getTreatmentCards(),
+    getSpecialties(),
+    getDoctorCards(),
+  ]);
+
   return (
     <main className="min-h-screen bg-[#fafcfb]">
       {/* 1. Page Hero */}
@@ -90,7 +96,11 @@ export default function TreatmentsPage() {
       <section className="py-16 sm:py-24">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
           <Suspense fallback={null}>
-            <MedicalTreatmentsFilter />
+            <MedicalTreatmentsFilter
+              treatments={treatments}
+              specialties={specialties}
+              doctors={doctors}
+            />
           </Suspense>
         </div>
       </section>
@@ -108,7 +118,7 @@ export default function TreatmentsPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {SPECIALTIES.map((spec) => (
+            {specialties.map((spec) => (
               <div
                 key={spec.id}
                 className="p-7 rounded-[24px] bg-white border border-[#e6ecea] shadow-[0_1px_3px_rgba(11,56,62,0.04)]"

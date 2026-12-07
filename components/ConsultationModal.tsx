@@ -171,12 +171,15 @@ interface ConsultationModalProps {
   isOpen: boolean;
   onClose: () => void;
   preselectedTreatment?: string;
+  /** The package the page was about; sent while its treatment stays chosen. */
+  preselectedPackageId?: string;
 }
 
 export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   isOpen,
   onClose,
   preselectedTreatment,
+  preselectedPackageId,
 }) => {
   const titleId = useId();
 
@@ -376,12 +379,23 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
           ? data.countryOther.trim()
           : data.country;
 
+      // The page's package goes along only while the patient keeps the
+      // treatment the page preselected; a different choice is about
+      // something else.
+      const packageId =
+        preselectedPackageId &&
+        preselectedTreatment &&
+        normalizeTreatment(preselectedTreatment) === data.treatmentCategory
+          ? preselectedPackageId
+          : undefined;
+
       const payload: CreateLeadPayload = {
         fullName: data.fullName.trim(),
         email: data.email.trim().toLowerCase(),
         phone: formattedPhone,
         country: resolvedCountry,
         treatmentCategory: data.treatmentCategory,
+        ...(packageId ? { packageId } : {}),
         notes,
         privacyConsentGiven: true,
         referralSource,

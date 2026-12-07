@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { PageHero } from '@/components/PageHero';
 import { DoctorsGrid } from './DoctorsGrid';
+import { getDoctorCards } from '@/lib/website/data';
 import { VideoConsultationCard } from '@/components/VideoConsultationCard';
 import { WhatsAppCard } from '@/components/WhatsAppCard';
 import { 
@@ -35,7 +36,9 @@ export const metadata = {
   },
 };
 
-export default function DoctorListingPage() {
+export default async function DoctorListingPage() {
+  const doctors = await getDoctorCards();
+
   return (
     <main className="min-h-screen bg-[#fafcfb] pb-24">
       {/* Signature Hero */}
@@ -59,7 +62,7 @@ export default function DoctorListingPage() {
         {/* SECTION 1: CLINICAL EXCELLENCE & CARE TEAM GRID          */}
         {/* ======================================================== */}
         <section>
-          <DoctorsGrid />
+          <DoctorsGrid doctors={doctors} />
         </section>
 
         {/* ======================================================== */}

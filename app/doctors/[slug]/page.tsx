@@ -4,11 +4,14 @@ import { notFound } from 'next/navigation';
 import { OpenConsultationButton } from '@/components/OpenConsultationButton';
 import { VideoConsultationCard } from '@/components/VideoConsultationCard';
 import { WhatsAppCard } from '@/components/WhatsAppCard';
-import { 
-  DOCTORS, 
-  DOCTOR_TREATMENTS_MAP 
-} from '@/data/doctorsData';
-import { HOSPITALS } from '@/data/hospitalsData';
+import type { DoctorTreatment } from '@/types';
+import {
+  getDoctorCards,
+  getDoctorPage,
+  getHospitalCards,
+  getTreatmentCards,
+} from '@/lib/website/data';
+import { absoluteImageUrl } from '@/lib/website/urls';
 import { 
   Check, 
   ArrowRight, 
@@ -34,25 +37,29 @@ interface DoctorPageProps {
   }>;
 }
 
+// Doctors come from the admin portal via the API: the known ones are
+// built ahead, and one added later is rendered on its first visit.
 export async function generateStaticParams() {
-  return DOCTORS.map((d) => ({
+  const doctors = await getDoctorCards();
+  return doctors.map((d) => ({
     slug: d.slug,
   }));
 }
 
 export async function generateMetadata({ params }: DoctorPageProps) {
   const { slug } = await params;
-  const doctor = DOCTORS.find((d) => d.slug === slug);
+  const [page, hospitals] = await Promise.all([getDoctorPage(slug), getHospitalCards()]);
+  const doctor = page?.doctor;
   if (!doctor) return {};
 
   const expText = doctor.years ? `with ${doctor.years} of experience` : 'specialist';
-  const hospitalObj = HOSPITALS.find((h) => h.slug === doctor.hospital);
+  const hospitalObj = hospitals.find((h) => h.slug === doctor.hospital);
   const hospText = hospitalObj ? `at ${hospitalObj.name}, ${hospitalObj.city}` : 'in Mohali, Punjab';
   const title = `${doctor.name} | Your Medicare Trip`;
   const description = `${doctor.name}, ${doctor.specialty} ${expText} ${hospText}. Video consultations and surgery coordination for international patients.`;
   const canonicalUrl = `https://www.yourmedicaretrip.com/doctors/${doctor.slug}`;
   const imageUrl = doctor.img
-    ? `https://www.yourmedicaretrip.com${doctor.img}`
+    ? absoluteImageUrl(doctor.img)
     : 'https://www.yourmedicaretrip.com/images/hero/doctor.jpg';
 
   return {
@@ -86,14 +93,19 @@ export async function generateMetadata({ params }: DoctorPageProps) {
 
 export default async function DoctorDetailPage({ params }: DoctorPageProps) {
   const { slug } = await params;
-  const doctor = DOCTORS.find((d) => d.slug === slug);
+  const [page, hospitals, treatmentCards] = await Promise.all([
+    getDoctorPage(slug),
+    getHospitalCards(),
+    getTreatmentCards(),
+  ]);
 
-  if (!doctor) {
+  if (!page) {
     notFound();
   }
+  const { doctor } = page;
 
-  const hospitalObj = HOSPITALS.find((h) => h.slug === doctor.hospital);
-  const hospitalDisplayName = hospitalObj ? hospitalObj.name : (
+  const hospitalObj = hospitals.find((h) => h.slug === doctor.hospital);
+  const hospitalDisplayName = hospitalObj ? hospitalObj.name : doctor.hospitalName || (
     doctor.hospital === 'fortis-mohali' ? 'Fortis Hospital' :
     doctor.hospital === 'max-super-speciality-mohali' ? 'Max Super Speciality Hospital' :
     doctor.hospital === 'landmark-chandigarh' ? 'Landmark Hospital' :
@@ -109,7 +121,7 @@ export default async function DoctorDetailPage({ params }: DoctorPageProps) {
     medicalSpecialty: doctor.specialty,
     description: doctor.bio?.[0] || `${doctor.name}, ${doctor.role} specializing in ${doctor.specialty}`,
     image: doctor.img
-      ? `https://www.yourmedicaretrip.com${doctor.img}`
+      ? absoluteImageUrl(doctor.img)
       : 'https://www.yourmedicaretrip.com/images/hero/doctor.jpg',
     url: `https://www.yourmedicaretrip.com/doctors/${doctor.slug}`,
     // hasCredential is the correct Schema.org property for qualifications/degrees
@@ -142,9 +154,22 @@ export default async function DoctorDetailPage({ params }: DoctorPageProps) {
   };
 
   // Treatments mapped
-  const treatments = doctor.treatments
-    .map((tSlug) => DOCTOR_TREATMENTS_MAP[tSlug])
-    .filter(Boolean);
+  const treatments: DoctorTreatment[] = page.treatments.flatMap((ref) => {
+    const card = treatmentCards.find((t) => t.slug === ref.slug);
+    if (!card) return [];
+    return [
+      {
+        slug: card.slug,
+        name: card.name,
+        tag: card.specName,
+        summary: card.summary,
+        img: card.img,
+        ...(card.priceFrom !== null && {
+          priceNote: `From $${card.priceFrom.toLocaleString('en-US')}`,
+        }),
+      },
+    ];
+  });
 
   const heroFacts = [
     doctor.department ? `${doctor.department}` : (doctor.years ? `${doctor.years} experience` : `${doctor.specialty} Specialist`),

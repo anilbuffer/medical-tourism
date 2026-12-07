@@ -23,6 +23,8 @@ export interface CreateLeadPayload {
   phone: string;
   country: string;
   treatmentCategory: string;
+  /** The package the enquiry is about, from the website API. */
+  packageId?: string;
   notes?: string;
   privacyConsentGiven: boolean;
   referralSource: ReferralSourceType;

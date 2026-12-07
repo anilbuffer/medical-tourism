@@ -7,11 +7,15 @@ import { motion, type Variants } from 'framer-motion';
 import { TREATMENTS_SECTION } from '@/data/treatmentsData';
 import { CountryOption, COMPARISON_COUNTRIES } from '@/data/countriesData';
 import { CountryFlag } from '@/components/CountryFlag';
+import type { HomeCategory, HomeTreatmentCard } from '@/lib/website/home';
 import { useConsultation, useCountry } from '@/components/providers/AppProviders';
 
 interface TreatmentCostsSectionProps {
   onOpenConsultation?: (treatmentTitle?: string) => void;
   selectedCountry?: CountryOption;
+  /** The treatments and prices, read from the API by the page. */
+  categories: HomeCategory[];
+  cards: HomeTreatmentCard[];
 }
 
 // Lighter tones derived directly from our brand color schema (Teal & Emerald)
@@ -65,6 +69,8 @@ const cardItemVariants: Variants = {
 export const TreatmentCostsSection: React.FC<TreatmentCostsSectionProps> = ({ 
   onOpenConsultation: propOpenConsultation,
   selectedCountry: propSelectedCountry,
+  categories,
+  cards: allCards,
 }) => {
   const { setOpen } = useConsultation();
   const { selectedCountry: ctxSelectedCountry, otherComparisonCountry, setOtherComparisonCountry } = useCountry();
@@ -73,8 +79,6 @@ export const TreatmentCostsSection: React.FC<TreatmentCostsSectionProps> = ({
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const sectionRef = useRef<HTMLElement>(null);
 
-  const categories = TREATMENTS_SECTION.categories;
-  const allCards = TREATMENTS_SECTION.cards;
 
   const isOtherSelected =
     activeCountry?.code === 'OT' ||

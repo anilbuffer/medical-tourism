@@ -6,6 +6,8 @@ import { useConsultation } from '@/components/providers/ConsultationProvider';
 interface OpenConsultationButtonProps {
   children: React.ReactNode;
   treatmentTitle?: string;
+  /** The package the page is about; sent with the enquiry. */
+  packageId?: string | null;
   className?: string;
   style?: React.CSSProperties;
   onClick?: (e: React.MouseEvent) => void;
@@ -14,6 +16,7 @@ interface OpenConsultationButtonProps {
 export const OpenConsultationButton: React.FC<OpenConsultationButtonProps> = ({
   children,
   treatmentTitle,
+  packageId,
   className = '',
   style,
   onClick,
@@ -22,7 +25,7 @@ export const OpenConsultationButton: React.FC<OpenConsultationButtonProps> = ({
 
   const handleClick = (e: React.MouseEvent) => {
     onClick?.(e);
-    setOpen(true, treatmentTitle);
+    setOpen(true, treatmentTitle, packageId);
   };
 
   return (

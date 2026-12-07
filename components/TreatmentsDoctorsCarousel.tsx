@@ -6,10 +6,12 @@ import Image from 'next/image';
 import { ChevronLeft, ChevronRight, Stethoscope, ArrowRight, User } from 'lucide-react';
 import useEmblaCarousel, { UseEmblaCarouselType } from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
-import { DOCTORS, Doctor } from '@/data/doctorsData';
+import type { Doctor } from '@/types';
 
 interface TreatmentsDoctorsCarouselProps {
   activeFilter: string;
+  /** The website's doctors, read from the API by the page. */
+  doctors: Doctor[];
 }
 
 const SPECIALTY_MAP: Record<string, { group: string; label: string }> = {
@@ -32,7 +34,7 @@ const HOSPITAL_NAMES: Record<string, string> = {
   'livasa-mohali': 'Livasa Hospital',
 };
 
-export const TreatmentsDoctorsCarousel: React.FC<TreatmentsDoctorsCarouselProps> = ({ activeFilter }) => {
+export const TreatmentsDoctorsCarousel: React.FC<TreatmentsDoctorsCarouselProps> = ({ activeFilter, doctors }) => {
   const [prevBtnDisabled, setPrevBtnDisabled] = useState(true);
   const [nextBtnDisabled, setNextBtnDisabled] = useState(false);
 
@@ -43,10 +45,10 @@ export const TreatmentsDoctorsCarousel: React.FC<TreatmentsDoctorsCarouselProps>
 
   const filteredDoctors = useMemo(() => {
     if (specialtyInfo.group === 'all') {
-      return DOCTORS.slice(0, 16);
+      return doctors.slice(0, 16);
     }
-    return DOCTORS.filter((doc: Doctor) => doc.group === specialtyInfo.group);
-  }, [specialtyInfo.group]);
+    return doctors.filter((doc: Doctor) => doc.group === specialtyInfo.group);
+  }, [doctors, specialtyInfo.group]);
 
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
@@ -218,9 +220,9 @@ export const TreatmentsDoctorsCarousel: React.FC<TreatmentsDoctorsCarouselProps>
                     <div className="absolute top-3.5 left-3.5">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white/95 backdrop-blur-xs text-[#0b383e] shadow-xs">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#008329]" />
-                        {doc.hospital && HOSPITAL_NAMES[doc.hospital]
-                          ? HOSPITAL_NAMES[doc.hospital]
-                          : 'Specialist'}
+                        {(doc.hospital && HOSPITAL_NAMES[doc.hospital]) ||
+                          doc.hospitalName ||
+                          'Specialist'}
                       </span>
                     </div>
 

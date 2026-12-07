@@ -3,7 +3,7 @@
 import { useState, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { DOCTORS } from '@/data/doctorsData';
+import type { Doctor } from '@/types';
 import { useDebounce } from '@/hooks/useDebounce';
 import { 
   ArrowRight, 
@@ -34,7 +34,8 @@ const HOSPITAL_NAMES: Record<string, string> = {
   'sangam-netralaya': 'Sangam Netralaya',
 };
 
-export function DoctorsGrid() {
+/** `doctors` are the website's doctors, read from the API by the page. */
+export function DoctorsGrid({ doctors }: { doctors: Doctor[] }) {
   const [searchQuery, setSearchQuery] = useState('');
   const [activeTab, setActiveTab] = useState<FilterType>('all');
   const [selectedHospital, setSelectedHospital] = useState<HospitalFilter>('all');
@@ -72,7 +73,7 @@ export function DoctorsGrid() {
     { id: 'sangam-netralaya', label: 'Sangam Netralaya' },
   ] as const;
 
-  const filteredDoctors = DOCTORS.filter((doc) => {
+  const filteredDoctors = doctors.filter((doc) => {
     const matchesSpecialty = activeTab === 'all' || doc.group === activeTab;
     const matchesHospital = selectedHospital === 'all' || doc.hospital === selectedHospital;
 
@@ -233,9 +234,9 @@ export function DoctorsGrid() {
                     <div className="absolute top-3.5 left-3.5">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white/95 backdrop-blur-xs text-[#0b383e] shadow-xs">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#008329]" />
-                        {doc.hospital && HOSPITAL_NAMES[doc.hospital]
-                          ? HOSPITAL_NAMES[doc.hospital]
-                          : 'Specialist'}
+                        {(doc.hospital && HOSPITAL_NAMES[doc.hospital]) ||
+                          doc.hospitalName ||
+                          'Specialist'}
                       </span>
                     </div>
 

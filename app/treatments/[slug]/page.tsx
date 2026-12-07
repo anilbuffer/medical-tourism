@@ -5,9 +5,9 @@ import { PageHero } from '@/components/PageHero';
 import { CtaBand } from '@/components/CtaBand';
 import { OpenConsultationButton } from '@/components/OpenConsultationButton';
 import { getWhatsAppUrl } from '@/constants/whatsapp';
-import { TREATMENTS } from '@/data/treatmentsData';
 import { TreatmentsDoctorsCarousel } from '@/components/TreatmentsDoctorsCarousel';
-import { HOSPITALS } from '@/data/hospitalsData';
+import { getDoctorCards, getTreatmentCards, getTreatmentPage } from '@/lib/website/data';
+import { absoluteImageUrl } from '@/lib/website/urls';
 import { 
   ArrowRight, 
   Check, 
@@ -20,8 +20,11 @@ interface Props {
   }>;
 }
 
+// Treatments come from the admin portal via the API: the known ones are
+// built ahead, and one added later is rendered on its first visit.
 export async function generateStaticParams() {
-  return TREATMENTS.map((t) => ({
+  const treatments = await getTreatmentCards();
+  return treatments.map((t) => ({
     slug: t.slug,
   }));
 }
@@ -29,7 +32,7 @@ export async function generateStaticParams() {
 export async function generateMetadata({ params }: Props) {
   const { slug } = await params;
   const effectiveSlug = SLUG_REDIRECTS[slug] ? SLUG_REDIRECTS[slug].split('/').pop()! : slug;
-  const treatment = TREATMENTS.find((t) => t.slug === effectiveSlug);
+  const treatment = (await getTreatmentPage(effectiveSlug))?.treatment;
 
   if (!treatment) {
     return {
@@ -37,12 +40,13 @@ export async function generateMetadata({ params }: Props) {
     };
   }
 
-  const title = `${treatment.name} in India: Cost & Recovery | Your Medicare Trip`;
-  const description = `${treatment.summary} Starting prices, what's included, and how long to plan in India.`;
+  const title =
+    treatment.seoTitle || `${treatment.name} in India: Cost & Recovery | Your Medicare Trip`;
+  const description =
+    treatment.seoDescription ||
+    `${treatment.summary} Starting prices, what's included, and how long to plan in India.`;
   const canonicalUrl = `https://www.yourmedicaretrip.com/treatments/${treatment.slug}`;
-  const imageUrl = treatment.img
-    ? `https://www.yourmedicaretrip.com${treatment.img}`
-    : 'https://www.yourmedicaretrip.com/images/hero/airport.jpg';
+  const imageUrl = absoluteImageUrl(treatment.img);
 
   return {
     title,
@@ -81,14 +85,13 @@ export default async function TreatmentDetailPage({ params }: Props) {
   if (SLUG_REDIRECTS[slug]) {
     redirect(SLUG_REDIRECTS[slug]);
   }
-  const treatment = TREATMENTS.find((t) => t.slug === slug);
+  const [page, doctors] = await Promise.all([getTreatmentPage(slug), getDoctorCards()]);
 
-  if (!treatment) {
+  if (!page) {
     notFound();
   }
 
-  // Associated Hospitals
-  const hospitals = HOSPITALS.filter((h) => treatment.hospitals.includes(h.slug));
+  const { treatment, hospitals } = page;
 
   const isSurgical = ['orthopaedics', 'cosmetic', 'cardiac', 'fertility'].includes(treatment.spec);
 
@@ -160,6 +163,7 @@ export default async function TreatmentDetailPage({ params }: Props) {
             </a>
             <OpenConsultationButton
               treatmentTitle={treatment.name}
+              packageId={treatment.packageId}
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-bold text-sm bg-white/10 text-white hover:bg-white/20 transition-colors border border-white/20 cursor-pointer"
             >
               <span>Free video consultation</span>
@@ -468,6 +472,7 @@ export default async function TreatmentDetailPage({ params }: Props) {
                 </div>
                 <OpenConsultationButton
                   treatmentTitle={treatment.name}
+                  packageId={treatment.packageId}
                   className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-bold text-sm bg-[#8bd2ea] text-[#0b383e] hover:bg-[#a2ddf0] transition-colors shadow-sm cursor-pointer"
                 >
                   <span>Book consultation</span>
@@ -483,7 +488,7 @@ export default async function TreatmentDetailPage({ params }: Props) {
       {/* 3. Specialists Carousel */}
       <section className="py-16 sm:py-24 bg-white border-t border-[#e2ece9]">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-          <TreatmentsDoctorsCarousel activeFilter={treatment.spec} />
+          <TreatmentsDoctorsCarousel activeFilter={treatment.spec} doctors={doctors} />
         </div>
       </section>
 

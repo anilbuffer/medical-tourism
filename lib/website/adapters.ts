@@ -1,0 +1,271 @@
+import type {
+  Doctor,
+  Hospital,
+  LocationPrice,
+  SpecialtyItem,
+  TreatmentCostData,
+  TreatmentItem,
+} from '@/types';
+import type {
+  PublicDoctor,
+  PublicDoctorCard,
+  PublicHospital,
+  PublicHospitalCard,
+  PublicPrice,
+  PublicSpecialty,
+  PublicSpecialtyRef,
+  PublicTreatment,
+  PublicTreatmentCard,
+} from './types';
+
+/**
+ * The API's records in the shapes the pages were written for, so the
+ * pages keep their layout and only their data source changes.
+ */
+
+const FALLBACK_TREATMENT_IMAGE = '/images/treatments/cat-medical.jpg';
+const FALLBACK_HOSPITAL_IMAGE = '/images/hero/airport.jpg';
+
+/**
+ * The website's doctor filters predate the specialty slugs: orthopaedic
+ * doctors are grouped as "ortho". Everything else uses the slug itself.
+ */
+const DOCTOR_GROUP_BY_SPECIALTY: Record<string, string> = {
+  orthopaedics: 'ortho',
+};
+
+/**
+ * The website's own short names for the specialties. The portal's names
+ * ("Orthopaedics & Joint Replacement") stay as they are because the intake
+ * forms show them; the website keeps the labels it always had. A specialty
+ * not listed here shows its portal name.
+ */
+const WEBSITE_SPECIALTY_NAMES: Record<string, string> = {
+  orthopaedics: 'Orthopaedics',
+  cosmetic: 'Cosmetic Surgery',
+  eye: 'Ophthalmology',
+  dental: 'Dental Implants',
+  fertility: 'Fertility',
+  cardiac: 'Cardiac Sciences',
+};
+
+export const specialtyNameOf = (specialty: { slug: string; name: string }): string =>
+  WEBSITE_SPECIALTY_NAMES[specialty.slug] ?? specialty.name;
+
+export const doctorGroupOf = (specialty: PublicSpecialtyRef | null): string | undefined =>
+  specialty ? (DOCTOR_GROUP_BY_SPECIALTY[specialty.slug] ?? specialty.slug) : undefined;
+
+/** "Dr. Puneet Verma" → "PV". */
+function initialsOf(name: string): string {
+  return name
+    .replace(/^(dr|prof)\.?\s+/i, '')
+    .split(/\s+/)
+    .filter(Boolean)
+    .slice(0, 2)
+    .map((part) => part[0]!.toUpperCase())
+    .join('');
+}
+
+/* ------------------------------------------------------------------ */
+/* Prices                                                             */
+/* ------------------------------------------------------------------ */
+
+const usd = (amount: number) => `$${amount.toLocaleString('en-US')}`;
+
+/** The page fields for a price; on review has no amounts. */
+function priceFields(price: PublicPrice | null) {
+  if (!price || price.mode === 'on_review' || price.from === null) {
+    return {
+      priceFrom: null,
+      priceTo: null,
+      priceMode: price ? ('review' as const) : undefined,
+      saving: price?.savingsPercent ? `~${price.savingsPercent}%` : null,
+    };
+  }
+  return {
+    priceFrom: price.from,
+    priceTo: price.mode === 'range' ? price.to : null,
+    priceMode: price.mode === 'range' ? ('range' as const) : ('starting' as const),
+    saving: price.savingsPercent ? `~${price.savingsPercent}%` : null,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Specialties & treatments                                           */
+/* ------------------------------------------------------------------ */
+
+export function toSpecialtyItem(specialty: PublicSpecialty): SpecialtyItem {
+  return {
+    id: specialty.slug,
+    name: specialtyNameOf(specialty),
+    icon: specialty.icon ?? '',
+    treatments: specialty.treatments.map((treatment) => treatment.name),
+  };
+}
+
+/** A card, for lists: the page-only fields are left empty. */
+export function toTreatmentCardItem(card: PublicTreatmentCard): TreatmentItem {
+  return {
+    slug: card.slug,
+    name: card.name,
+    spec: card.specialty.slug,
+    specName: specialtyNameOf(card.specialty),
+    ...priceFields(card.price),
+    addon: false,
+    img: card.imageUrl ?? FALLBACK_TREATMENT_IMAGE,
+    summary: card.summary ?? '',
+    intro: '',
+    options: [],
+    suited: [],
+    facts: [],
+    timeline: [],
+    included: [],
+    excluded: [],
+    doctors: [],
+    guide: null,
+    note: null,
+    hospitals: [],
+  };
+}
+
+/**
+ * A treatment's page. Its "what the price includes" comes from its first
+ * package, which is also the one an enquiry from the page names.
+ */
+export function toTreatmentItem(treatment: PublicTreatment): TreatmentItem {
+  const main = treatment.packages[0];
+  return {
+    ...toTreatmentCardItem(treatment),
+    intro: treatment.intro ?? '',
+    options: treatment.options,
+    suited: treatment.suitedFor,
+    facts: treatment.facts,
+    timeline: treatment.timeline,
+    included: main?.inclusions ?? [],
+    excluded: main?.exclusions ?? [],
+    doctors: treatment.doctors.map((doctor) => doctor.slug),
+    guide: treatment.guideSlug,
+    note: treatment.note,
+    hospitals: treatment.hospitals.map((hospital) => hospital.slug),
+    packageId: main?.id ?? null,
+    seoTitle: treatment.seoTitle,
+    seoDescription: treatment.seoDescription,
+  };
+}
+
+/**
+ * The cost page's figures: India (the package price) first, then the
+ * same treatment abroad as the admin entered it.
+ */
+export function toTreatmentCost(treatment: PublicTreatment): TreatmentCostData | null {
+  const main = treatment.packages[0];
+  if (!main) return null;
+  const { price } = main;
+  const from = price.mode === 'on_review' ? null : price.from;
+  const to = price.mode === 'range' ? price.to : null;
+
+  const india: LocationPrice | null =
+    from === null
+      ? null
+      : {
+          amount: from,
+          ...(to !== null && { maxAmount: to }),
+          range: to !== null ? `${usd(from)} – ${usd(to)}` : `From ${usd(from)}`,
+          isPrimary: true,
+          market: 'India',
+          flagCode: 'in',
+          currencyCode: 'USD',
+        };
+  const abroad: LocationPrice[] = main.countryPrices.map((country) => ({
+    amount: country.amount,
+    maxAmount: country.maxAmount ?? country.amount,
+    ...(country.label && { range: country.label }),
+    isPrimary: false,
+    market: country.market,
+    flagCode: country.countryCode,
+    currencyCode: country.currency,
+  }));
+
+  return {
+    slug: treatment.slug,
+    title: treatment.name,
+    priceFrom: from ?? 0,
+    priceTo: to ?? from ?? 0,
+    priceRange: india?.range ?? 'Quoted after review',
+    savingsPercent: price.savingsPercent ?? 0,
+    locationPrices: india ? [india, ...abroad] : abroad,
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Hospitals                                                          */
+/* ------------------------------------------------------------------ */
+
+export function toHospitalCardItem(card: PublicHospitalCard): Hospital {
+  return {
+    slug: card.slug,
+    name: card.name,
+    short: card.shortName ?? card.name,
+    city: card.location,
+    focus: card.focus ?? '',
+    img: card.imageUrl ?? FALLBACK_HOSPITAL_IMAGE,
+    ...(card.badge && { badge: card.badge }),
+    specialties: card.specialties.map((specialty) => specialty.slug),
+    treatments: [],
+    about: '',
+  };
+}
+
+export function toHospitalItem(hospital: PublicHospital): Hospital {
+  return {
+    ...toHospitalCardItem(hospital),
+    treatments: hospital.treatments.map((treatment) => treatment.slug),
+    about: hospital.about ?? '',
+  };
+}
+
+/* ------------------------------------------------------------------ */
+/* Doctors                                                            */
+/* ------------------------------------------------------------------ */
+
+/** A card, for lists and carousels: the profile-only fields are empty. */
+export function toDoctorCardItem(card: PublicDoctorCard): Doctor {
+  return {
+    slug: card.slug,
+    name: card.name,
+    role: card.role ?? '',
+    specialty: card.specialty,
+    years: card.yearsExperience,
+    img: card.imageUrl,
+    quals: [],
+    highlights: [],
+    treatments: [],
+    bio: [],
+    shortName: card.shortName ?? card.name,
+    initials: initialsOf(card.name),
+    group: doctorGroupOf(card.group),
+    groupLabel: card.group?.name,
+    hospital: card.hospital?.slug ?? null,
+    hospitalName: card.hospital?.name ?? null,
+    type: 'doctor',
+  };
+}
+
+export function toDoctorItem(doctor: PublicDoctor): Doctor {
+  return {
+    ...toDoctorCardItem(doctor),
+    ...(doctor.department && { department: doctor.department }),
+    experience: doctor.experience,
+    quals: doctor.qualifications,
+    highlights: doctor.highlights,
+    treatments: doctor.treatments.map((treatment) => treatment.slug),
+    bio: doctor.bio,
+    awards: doctor.awards,
+    memberships: doctor.memberships,
+    specialityInterests: doctor.specialityInterests,
+    publications: doctor.publications,
+    procedures: doctor.procedures,
+    registration: doctor.registration,
+    gender: doctor.gender,
+  };
+}

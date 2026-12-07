@@ -6,9 +6,12 @@ import Link from 'next/link';
 import { motion, useInView } from 'framer-motion';
 import { ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 import { HOSPITALS_SECTION } from '@/data/hospitalsData';
+import type { HomeHospitalCard } from '@/lib/website/home';
 
 interface HospitalsSectionProps {
   onOpenConsultation?: (hospitalName?: string) => void;
+  /** The partner hospitals, read from the API by the page. */
+  cards: HomeHospitalCard[];
 }
 
 const getCircularOffset = (idx: number, activeIndex: number, total: number): number => {
@@ -18,7 +21,7 @@ const getCircularOffset = (idx: number, activeIndex: number, total: number): num
   return offset;
 };
 
-export const HospitalsSection: React.FC<HospitalsSectionProps> = ({ onOpenConsultation }) => {
+export const HospitalsSection: React.FC<HospitalsSectionProps> = ({ onOpenConsultation, cards }) => {
   const sectionRef = useRef<HTMLElement>(null);
   const isInView = useInView(sectionRef, { amount: 0.2 });
 
@@ -43,9 +46,9 @@ export const HospitalsSection: React.FC<HospitalsSectionProps> = ({ onOpenConsul
   const filteredCards = useMemo(
     () =>
       selectedCountry === 'all'
-        ? HOSPITALS_SECTION.cards
-        : HOSPITALS_SECTION.cards.filter((c) => c.country === selectedCountry),
-    [selectedCountry]
+        ? cards
+        : cards.filter((c) => c.country === selectedCountry),
+    [cards, selectedCountry]
   );
 
   const total = filteredCards.length;

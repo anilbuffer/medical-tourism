@@ -1,7 +1,7 @@
 import Link from 'next/link';
 import Image from 'next/image';
 import { PageHero } from '@/components/PageHero';
-import { HOSPITALS } from '@/data/hospitalsData';
+import { getHospitalCards } from '@/lib/website/data';
 import { VideoConsultationCard } from '@/components/VideoConsultationCard';
 import { WhatsAppCard } from '@/components/WhatsAppCard';
 import { 
@@ -66,7 +66,9 @@ const CRITERIA_CARDS = [
   },
 ];
 
-export default function HospitalListingPage() {
+export default async function HospitalListingPage() {
+  const hospitals = await getHospitalCards();
+
   return (
     <main className="min-h-screen bg-[#fafcfb] pb-24">
       {/* Signature Dark Teal Hero */}
@@ -115,7 +117,7 @@ export default function HospitalListingPage() {
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8">
-            {HOSPITALS.map((hospital) => (
+            {hospitals.map((hospital) => (
               <article
                 key={hospital.slug}
                 className="group bg-white border border-[#e6ecea] rounded-[24px] overflow-hidden shadow-[0_1px_3px_rgba(11,56,62,0.04)] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"

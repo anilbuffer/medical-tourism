@@ -5,11 +5,9 @@ import { PageHero } from '@/components/PageHero';
 import { OpenConsultationButton } from '@/components/OpenConsultationButton';
 import { VideoConsultationCard } from '@/components/VideoConsultationCard';
 import { WhatsAppCard } from '@/components/WhatsAppCard';
-import { 
-  HOSPITALS, 
-  TREATMENTS_MAP 
-} from '@/data/hospitalsData';
-import { DOCTORS, Doctor } from '@/data/doctorsData';
+import type { Doctor, HospitalTreatment } from '@/types';
+import { getDoctorCards, getHospitalCards, getHospitalPage } from '@/lib/website/data';
+import { absoluteImageUrl } from '@/lib/website/urls';
 import { 
   ArrowRight, 
   Check, 
@@ -67,9 +65,12 @@ function parseYears(years: string | null | undefined): number {
   return match ? parseInt(match[0], 10) : 0;
 }
 
-function getHospitalSpecialists(hospitalSlug: string): (Doctor & { categoryName: string })[] {
+function getHospitalSpecialists(
+  hospitalSlug: string,
+  doctors: Doctor[],
+): (Doctor & { categoryName: string })[] {
   // 1. Strictly filter verified doctors belonging to THIS hospital only
-  const hospitalDoctors = DOCTORS.filter((doc) => {
+  const hospitalDoctors = doctors.filter((doc) => {
     if (doc.hospital === hospitalSlug) return true;
     if (hospitalSlug === 'sangam-netralaya' && doc.slug === 'dr-ashish-ahuja') return true;
     if (hospitalSlug === 'landmark-chandigarh' && doc.slug === 'dr-vikas-gupta') return true;
@@ -118,23 +119,24 @@ interface HospitalPageProps {
   }>;
 }
 
+// Hospitals come from the admin portal via the API: the known ones are
+// built ahead, and one added later is rendered on its first visit.
 export async function generateStaticParams() {
-  return HOSPITALS.map((h) => ({
+  const hospitals = await getHospitalCards();
+  return hospitals.map((h) => ({
     slug: h.slug,
   }));
 }
 
 export async function generateMetadata({ params }: HospitalPageProps) {
   const { slug } = await params;
-  const hospital = HOSPITALS.find((h) => h.slug === slug);
+  const hospital = (await getHospitalPage(slug))?.hospital;
   if (!hospital) return {};
 
   const title = `${hospital.name}, ${hospital.city} | Your Medicare Trip`;
   const description = `Treatment at ${hospital.name}, ${hospital.city}, arranged for international patients: ${hospital.focus.toLowerCase()}.`;
   const canonicalUrl = `https://www.yourmedicaretrip.com/hospitals/${hospital.slug}`;
-  const imageUrl = hospital.img
-    ? `https://www.yourmedicaretrip.com${hospital.img}`
-    : 'https://www.yourmedicaretrip.com/images/hero/airport.jpg';
+  const imageUrl = absoluteImageUrl(hospital.img);
 
   return {
     title,
@@ -165,22 +167,31 @@ export async function generateMetadata({ params }: HospitalPageProps) {
 
 export default async function HospitalDetailPage({ params }: HospitalPageProps) {
   const { slug } = await params;
-  const hospital = HOSPITALS.find((h) => h.slug === slug);
+  const [page, allHospitals, allDoctors] = await Promise.all([
+    getHospitalPage(slug),
+    getHospitalCards(),
+    getDoctorCards(),
+  ]);
 
-  if (!hospital) {
+  if (!page) {
     notFound();
   }
+  const { hospital } = page;
 
   // Get treatments for this hospital
-  const treatments = hospital.treatments
-    .map((tSlug) => TREATMENTS_MAP[tSlug])
-    .filter(Boolean);
+  const treatments: HospitalTreatment[] = page.treatments.map((t) => ({
+    slug: t.slug,
+    name: t.name,
+    tag: t.specName,
+    summary: t.summary,
+    img: t.img,
+  }));
 
   // Get up to 6 specialists exclusively from this hospital, from the 6 approved categories
-  const specialists = getHospitalSpecialists(hospital.slug);
+  const specialists = getHospitalSpecialists(hospital.slug, allDoctors);
 
   // Other partner hospitals
-  const otherHospitals = HOSPITALS.filter((h) => h.slug !== hospital.slug);
+  const otherHospitals = allHospitals.filter((h) => h.slug !== hospital.slug);
 
   const hospitalJsonLd = {
     '@context': 'https://schema.org',
@@ -188,7 +199,7 @@ export default async function HospitalDetailPage({ params }: HospitalPageProps) 
     name: hospital.name,
     description: hospital.about || hospital.focus,
     url: `https://www.yourmedicaretrip.com/hospitals/${hospital.slug}`,
-    image: hospital.img ? `https://www.yourmedicaretrip.com${hospital.img}` : undefined,
+    image: hospital.img ? absoluteImageUrl(hospital.img) : undefined,
     address: {
       '@type': 'PostalAddress',
       addressLocality: hospital.city,

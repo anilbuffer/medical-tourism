@@ -2,6 +2,7 @@ import Link from 'next/link';
 import { PageHero } from '@/components/PageHero';
 import { CtaBand } from '@/components/CtaBand';
 import { TreatmentsFilterGrid } from './TreatmentsFilterGrid';
+import { getSpecialties, getTreatmentCosts } from '@/lib/website/data';
 
 export const metadata = {
   title: 'Treatment Costs in India | Clear Starting Prices | Your Medicare Trip',
@@ -25,7 +26,12 @@ export const metadata = {
   },
 };
 
-export default function TreatmentCostsPage() {
+export default async function TreatmentCostsPage() {
+  const [{ treatments, costs }, specialties] = await Promise.all([
+    getTreatmentCosts(),
+    getSpecialties(),
+  ]);
+
   return (
     <main className="min-h-screen bg-[#fafcfb]">
       {/* 1. Page Hero */}
@@ -46,7 +52,7 @@ export default function TreatmentCostsPage() {
       {/* 2. Filterable Starting Prices */}
       <section className="py-16 sm:py-24 bg-[#f4f7f6]">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-          <TreatmentsFilterGrid />
+          <TreatmentsFilterGrid treatments={treatments} specialties={specialties} costs={costs} />
         </div>
       </section>
 

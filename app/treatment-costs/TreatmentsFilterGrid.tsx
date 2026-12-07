@@ -3,8 +3,7 @@
 import React, { useState } from 'react';
 import Link from 'next/link';
 import { Globe } from 'lucide-react';
-import { TREATMENTS, SPECIALTIES } from '@/data/treatmentsData';
-import { TREATMENT_COSTS } from '@/data/treatmentCosts';
+import type { SpecialtyItem, TreatmentCostData, TreatmentItem } from '@/types';
 import { useCountry } from '@/components/providers/AppProviders';
 import { CountryFlag } from '@/components/CountryFlag';
 import { COMPARISON_COUNTRIES } from '@/data/countriesData';
@@ -27,14 +26,25 @@ const CARD_THEMES = [
   },
 ];
 
-export const TreatmentsFilterGrid: React.FC = () => {
+interface TreatmentsFilterGridProps {
+  /** Read from the API by the page; costs are keyed by treatment slug. */
+  treatments: TreatmentItem[];
+  specialties: SpecialtyItem[];
+  costs: Record<string, TreatmentCostData>;
+}
+
+export const TreatmentsFilterGrid: React.FC<TreatmentsFilterGridProps> = ({
+  treatments,
+  specialties,
+  costs,
+}) => {
   const { selectedCountry, otherComparisonCountry, setOtherComparisonCountry } = useCountry();
   const [activeFilter, setActiveFilter] = useState<string>('all');
 
   const filteredTreatments =
     activeFilter === 'all'
-      ? TREATMENTS
-      : TREATMENTS.filter((t) => t.spec === activeFilter);
+      ? treatments
+      : treatments.filter((t) => t.spec === activeFilter);
 
   const isOtherSelected =
     selectedCountry?.code === 'OT' ||
@@ -98,7 +108,7 @@ export const TreatmentsFilterGrid: React.FC = () => {
           >
             All
           </button>
-          {SPECIALTIES.map((spec) => (
+          {specialties.map((spec) => (
             <button
               key={spec.id}
               type="button"
@@ -149,10 +159,12 @@ export const TreatmentsFilterGrid: React.FC = () => {
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8 lg:gap-9">
         {filteredTreatments.map((t, index) => {
           const theme = CARD_THEMES[index % CARD_THEMES.length];
-          const costData = TREATMENT_COSTS[t.slug];
+          const costData = costs[t.slug];
           const locPrices = costData?.locationPrices;
           
-          const indiaPrice = locPrices?.find((p) => p.market === 'India') || locPrices?.[0];
+          // No India row means the price is given after review: never stand
+          // another country's price in for it.
+          const indiaPrice = locPrices?.find((p) => p.isPrimary || p.market === 'India');
           
           const explicitMatch = locPrices?.find((p) => 
             p.market.toLowerCase() === targetMarket.toLowerCase() ||
@@ -167,11 +179,20 @@ export const TreatmentsFilterGrid: React.FC = () => {
           const compMinAmount = comparisonPrice?.amount || 0;
           const indMinAmount = indiaPrice?.amount ?? costData?.priceFrom ?? t.priceFrom ?? 0;
           
-          const calculatedSavings = compMinAmount && compMinAmount > indMinAmount 
+          const calculatedSavings = indiaPrice && compMinAmount && compMinAmount > indMinAmount
             ? Math.round(((compMinAmount - indMinAmount) / compMinAmount) * 100)
             : (costData?.savingsPercent || 0);
 
-          const indiaRangeText = costData?.priceRange || indiaPrice?.range || (indiaPrice?.maxAmount ? `$${indMinAmount.toLocaleString()} – $${indiaPrice.maxAmount.toLocaleString()}` : `$${indMinAmount.toLocaleString()}`);
+          // "Range" only for a real range: a "from" price reads "Starting from
+          // $X", and a price given after review has no India row at all.
+          const indiaTop = indiaPrice?.maxAmount;
+          const isIndiaRange = indiaTop !== undefined && indiaTop > indMinAmount;
+          const priceLabel = !indiaPrice ? 'Price' : isIndiaRange ? 'Range' : 'Starting from';
+          const indiaRangeText = !indiaPrice
+            ? 'After review'
+            : isIndiaRange
+            ? costData?.priceRange || indiaPrice.range || `$${indMinAmount.toLocaleString()} – $${indiaTop.toLocaleString()}`
+            : `$${indMinAmount.toLocaleString()}`;
 
           const comparisonRangeText = comparisonPrice?.range 
             ? `${comparisonPrice.range} USD`
@@ -208,7 +229,7 @@ export const TreatmentsFilterGrid: React.FC = () => {
                     }}
                   >
                     <span className="text-sm sm:text-base font-semibold opacity-90">
-                      Range
+                      {priceLabel}
                     </span>
                     <span className="text-xl sm:text-2xl font-bold tracking-tight">
                       {indiaRangeText}

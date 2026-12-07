@@ -173,6 +173,8 @@ export interface Doctor {
   group?: string;
   groupLabel?: string;
   hospital?: string | null;
+  /** The hospital's name as the API sends it, beside its slug. */
+  hospitalName?: string | null;
   type?: 'doctor';
   awards?: string[];
   memberships?: string[];
@@ -285,6 +287,11 @@ export interface TreatmentItem {
   guide?: string | null;
   note?: string | null;
   hospitals: string[];
+  /** The package an enquiry from this treatment's page names (from the API). */
+  packageId?: string | null;
+  /** Search-result title and description the admin set, if any. */
+  seoTitle?: string | null;
+  seoDescription?: string | null;
 }
 
 export interface CheckupPackage {

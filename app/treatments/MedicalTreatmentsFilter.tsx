@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
-import { TREATMENTS, SPECIALTIES } from '@/data/treatmentsData';
+import type { Doctor, SpecialtyItem, TreatmentItem } from '@/types';
 import { TreatmentsDoctorsCarousel } from '@/components/TreatmentsDoctorsCarousel';
 import { useSpecialty } from '@/components/providers/AppProviders';
 
@@ -30,7 +30,18 @@ function normalizeSpecialtyParam(param: string | null): string {
   return resolved in SPECIALTY_TITLE_BY_ID ? resolved : 'all';
 }
 
-export const MedicalTreatmentsFilter: React.FC = () => {
+interface MedicalTreatmentsFilterProps {
+  /** The website's treatments, specialties and doctors, read from the API by the page. */
+  treatments: TreatmentItem[];
+  specialties: SpecialtyItem[];
+  doctors: Doctor[];
+}
+
+export const MedicalTreatmentsFilter: React.FC<MedicalTreatmentsFilterProps> = ({
+  treatments,
+  specialties,
+  doctors,
+}) => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const rawSpecialtyParam = searchParams.get('specialty');
@@ -79,8 +90,8 @@ export const MedicalTreatmentsFilter: React.FC = () => {
 
   const filteredTreatments =
     activeFilter === 'all'
-      ? TREATMENTS
-      : TREATMENTS.filter((t) => t.spec === activeFilter);
+      ? treatments
+      : treatments.filter((t) => t.spec === activeFilter);
 
   return (
     <div>
@@ -112,7 +123,7 @@ export const MedicalTreatmentsFilter: React.FC = () => {
           >
             All
           </button>
-          {SPECIALTIES.map((spec) => (
+          {specialties.map((spec) => (
             <button
               key={spec.id}
               type="button"
@@ -186,7 +197,7 @@ export const MedicalTreatmentsFilter: React.FC = () => {
 
       {/* Specialists Carousel based on active specialty filter */}
       <div className="mt-16 sm:mt-20 pt-12 sm:pt-16 border-t border-[#e6ecea]">
-        <TreatmentsDoctorsCarousel activeFilter={activeFilter} />
+        <TreatmentsDoctorsCarousel activeFilter={activeFilter} doctors={doctors} />
       </div>
     </div>
   );

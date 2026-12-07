@@ -1,12 +1,12 @@
 import type { MetadataRoute } from 'next';
-import { TREATMENTS } from '@/data/treatmentsData';
-import { DOCTORS } from '@/data/doctorsData';
-import { HOSPITALS } from '@/data/hospitalsData';
+import { getSitemap } from '@/lib/website/data';
 import { GUIDES } from '@/data/guidesData';
 import { BLOGS } from '@/data/blogsData';
 
-export default function sitemap(): MetadataRoute.Sitemap {
+export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = 'https://www.yourmedicaretrip.com';
+  // Treatments, hospitals and doctors are managed in the admin portal.
+  const live = await getSitemap();
   return [
     {
       url: baseUrl,
@@ -86,9 +86,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.9,
     },
-    ...HOSPITALS.map((h) => ({
+    ...live.hospitals.map((h) => ({
       url: `${baseUrl}/hospitals/${h.slug}`,
-      lastModified: new Date(),
+      lastModified: new Date(h.updatedAt),
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     })),
@@ -98,9 +98,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.9,
     },
-    ...DOCTORS.map((d) => ({
+    ...live.doctors.map((d) => ({
       url: `${baseUrl}/doctors/${d.slug}`,
-      lastModified: new Date(),
+      lastModified: new Date(d.updatedAt),
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     })),
@@ -116,9 +116,9 @@ export default function sitemap(): MetadataRoute.Sitemap {
       changeFrequency: 'weekly',
       priority: 0.9,
     },
-    ...TREATMENTS.map((t) => ({
+    ...live.treatments.map((t) => ({
       url: `${baseUrl}/treatments/${t.slug}`,
-      lastModified: new Date(),
+      lastModified: new Date(t.updatedAt),
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     })),

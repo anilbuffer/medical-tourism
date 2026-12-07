@@ -7,7 +7,8 @@ import { motion } from 'framer-motion';
 import { ChevronLeft, ChevronRight, Stethoscope, Sparkles, User, HeartPulse, Smile, Scissors, Flower2, Eye, Building2 } from 'lucide-react';
 import useEmblaCarousel, { UseEmblaCarouselType } from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
-import { DOCTORS_SECTION, DOCTORS, Doctor } from '@/data/doctorsData';
+import { DOCTORS_SECTION } from '@/data/doctorsData';
+import type { Doctor } from '@/types';
 
 const HOSPITAL_LABELS: Record<string, string> = {
   'ace-heart-institute': 'ACE Heart Institute',
@@ -25,7 +26,12 @@ const formatExperience = (years: string | null | undefined): string => {
   return `${cleanYears} Years Experience`;
 };
 
-export const DoctorsSection: React.FC = () => {
+interface DoctorsSectionProps {
+  /** The website's doctors, read from the API by the page. */
+  doctors: Doctor[];
+}
+
+export const DoctorsSection: React.FC<DoctorsSectionProps> = ({ doctors }) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [prevBtnDisabled, setPrevBtnDisabled] = useState(false);
   const [nextBtnDisabled, setNextBtnDisabled] = useState(false);
@@ -48,7 +54,7 @@ export const DoctorsSection: React.FC = () => {
   );
 
   const categories = DOCTORS_SECTION.categories;
-  const allMembers = DOCTORS;
+  const allMembers = doctors;
 
   const filteredMembers = useMemo(() => {
     return selectedCategory === 'all'
@@ -299,7 +305,7 @@ export const DoctorsSection: React.FC = () => {
                       <div className="absolute top-3.5 left-3.5 pointer-events-none">
                         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/95 backdrop-blur-xs text-[#0b383e] shadow-xs">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#008329]" />
-                          {HOSPITAL_LABELS[member.hospital] || member.hospital}
+                          {HOSPITAL_LABELS[member.hospital] || member.hospitalName || member.hospital}
                         </span>
                       </div>
                     )}
