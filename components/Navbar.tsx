@@ -10,7 +10,7 @@ import React, {
 } from 'react';
 import Link from 'next/link';
 import { MessageSquare, ChevronDown, ArrowRight, Calendar } from 'lucide-react';
-import { useConsultation, useCountry } from '@/components/providers/AppProviders';
+import { useConsultation, useCountry, useSpecialty } from '@/components/providers/AppProviders';
 import { COUNTRIES, type CountryOption, type Market } from '@/data/countriesData';
 import { CountryFlag } from '@/components/CountryFlag';
 import {
@@ -95,6 +95,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
 }) => {
   const { setOpen } = useConsultation();
   const { selectedCountry: ctxSelectedCountry } = useCountry();
+  const { setSelectedSpecialty } = useSpecialty();
 
   const handleOpenConsultation = onOpenConsultation || (() => setOpen(true));
 
@@ -356,7 +357,12 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
                               href={c.href}
                               target={c.target}
                               rel={c.target === '_blank' ? (c.rel || 'noopener noreferrer') : c.rel}
-                              onClick={(e) => handleNavClick(c.href, e)}
+                              onClick={(e) => {
+                                if (c.href.includes('specialty=')) {
+                                  setSelectedSpecialty(c.label);
+                                }
+                                handleNavClick(c.href, e);
+                              }}
                             >
                               <strong>{c.label}</strong>
                               {c.description && <small>{c.description}</small>}

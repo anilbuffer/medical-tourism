@@ -1,23 +1,81 @@
 'use client';
 
-import React, { useState, useEffect } from 'react';
+import React, { useEffect, useRef } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { useSearchParams } from 'next/navigation';
+import { usePathname, useSearchParams } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
 import { TREATMENTS, SPECIALTIES } from '@/data/treatmentsData';
 import { TreatmentsDoctorsCarousel } from '@/components/TreatmentsDoctorsCarousel';
+import { useSpecialty } from '@/components/providers/AppProviders';
+
+const SPECIALTY_TITLE_BY_ID: Record<string, string> = {
+  orthopaedics: 'Orthopaedics & Joint Care',
+  cosmetic: 'Cosmetic Surgery',
+  eye: 'Eye Care & Refractive Surgery',
+  dental: 'Dental Implants & Smile Design',
+  fertility: 'Fertility & IVF',
+  cardiac: 'Cardiology & Cardiac Surgery',
+};
+
+const SPECIALTY_PARAM_ALIASES: Record<string, string> = {
+  ortho: 'orthopaedics',
+  plastic: 'cosmetic',
+};
+
+function normalizeSpecialtyParam(param: string | null): string {
+  if (!param) return 'all';
+  const cleaned = param.trim().toLowerCase();
+  const resolved = SPECIALTY_PARAM_ALIASES[cleaned] ?? cleaned;
+  return resolved in SPECIALTY_TITLE_BY_ID ? resolved : 'all';
+}
 
 export const MedicalTreatmentsFilter: React.FC = () => {
+  const pathname = usePathname();
   const searchParams = useSearchParams();
-  const specialtyParam = searchParams.get('specialty');
-  const [activeFilter, setActiveFilter] = useState<string>(specialtyParam || 'all');
+  const rawSpecialtyParam = searchParams.get('specialty');
+  const activeFilter = normalizeSpecialtyParam(rawSpecialtyParam);
+
+  const { setSelectedSpecialty } = useSpecialty();
+  const prevEffectParamRef = useRef<string | null>(null);
 
   useEffect(() => {
-    if (specialtyParam) {
-      setActiveFilter(specialtyParam);
+    const prev = prevEffectParamRef.current;
+    prevEffectParamRef.current = activeFilter;
+
+    if (activeFilter !== 'all') {
+      const title = SPECIALTY_TITLE_BY_ID[activeFilter];
+      if (title) {
+        setSelectedSpecialty(title);
+      }
+    } else if (prev !== null && prev !== 'all') {
+      setSelectedSpecialty('');
     }
-  }, [specialtyParam]);
+  }, [activeFilter, setSelectedSpecialty]);
+
+  const handleSelectFilter = (filterId: string) => {
+    const nextFilter = filterId in SPECIALTY_TITLE_BY_ID ? filterId : 'all';
+    const isAlreadySynced =
+      activeFilter === nextFilter &&
+      (nextFilter === 'all' ? rawSpecialtyParam === null : rawSpecialtyParam === nextFilter);
+
+    if (isAlreadySynced) return;
+
+    setSelectedSpecialty(
+      nextFilter === 'all' ? '' : (SPECIALTY_TITLE_BY_ID[nextFilter] ?? '')
+    );
+
+    const params = new URLSearchParams(searchParams.toString());
+    if (nextFilter === 'all') {
+      params.delete('specialty');
+    } else {
+      params.set('specialty', nextFilter);
+    }
+
+    const query = params.toString();
+    const nextUrl = query ? `${pathname}?${query}` : pathname;
+    window.history.replaceState(null, '', nextUrl);
+  };
 
   const filteredTreatments =
     activeFilter === 'all'
@@ -44,7 +102,8 @@ export const MedicalTreatmentsFilter: React.FC = () => {
         <div className="flex flex-wrap gap-2 shrink-0">
           <button
             type="button"
-            onClick={() => setActiveFilter('all')}
+            aria-pressed={activeFilter === 'all'}
+            onClick={() => handleSelectFilter('all')}
             className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
               activeFilter === 'all'
                 ? 'bg-[#0b383e] text-white shadow-sm'
@@ -57,7 +116,8 @@ export const MedicalTreatmentsFilter: React.FC = () => {
             <button
               key={spec.id}
               type="button"
-              onClick={() => setActiveFilter(spec.id)}
+              aria-pressed={activeFilter === spec.id}
+              onClick={() => handleSelectFilter(spec.id)}
               className={`px-4 py-2 rounded-full text-xs sm:text-sm font-bold transition-all cursor-pointer ${
                 activeFilter === spec.id
                   ? 'bg-[#0b383e] text-white shadow-sm'
