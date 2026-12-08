@@ -227,7 +227,7 @@ export const TreatmentCostsSection: React.FC<TreatmentCostsSectionProps> = ({
         >
           {filteredCards.map((card, index) => {
             const theme = CARD_THEMES[index % CARD_THEMES.length];
-            const indiaPrice = card.locationPrices?.find(p => p.market === 'India') || card.locationPrices?.[0];
+            const indiaPrice = card.locationPrices?.find((p) => p.isPrimary || p.market === 'India');
             
             // 1 comparison country matching activeCompMarket
             const isTargetUK = targetMarket.toLowerCase().includes('kingdom') || (!isOtherSelected && activeCountry?.code === 'GB');
@@ -236,20 +236,20 @@ export const TreatmentCostsSection: React.FC<TreatmentCostsSectionProps> = ({
               (!isOtherSelected && activeCountry?.code && p.flagCode.toLowerCase() === activeCountry.code.toLowerCase()) ||
               (p.market.toLowerCase() === 'uae' && (targetMarket.toLowerCase().includes('uae') || targetMarket.toLowerCase().includes('emirates')))
             );
-            const comparisonPrice = explicitMatch || (isTargetUK 
-              ? (() => {
-                  const dePrice = card.locationPrices?.find((p) => p.market.toLowerCase() === 'germany');
-                  return {
-                    amount: dePrice ? dePrice.amount : (card.locationPrices?.[1]?.amount || 5999),
-                    maxAmount: dePrice ? dePrice.maxAmount : (card.locationPrices?.[1]?.maxAmount || 12000),
-                    range: dePrice ? dePrice.range : (card.locationPrices?.[1]?.range || '$5,999 – $12,000'),
-                    isPrimary: false,
-                    market: 'United Kingdom',
-                    flagCode: 'gb',
-                    currencyCode: 'USD',
-                  };
-                })()
-              : (card.locationPrices?.find((p) => !p.isPrimary && p.market !== 'India') || card.locationPrices?.[1]));
+            const fallbackAbroadPrice =
+              card.locationPrices?.find((p) => p.market.toLowerCase() === 'germany') ||
+              card.locationPrices?.find((p) => !p.isPrimary && p.market !== 'India');
+            const comparisonPrice = explicitMatch || (isTargetUK && fallbackAbroadPrice
+              ? {
+                  amount: fallbackAbroadPrice.amount,
+                  maxAmount: fallbackAbroadPrice.maxAmount,
+                  range: fallbackAbroadPrice.range,
+                  isPrimary: false,
+                  market: 'United Kingdom',
+                  flagCode: 'gb',
+                  currencyCode: 'USD',
+                }
+              : card.locationPrices?.find((p) => !p.isPrimary && p.market !== 'India'));
 
             const compMarketName = comparisonPrice?.market || targetMarket;
             const compCountryObj = COMPARISON_COUNTRIES.find(c => c.market.toLowerCase() === compMarketName.toLowerCase());
@@ -257,13 +257,15 @@ export const TreatmentCostsSection: React.FC<TreatmentCostsSectionProps> = ({
 
             const compMinAmount = comparisonPrice?.amount || 0;
             const indMinAmount = indiaPrice?.amount || 0;
-            const calculatedSavings = compMinAmount && compMinAmount > indMinAmount 
+            const calculatedSavings = indiaPrice && compMinAmount && compMinAmount > indMinAmount 
               ? Math.round(((compMinAmount - indMinAmount) / compMinAmount) * 100)
               : (card.savingsPercent || 0);
 
-            const comparisonRangeText = comparisonPrice?.range 
+            const comparisonRangeText = !comparisonPrice || !compMinAmount
+              ? 'Quoted on review'
+              : comparisonPrice.range 
               ? `${comparisonPrice.range} USD`
-              : comparisonPrice?.maxAmount && comparisonPrice.maxAmount > compMinAmount
+              : comparisonPrice.maxAmount && comparisonPrice.maxAmount > compMinAmount
               ? `$${compMinAmount.toLocaleString()} – $${comparisonPrice.maxAmount.toLocaleString()} USD`
               : `$${compMinAmount.toLocaleString()} USD`;
 
@@ -302,14 +304,20 @@ export const TreatmentCostsSection: React.FC<TreatmentCostsSectionProps> = ({
                       }}
                     >
                       <span className="text-sm sm:text-base font-semibold opacity-90">
-                        {card.priceRange || indiaPrice?.range ? 'Range' : 'Starting from'}
+                        {!indiaPrice
+                          ? 'Price'
+                          : card.priceRange || indiaPrice.range
+                          ? 'Range'
+                          : 'Starting from'}
                       </span>
                       <span className="text-xl sm:text-2xl font-bold tracking-tight">
-                        {card.priceRange 
+                        {!indiaPrice
+                          ? 'After review'
+                          : card.priceRange 
                           ? card.priceRange 
-                          : indiaPrice?.range
+                          : indiaPrice.range
                           ? indiaPrice.range
-                          : `$${indiaPrice ? indiaPrice.amount.toLocaleString() : '3,000'}`}
+                          : `$${indiaPrice.amount.toLocaleString()}`}
                       </span>
                     </motion.div>
                   </div>
@@ -331,7 +339,7 @@ export const TreatmentCostsSection: React.FC<TreatmentCostsSectionProps> = ({
                     <div className="px-3.5 py-2.5 flex items-center justify-between text-sm text-gray-700">
                       <span className="font-medium text-gray-800">Verified Savings</span>
                       <span className="font-bold text-[#008329] shrink-0">
-                        Save ~{calculatedSavings}%
+                        {calculatedSavings > 0 ? `Save ~${calculatedSavings}%` : 'On review'}
                       </span>
                     </div>
                   </div>

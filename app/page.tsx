@@ -1,17 +1,18 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { HeroSection } from '@/components/HeroSection';
-import { SpecialtiesSection } from '@/components/SpecialtiesSection';
 import { CareServicesSection } from '@/components/CareServicesSection';
 import { WhyTmtcSection } from '@/components/WhyTmtcSection';
 import {
   HomeDoctorsSection,
   HomeHospitalsSection,
+  HomeSpecialtiesSection,
   HomeTreatmentCostsSection,
 } from '@/components/home/HomeApiSections';
 import {
   HomeDoctorsSkeleton,
   HomeHospitalsSkeleton,
+  HomeSpecialtiesSkeleton,
   HomeTreatmentCostsSkeleton,
 } from '@/components/feedback/PageSkeletons';
 import { SectionErrorBoundary } from '@/components/feedback/SectionErrorBoundary';
@@ -72,8 +73,18 @@ export default function HomePage() {
       {/* Hero Section */}
       <HeroSection />
 
-      {/* Clinical Specialties Accordion (Ortho, Plastic Surgery, Dental, Eye Care, Fertility & IVF) */}
-      <SpecialtiesSection />
+      {/* Clinical Specialties Accordion (Streamed + isolated error boundary) */}
+      <SectionErrorBoundary
+        sectionId="specialties"
+        title="Specialties are temporarily unavailable"
+        description="We couldn't load our clinical specialties right now. Try refreshing this section or browse all treatments."
+        fallbackHref="/treatments"
+        fallbackLabel="View Treatments"
+      >
+        <Suspense fallback={<HomeSpecialtiesSkeleton />}>
+          <HomeSpecialtiesSection />
+        </Suspense>
+      </SectionErrorBoundary>
 
       {/* Concierge & Care Details (SSR) */}
       <CareServicesSection />

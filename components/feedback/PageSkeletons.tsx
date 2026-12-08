@@ -253,6 +253,33 @@ export function DetailPageSkeleton({
   );
 }
 
+/** Home page skeleton matching `SpecialtiesSection`. */
+export function HomeSpecialtiesSkeleton() {
+  return (
+    <section
+      aria-busy="true"
+      aria-label="Loading medical specialties"
+      className="py-20 sm:py-24 lg:py-28 bg-[#fafcfb]"
+    >
+      <div className="max-w-[1240px] mx-auto px-4 sm:px-6 animate-pulse">
+        <div className="max-w-4xl mx-auto text-center space-y-4">
+          <div className="h-7 w-48 rounded-full bg-[#e9f1ef] mx-auto" />
+          <div className="h-14 w-3/4 rounded-2xl bg-[#dce7e5] mx-auto" />
+          <div className="h-5 w-2/3 rounded-full bg-[#edf3f2] mx-auto" />
+        </div>
+        <div className="mt-12 sm:mt-16 grid grid-cols-1 md:grid-cols-6 gap-3 h-[420px] md:h-[490px]">
+          <div className="md:col-span-2 rounded-[22px] bg-[#dce7e5]" />
+          <div className="hidden md:block rounded-[22px] bg-[#e9f1ef]" />
+          <div className="hidden md:block rounded-[22px] bg-[#e9f1ef]" />
+          <div className="hidden md:block rounded-[22px] bg-[#e9f1ef]" />
+          <div className="hidden md:block rounded-[22px] bg-[#e9f1ef]" />
+          <div className="hidden md:block rounded-[22px] bg-[#e9f1ef]" />
+        </div>
+      </div>
+    </section>
+  );
+}
+
 /** Home page skeleton matching `TreatmentCostsSection`. */
 export function HomeTreatmentCostsSkeleton() {
   return (

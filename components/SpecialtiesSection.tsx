@@ -6,117 +6,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 import { Bone, Sparkles, Smile, Eye, Baby, HeartPulse, Plus, ArrowRight } from 'lucide-react';
 import { useSpecialty } from '@/components/providers/AppProviders';
 
-export interface SpecialtyPillar {
-  key: 'ortho' | 'plastic' | 'dental' | 'eye' | 'fertility' | 'cardiac';
-  slug: string;
-  categoryNumber: string;
-  categoryLabel: string;
-  title: string;
-  shortTitle: string;
-  tagline: string;
-  tags: string[];
-  startingPrice: string;
-  savingsBadge: string;
-  image: string;
-  icon: 'bone' | 'sparkles' | 'smile' | 'eye' | 'baby' | 'heart';
-  focus: {
-    collapsed: string;
-    open: string;
-  };
-}
+import type { HomeSpecialtyPillar } from '@/lib/website/home';
 
-export const SPECIALTIES_PILLARS: SpecialtyPillar[] = [
-  {
-    key: 'ortho',
-    slug: 'orthopaedics',
-    categoryNumber: '01',
-    categoryLabel: 'SURGICAL',
-    title: 'Orthopaedics & Joint Care',
-    shortTitle: 'Orthopaedics',
-    tagline: 'Robotic total & partial knee replacement and hip resurfacing by accredited hospital chiefs.',
-    tags: ['Knee Replacement', 'Hip Replacement', 'Spine Surgery'],
-    startingPrice: '$1,500 USD',
-    savingsBadge: 'Save up to 69%',
-    image: '/images/home/specialities/orthopaedics.jpg',
-    icon: 'bone',
-    focus: { collapsed: '50% 50%', open: '50% 50%' },
-  },
-  {
-    key: 'plastic',
-    slug: 'cosmetic',
-    categoryNumber: '02',
-    categoryLabel: 'AESTHETIC',
-    title: 'Cosmetic Surgery',
-    shortTitle: 'Cosmetic Surgery',
-    tagline: 'Board-certified plastic surgeons providing natural aesthetic refinements in private accredited suites.',
-    tags: ['Rhinoplasty', 'Breast Implants', 'Hair Transplant', 'Liposuction'],
-    startingPrice: '$500 USD',
-    savingsBadge: 'Save up to 75%',
-    image: '/images/home/specialities/cosmetic-surgery.jpg',
-    icon: 'sparkles',
-    focus: { collapsed: '50% 50%', open: '50% 50%' },
-  },
-  {
-    key: 'dental',
-    slug: 'dental',
-    categoryNumber: '03',
-    categoryLabel: 'DENTISTRY',
-    title: 'Dental Implants & Smile Design',
-    shortTitle: 'Dental',
-    tagline: 'Full-mouth rehabilitation with Swiss/German titanium implants and digital CAD/CAM crowns.',
-    tags: ['All-on-4 Implants', 'Full Arch Zirconia', 'Porcelain Veneers'],
-    startingPrice: '$500 USD',
-    savingsBadge: 'Save up to 70%',
-    image: '/images/home/specialities/dental.jpg',
-    icon: 'smile',
-    focus: { collapsed: '50% 50%', open: '50% 50%' },
-  },
-  {
-    key: 'eye',
-    slug: 'eye',
-    categoryNumber: '04',
-    categoryLabel: 'VISION',
-    title: 'Eye Care & Refractive Surgery',
-    shortTitle: 'Eye Care',
-    tagline: 'Femtosecond bladeless LASIK, robotic cataract microsurgery and multifocal toric lens implants.',
-    tags: ['Bladeless LASIK', 'Robotic Cataract', 'ICL Phakic Lens'],
-    startingPrice: '$250 USD',
-    savingsBadge: 'Save up to 65%',
-    image: '/images/home/specialities/eye-care.jpg',
-    icon: 'eye',
-    focus: { collapsed: '50% 50%', open: '50% 50%' },
-  },
-  {
-    key: 'fertility',
-    slug: 'fertility',
-    categoryNumber: '05',
-    categoryLabel: 'FERTILITY',
-    title: 'Fertility & IVF',
-    shortTitle: 'Fertility',
-    tagline: 'IVF and ICSI cycles at registered fertility centres, with doctors planning the treatment around your travel dates.',
-    tags: ['IVF / ICSI', 'Embryo Freezing', 'IUI'],
-    startingPrice: '$1,500 USD',
-    savingsBadge: 'Save up to 50%',
-    image: '/images/home/specialities/fertility.jpg',
-    icon: 'baby',
-    focus: { collapsed: '50% 50%', open: '50% 50%' },
-  },
-  {
-    key: 'cardiac',
-    slug: 'cardiac',
-    categoryNumber: '06',
-    categoryLabel: 'CARDIAC',
-    title: 'Cardiology & Cardiac Surgery',
-    shortTitle: 'Cardiac Sciences',
-    tagline: 'Advanced catheter-based interventions, beating-heart CABG, and robotic cardiac surgery by pioneering hospital chiefs.',
-    tags: ['Angioplasty & Stenting', 'Beating Heart CABG', 'Valve Replacement', 'Pacemaker & AICD'],
-    startingPrice: 'N/A',
-    savingsBadge: 'Quoted on review',
-    image: '/images/home/specialities/cardiology.jpg',
-    icon: 'heart',
-    focus: { collapsed: '50% 50%', open: '50% 50%' },
-  },
-];
+export type SpecialtyPillar = HomeSpecialtyPillar;
 
 interface SpecialtyIconProps {
   icon: 'bone' | 'sparkles' | 'smile' | 'eye' | 'baby' | 'heart';
@@ -144,19 +36,21 @@ const SpecialtyIcon: React.FC<SpecialtyIconProps> = ({ icon, size = 24 }) => {
 
 export interface SpecialtiesSectionProps {
   id?: string;
-  defaultOpen?: 'ortho' | 'plastic' | 'dental' | 'eye' | 'fertility' | 'cardiac';
+  pillars: SpecialtyPillar[];
+  defaultOpen?: string;
   title?: React.ReactNode;
   subtitle?: string;
 }
 
 export const SpecialtiesSection: React.FC<SpecialtiesSectionProps> = ({
   id = 'specialties',
-  defaultOpen = 'ortho',
+  pillars,
+  defaultOpen,
   title,
   subtitle = 'World-class surgical care across high-demand procedures — reviewed by senior surgeons before you fly.',
 }) => {
   const { selectedSpecialty, setSelectedSpecialty } = useSpecialty();
-  const [activeKey, setActiveKey] = useState<string>(defaultOpen);
+  const [activeKey, setActiveKey] = useState<string>(defaultOpen ?? pillars[0]?.key ?? '');
   const pointerTypeRef = useRef<string>('mouse');
   const cardRefs = useRef<(HTMLAnchorElement | null)[]>([]);
 
@@ -180,13 +74,12 @@ export const SpecialtiesSection: React.FC<SpecialtiesSectionProps> = ({
   };
 
   const handleKeyDown = (e: React.KeyboardEvent, index: number) => {
-    if (e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') return;
+    if ((e.key !== 'ArrowRight' && e.key !== 'ArrowLeft') || pillars.length === 0) return;
     e.preventDefault();
     const nextIndex =
-      (index + (e.key === 'ArrowRight' ? 1 : SPECIALTIES_PILLARS.length - 1)) %
-      SPECIALTIES_PILLARS.length;
+      (index + (e.key === 'ArrowRight' ? 1 : pillars.length - 1)) % pillars.length;
     cardRefs.current[nextIndex]?.focus();
-    setActiveKey(SPECIALTIES_PILLARS[nextIndex].key);
+    setActiveKey(pillars[nextIndex].key);
   };
 
   return (
@@ -263,15 +156,17 @@ export const SpecialtiesSection: React.FC<SpecialtiesSectionProps> = ({
         </div>
 
         {/* Accordion Cards Row */}
-        <div className="mt-12 sm:mt-16 flex flex-col md:flex-row gap-2.5 md:gap-3.5 md:h-[490px]">
-          {SPECIALTIES_PILLARS.map((specialty, index) => {
+        <div className="mt-12 sm:mt-16 flex flex-col md:flex-row gap-2.5 md:gap-3.5 md:h-[520px]">
+          {pillars.map((specialty, index) => {
             const isActive = activeKey === specialty.key;
             const isSelected = selectedSpecialty === specialty.title;
+            const visibleTags = specialty.tags.slice(0, 3);
+            const extraTagCount = Math.max(0, specialty.tags.length - visibleTags.length);
 
             return (
               <Link
                 key={specialty.key}
-                href={`/treatments/medical-treatments?specialty=${specialty.slug}`}
+                href={`/treatments?specialty=${specialty.slug}`}
                 ref={(el) => {
                   cardRefs.current[index] = el;
                 }}
@@ -289,7 +184,7 @@ export const SpecialtiesSection: React.FC<SpecialtiesSectionProps> = ({
                 onKeyDown={(e) => handleKeyDown(e, index)}
                 className={`group relative overflow-hidden rounded-[20px] sm:rounded-[22px] min-w-0 isolate text-white outline-none cursor-pointer transition-all duration-500 ease-[cubic-bezier(0.22,0.8,0.24,1)] focus-visible:ring-4 focus-visible:ring-[#5cc8e6] ${
                   isActive
-                    ? 'md:flex-[2.8] h-[430px] sm:h-[450px] md:h-full shadow-[0_20px_50px_rgba(9,57,57,0.28)]'
+                    ? 'md:flex-[2.8] h-[460px] sm:h-[480px] md:h-full shadow-[0_20px_50px_rgba(9,57,57,0.28)]'
                     : 'md:flex-1 h-[104px] md:h-full shadow-sm hover:shadow-md'
                 } ${
                   isSelected
@@ -388,7 +283,7 @@ export const SpecialtiesSection: React.FC<SpecialtiesSectionProps> = ({
                       animate={{ opacity: 1, y: 0 }}
                       exit={{ opacity: 0, y: 10 }}
                       transition={{ duration: 0.35, delay: 0.08, ease: 'easeOut' }}
-                      className="absolute inset-0 p-5 sm:p-7 md:p-8 flex flex-col justify-between"
+                      className="absolute inset-0 p-5 sm:p-6 md:p-7 flex flex-col justify-between gap-4"
                       aria-hidden={!isActive}
                     >
                       {/* Top Bar: Icon, Eyebrow & Savings Badge */}
@@ -402,7 +297,7 @@ export const SpecialtiesSection: React.FC<SpecialtiesSectionProps> = ({
                               {specialty.categoryNumber} / {specialty.categoryLabel}
                             </div>
                             <div className="text-xs text-white/70 font-medium">
-                              0{index + 1} / 0{SPECIALTIES_PILLARS.length}
+                              {String(index + 1).padStart(2, '0')} / {String(pillars.length).padStart(2, '0')}
                             </div>
                           </div>
                         </div>
@@ -414,44 +309,49 @@ export const SpecialtiesSection: React.FC<SpecialtiesSectionProps> = ({
                       </div>
 
                       {/* Center / Bottom: Title, Description, Tags & CTAs */}
-                      <div className="space-y-3.5 mt-auto">
-                        <h3 className="text-2xl sm:text-[32px] md:text-[34px] font-bold text-white leading-tight tracking-tight">
+                      <div className="space-y-2.5 sm:space-y-3 mt-auto min-w-0">
+                        <h3 className="text-2xl sm:text-[28px] lg:text-[32px] font-bold text-white leading-tight tracking-tight">
                           {specialty.title}
                         </h3>
 
-                        <p className="text-xs sm:text-sm md:text-[15px] text-[#e3f1ee] max-w-[540px] leading-relaxed font-normal">
+                        <p className="text-xs sm:text-sm md:text-[15px] text-[#e3f1ee] max-w-[540px] leading-relaxed font-normal line-clamp-3">
                           {specialty.tagline}
                         </p>
 
                         {/* Procedure Tags */}
-                        <div className="flex flex-wrap gap-1.5 pt-1">
-                          {specialty.tags.map((tag) => (
+                        <div className="flex flex-wrap gap-1.5 pt-0.5">
+                          {visibleTags.map((tag) => (
                             <span
                               key={tag}
-                              className="text-xs font-medium text-white px-3 py-1 rounded-full bg-white/15 border border-white/20 backdrop-blur-md"
+                              className="text-[11px] sm:text-xs font-medium text-white px-2.5 sm:px-3 py-1 rounded-full bg-white/15 border border-white/20 backdrop-blur-md"
                             >
                               {tag}
                             </span>
                           ))}
+                          {extraTagCount > 0 && (
+                            <span className="text-[11px] sm:text-xs font-semibold text-[#9fe0d4] px-2.5 py-1 rounded-full bg-white/10 border border-white/15 backdrop-blur-md">
+                              +{extraTagCount} more
+                            </span>
+                          )}
                         </div>
 
                         {/* Bottom Bar: Starting Price & Consultation CTA */}
-                        <div className="pt-3 border-t border-white/20 flex items-center justify-between gap-3 flex-wrap sm:flex-nowrap">
-                          <div>
-                            <span className="text-[10px] sm:text-[11px] font-semibold text-gray-300 uppercase tracking-wider block">
+                        <div className="pt-3 border-t border-white/20 flex items-center justify-between gap-3 flex-nowrap">
+                          <div className="shrink-0">
+                            <span className="text-[10px] sm:text-[11px] font-semibold text-gray-300 uppercase tracking-wider block whitespace-nowrap">
                               {specialty.startingPrice === 'N/A' ? 'Pricing' : 'Starting from'}
                             </span>
-                            <span className="text-lg sm:text-xl font-extrabold text-[#8bd2ea]">
+                            <span className="text-base sm:text-xl font-extrabold text-[#8bd2ea] whitespace-nowrap block">
                               {specialty.startingPrice}
                             </span>
                           </div>
 
-                          <div className="flex items-center gap-2">
+                          <div className="flex items-center min-w-0">
                             <span
-                              className="inline-flex items-center gap-2 px-4 sm:px-5 py-2.5 rounded-full bg-white text-[#093939] group-hover:bg-[#8fd8ec] font-bold text-xs sm:text-sm transition-all shadow-md group-hover:gap-2.5 flex-none cursor-pointer"
+                              className="inline-flex items-center gap-1.5 sm:gap-2 px-3.5 sm:px-5 py-2.5 rounded-full bg-white text-[#093939] group-hover:bg-[#8fd8ec] font-bold text-xs sm:text-sm transition-all shadow-md group-hover:gap-2.5 max-w-full cursor-pointer"
                             >
-                              <span>Explore {specialty.shortTitle}</span>
-                              <ArrowRight className="w-4 h-4 stroke-[2.2]" />
+                              <span className="truncate">Explore {specialty.shortTitle}</span>
+                              <ArrowRight className="w-4 h-4 stroke-[2.2] shrink-0" />
                             </span>
                           </div>
                         </div>

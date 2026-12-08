@@ -7,6 +7,7 @@ import { OpenConsultationButton } from '@/components/OpenConsultationButton';
 import { TreatmentSelectionSync } from '@/components/TreatmentSelectionSync';
 import { getWhatsAppUrl } from '@/constants/whatsapp';
 import { TreatmentsDoctorsCarousel } from '@/components/TreatmentsDoctorsCarousel';
+import { TreatmentPriceCountryNote } from '@/components/TreatmentPriceCountryNote';
 import {
   getDoctorCards,
   getHospitalCards,
@@ -470,10 +471,7 @@ export default async function TreatmentDetailPage({ params }: Props) {
                   </div>
                 )}
 
-                <p className="text-xs text-gray-500 mt-4 leading-relaxed font-normal">
-                  Starting price for patients from <strong className="text-[#0b383e] font-semibold">Saudi Arabia</strong>.
-                  Your final quote is fixed in writing after review.
-                </p>
+                <TreatmentPriceCountryNote />
 
                 <a
                   href={whatsappUrl}

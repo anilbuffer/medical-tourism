@@ -4,7 +4,6 @@
 export {
   SpecialtiesSection as FindYourTreatmentSection,
   SpecialtiesSection,
-  SPECIALTIES_PILLARS as TREATMENT_PILLARS,
 } from './SpecialtiesSection';
 
 export type {
