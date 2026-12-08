@@ -9,15 +9,6 @@ import type { Doctor, Hospital, SpecialtyItem, TreatmentItem } from '@/types';
 import { TreatmentsDoctorsCarousel } from '@/components/TreatmentsDoctorsCarousel';
 import { useSpecialty } from '@/components/providers/AppProviders';
 
-const SPECIALTY_TITLE_BY_ID: Record<string, string> = {
-  orthopaedics: 'Orthopaedics & Joint Care',
-  cosmetic: 'Cosmetic Surgery',
-  eye: 'Eye Care & Refractive Surgery',
-  dental: 'Dental Implants & Smile Design',
-  fertility: 'Fertility & IVF',
-  cardiac: 'Cardiology & Cardiac Surgery',
-};
-
 const SPECIALTY_PARAM_ALIASES: Record<string, string> = {
   ortho: 'orthopaedics',
   plastic: 'cosmetic',
@@ -27,9 +18,7 @@ function normalizeSpecialtyParam(param: string | null, specialties: SpecialtyIte
   if (!param) return 'all';
   const cleaned = param.trim().toLowerCase();
   const resolved = SPECIALTY_PARAM_ALIASES[cleaned] ?? cleaned;
-  const isKnown =
-    resolved in SPECIALTY_TITLE_BY_ID || specialties.some((spec) => spec.id === resolved);
-  return isKnown ? resolved : 'all';
+  return specialties.some((spec) => spec.id === resolved) ? resolved : 'all';
 }
 
 interface MedicalTreatmentsFilterProps {
@@ -59,7 +48,7 @@ export const MedicalTreatmentsFilter: React.FC<MedicalTreatmentsFilterProps> = (
   const prevEffectParamRef = useRef<string | null>(null);
 
   const titleForSpecialty = (slug: string) =>
-    SPECIALTY_TITLE_BY_ID[slug] ?? specialties.find((s) => s.id === slug)?.name ?? '';
+    specialties.find((s) => s.id === slug)?.name ?? '';
 
   useEffect(() => {
     const prev = prevEffectParamRef.current;
@@ -81,8 +70,7 @@ export const MedicalTreatmentsFilter: React.FC<MedicalTreatmentsFilterProps> = (
   }, [activeFilter, clearTreatmentSelection, setTreatmentSelection]);
 
   const handleSelectFilter = (filterId: string) => {
-    const isKnown =
-      filterId in SPECIALTY_TITLE_BY_ID || specialties.some((spec) => spec.id === filterId);
+    const isKnown = specialties.some((spec) => spec.id === filterId);
     const nextFilter = isKnown ? filterId : 'all';
 
     if (nextFilter === 'all') {

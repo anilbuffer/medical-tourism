@@ -4,6 +4,7 @@ import React, {
   useCallback,
   useEffect,
   useId,
+  useMemo,
   useRef,
   useState,
   type ReactNode,
@@ -11,6 +12,8 @@ import React, {
 import Link from 'next/link';
 import { MessageSquare, ChevronDown, ArrowRight, Calendar } from 'lucide-react';
 import { useConsultation, useCountry, useSpecialty } from '@/components/providers/AppProviders';
+import { useEnquiryCatalog } from '@/components/providers/EnquiryCatalogProvider';
+import type { SpecialtyItem } from '@/types';
 import { COUNTRIES, type CountryOption, type Market } from '@/data/countriesData';
 import { CountryFlag } from '@/components/CountryFlag';
 import {
@@ -34,6 +37,7 @@ export type { NavLink, NavItem, NavGroup };
 export interface SiteHeaderProps {
   primaryNav?: NavItem[];
   menuGroups?: NavGroup[];
+  specialties?: SpecialtyItem[];
   markets?: Market[];
   onMarketChange?: (market: Market) => void;
   bookLabel?: string;
@@ -82,6 +86,7 @@ function Flag({ country }: { country: CountryOption }) {
 export const SiteHeader: React.FC<SiteHeaderProps> = ({
   primaryNav = DEFAULT_PRIMARY_NAV,
   menuGroups = DEFAULT_MENU_GROUPS,
+  specialties = [],
   markets = COUNTRIES,
   onMarketChange,
   bookLabel = 'Send Enquiry',
@@ -95,7 +100,29 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
 }) => {
   const { setOpen } = useConsultation();
   const { selectedCountry: ctxSelectedCountry } = useCountry();
-  const { setSelectedSpecialty } = useSpecialty();
+  const { setTreatmentSelection } = useSpecialty();
+  const catalog = useEnquiryCatalog();
+
+  const resolvedPrimaryNav = useMemo<NavItem[]>(() => {
+    const liveSpecialties =
+      specialties.length > 0
+        ? specialties.map((s) => ({ label: s.name, slug: s.id }))
+        : catalog.specialties.map((s) => ({ label: s.name, slug: s.slug }));
+
+    return primaryNav.map((item) => {
+      if (item.href !== '/treatments' || (item.children && item.children.length > 0)) {
+        return item;
+      }
+      if (liveSpecialties.length === 0) return item;
+      return {
+        ...item,
+        children: liveSpecialties.map((s) => ({
+          label: s.label,
+          href: `/treatments?specialty=${s.slug}`,
+        })),
+      };
+    });
+  }, [primaryNav, specialties, catalog.specialties]);
 
   const handleOpenConsultation = onOpenConsultation || (() => setOpen(true));
 
@@ -119,12 +146,14 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
 
   const keepVisible = menuOpen || openDropdown !== null || countryModalOpen;
   const keepVisibleRef = useRef(keepVisible);
-  keepVisibleRef.current = keepVisible;
+  useEffect(() => {
+    keepVisibleRef.current = keepVisible;
+  }, [keepVisible]);
 
   // Compute visibility directly instead of cascading setState in useEffect
   const isHidden = hidden && !keepVisible;
 
-  const sectionIds = primaryNav.map((i) => i.sectionId).filter(Boolean) as string[];
+  const sectionIds = resolvedPrimaryNav.map((i) => i.sectionId).filter(Boolean) as string[];
   const sectionKey = sectionIds.join('|');
 
   // Notify parent on market change if callback provided
@@ -327,7 +356,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
 
         <nav className={styles.nav} aria-label="Main" ref={navRef}>
           <ul>
-            {primaryNav.map((item) => {
+            {resolvedPrimaryNav.map((item) => {
               const active = !!item.sectionId && item.sectionId === activeSection;
               const cls = `${styles.navLink} ${active ? styles.isActive : ''}`;
 
@@ -359,7 +388,12 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
                               rel={c.target === '_blank' ? (c.rel || 'noopener noreferrer') : c.rel}
                               onClick={(e) => {
                                 if (c.href.includes('specialty=')) {
-                                  setSelectedSpecialty(c.label);
+                                  const slug = c.href.split('specialty=')[1]?.split('&')[0] ?? '';
+                                  setTreatmentSelection({
+                                    specialty: c.label,
+                                    specialtySlug: slug,
+                                    packageId: null,
+                                  });
                                 }
                                 handleNavClick(c.href, e);
                               }}

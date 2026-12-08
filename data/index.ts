@@ -11,7 +11,6 @@ export * from './hospitalsData';
 
 // Treatments & Pricing
 export * from './treatmentsData';
-export * from './treatmentCosts';
 
 // Patient Guides
 export * from './guidesData';

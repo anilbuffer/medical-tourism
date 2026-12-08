@@ -19,6 +19,7 @@ export interface EnquiryCatalogContextType {
   packages: EnquiryPackage[];
   isLoading: boolean;
   isError: boolean;
+  refetch?: () => void;
 }
 
 const EMPTY: EnquiryCatalogContextType = {
@@ -48,6 +49,9 @@ export function EnquiryCatalogProvider({ children }: { children: ReactNode }) {
         packages: catalog.data?.packages ?? [],
         isLoading: catalog.isLoading,
         isError: catalog.isError,
+        refetch: () => {
+          void catalog.refetch();
+        },
       }}
     >
       {children}

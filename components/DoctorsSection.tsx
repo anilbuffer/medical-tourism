@@ -399,7 +399,7 @@ export const DoctorsSection: React.FC<DoctorsSectionProps> = ({
             href="/doctors"
             className="h-[38px] px-5 rounded-full text-xs sm:text-sm font-semibold inline-flex items-center justify-center transition-all bg-[#0b383e] hover:bg-[#072529] text-white shadow-xs"
           >
-            Explore all 70+ surgeons & specialists &rarr;
+            Explore all {doctors.length} surgeons & specialists &rarr;
           </Link>
         </div>
       </div>

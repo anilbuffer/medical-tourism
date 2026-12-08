@@ -12,7 +12,10 @@ import { useQuery, useMutation } from '@tanstack/react-query';
 import { queryKeys } from '@/constants';
 import { COUNTRIES } from '@/data/countriesData';
 import { useSpecialty } from '@/components/providers/AppProviders';
-import { useEnquiryCatalog } from '@/components/providers/EnquiryCatalogProvider';
+import {
+  useEnquiryCatalog,
+} from '@/components/providers/EnquiryCatalogProvider';
+import type { EnquirySpecialty } from '@/services/leads';
 import {
   createLead,
   getReferralSources,
@@ -114,36 +117,78 @@ export type ConsultationFormValues = z.infer<typeof consultationSchema>;
 /* Constants & Options                                                */
 /* ------------------------------------------------------------------ */
 
-const TREATMENT_OPTIONS = [
-  'Orthopaedics & Joint Care',
-  'Cosmetic Surgery',
-  'Dental Implants & Smile Design',
-  'Eye Care & Refractive Surgery',
-  'Fertility & IVF',
-  'Cardiology & Cardiac Surgery',
+const KEYWORD_MATCHERS: { keywords: string[]; targets: string[] }[] = [
+  {
+    keywords: ['cardio', 'heart', 'cardiac', 'coronary', 'cabg', 'bypass', 'valve', 'pacemaker', 'aicd', 'angioplasty'],
+    targets: ['cardiac', 'cardio', 'heart'],
+  },
+  {
+    keywords: ['ortho', 'knee', 'joint', 'hip', 'bone', 'spine', 'acl', 'acdf', 'cervical', 'disc'],
+    targets: ['ortho'],
+  },
+  {
+    keywords: ['cosmetic', 'plastic', 'breast', 'rhinoplasty', 'hair', 'liposuction', 'tummy'],
+    targets: ['cosmetic', 'plastic'],
+  },
+  {
+    keywords: ['dental', 'smile', 'implant', 'teeth'],
+    targets: ['dental'],
+  },
+  {
+    keywords: ['eye', 'cataract', 'lasik', 'refractive', 'vision', 'cornea', 'vitrectomy', 'retina'],
+    targets: ['eye', 'ophthalm'],
+  },
+  {
+    keywords: ['fertility', 'ivf', 'icsi'],
+    targets: ['fertility', 'ivf'],
+  },
 ];
 
-/**
- * The website API's specialty slugs, as the form's options. A page that
- * knows its specialty (treatment and doctor pages) passes the slug through
- * the consultation context, so nothing has to be guessed from a name.
- */
-const OPTION_BY_SPECIALTY: Record<string, string> = {
-  orthopaedics: 'Orthopaedics & Joint Care',
-  cosmetic: 'Cosmetic Surgery',
-  dental: 'Dental Implants & Smile Design',
-  eye: 'Eye Care & Refractive Surgery',
-  fertility: 'Fertility & IVF',
-  cardiac: 'Cardiology & Cardiac Surgery',
-};
+function findCatalogSpecialty(
+  specialties: EnquirySpecialty[],
+  hint?: string | null,
+): EnquirySpecialty | undefined {
+  if (!hint || specialties.length === 0) return undefined;
+  const raw = hint.trim();
+  if (!raw || raw.toLowerCase() === 'select') return undefined;
 
-export function optionForSpecialty(slug?: string | null): string | undefined {
-  return slug ? OPTION_BY_SPECIALTY[slug] : undefined;
-}
+  const clean = raw.toLowerCase().replace(/-/g, ' ');
 
-/** The other way round: a fixed option's specialty slug. */
-export function specialtySlugOfOption(option?: string): string | undefined {
-  return Object.keys(OPTION_BY_SPECIALTY).find((slug) => OPTION_BY_SPECIALTY[slug] === option);
+  const exact = specialties.find(
+    (s) =>
+      s.id === raw ||
+      s.slug.toLowerCase() === raw.toLowerCase() ||
+      s.name.toLowerCase() === clean,
+  );
+  if (exact) return exact;
+
+  const partial = specialties.find((s) => {
+    const name = s.name.toLowerCase();
+    const slug = s.slug.toLowerCase().replace(/-/g, ' ');
+    return name.includes(clean) || clean.includes(name) || clean.includes(slug);
+  });
+  if (partial) return partial;
+
+  for (const matcher of KEYWORD_MATCHERS) {
+    if (matcher.keywords.some((word) => clean.includes(word))) {
+      const matched = specialties.find((s) => {
+        const haystack = `${s.slug} ${s.name}`.toLowerCase();
+        return matcher.targets.some((target) => haystack.includes(target));
+      });
+      if (matched) return matched;
+    }
+  }
+
+  const hintWords = clean.split(/[^a-z0-9]+/).filter((w) => w.length > 3);
+  if (hintWords.length > 0) {
+    const wordMatch = specialties.find((s) => {
+      const haystack = `${s.slug} ${s.name}`.toLowerCase();
+      return hintWords.some((word) => haystack.includes(word));
+    });
+    if (wordMatch) return wordMatch;
+  }
+
+  return undefined;
 }
 
 const DOCTOR_BUDGET_OPTIONS = [
@@ -159,42 +204,6 @@ const TIMELINE_OPTIONS = [
   'Once you help me find the right doctor/price, I can travel in the next 30–45 days.',
   'Other',
 ];
-
-export function normalizeTreatment(treatment?: string): string {
-  if (!treatment) return 'Select';
-  const clean = treatment.trim().toLowerCase().replace(/-/g, ' ');
-
-  const exact = TREATMENT_OPTIONS.find((t) => t.toLowerCase() === clean);
-  if (exact) return exact;
-
-  // Used only when the opener did not say the specialty (AI chat, a
-  // doctor's free-text specialty). Most specific first: cardiac before
-  // dental, or "Pacemaker Implantation" would read as an implant.
-  const has = (...words: string[]) => words.some((word) => clean.includes(word));
-  if (has('cardio', 'heart', 'cardiac', 'coronary', 'cabg', 'bypass', 'valve', 'pacemaker', 'aicd', 'angioplasty')) {
-    return 'Cardiology & Cardiac Surgery';
-  }
-  if (has('ortho', 'knee', 'joint', 'hip', 'bone', 'spine', 'acl', 'acdf', 'cervical', 'disc')) {
-    return 'Orthopaedics & Joint Care';
-  }
-  if (has('cosmetic', 'plastic', 'breast', 'rhinoplasty', 'hair', 'liposuction', 'tummy')) {
-    return 'Cosmetic Surgery';
-  }
-  if (has('dental', 'smile', 'implant', 'teeth')) {
-    return 'Dental Implants & Smile Design';
-  }
-  if (has('eye', 'cataract', 'lasik', 'refractive', 'vision', 'cornea', 'vitrectomy', 'retina')) {
-    return 'Eye Care & Refractive Surgery';
-  }
-  if (has('fertility', 'ivf', 'icsi')) {
-    return 'Fertility & IVF';
-  }
-
-  const partial = TREATMENT_OPTIONS.find((t) => t.toLowerCase().includes(clean) || clean.includes(t.toLowerCase()));
-  if (partial) return partial;
-
-  return 'Select';
-}
 
 /* ------------------------------------------------------------------ */
 /* Modal Component                                                    */
@@ -240,13 +249,9 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
   const referralSources = referralSourcesResponse?.data ?? [];
 
-  // The specialties and packages, loaded with the website (context). While
-  // they load, or if that failed, the form offers the six fixed
-  // specialties and no packages, so an enquiry can still be sent.
+  // The specialties and packages, loaded dynamically from the API catalog.
   const catalog = useEnquiryCatalog();
   const hasCatalog = catalog.specialties.length > 0;
-  const specialtyValueOf = (slug?: string) =>
-    hasCatalog ? catalog.specialties.find((s) => s.slug === slug)?.id : optionForSpecialty(slug);
 
   // TanStack Query: Mutation for submitting the public lead
   const leadMutation = useMutation({
@@ -257,29 +262,30 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
   const { selectedSpecialty, selectedSpecialtySlug, selectedPackageId } = useSpecialty();
 
-  // The page's specialty when it said so; else one guessed from its title
-  // (AI chat, hospitals); else the one persisted from browsing (/treatments).
-  const pageSpecialtySlug =
-    preselectedSpecialty ??
-    (preselectedTreatment
-      ? specialtySlugOfOption(normalizeTreatment(preselectedTreatment))
-      : undefined);
+  // Resolve specialty from explicit page context, else from preselectedTreatment,
+  // else from browsing context (/treatments).
+  const pageMatchedSpecialty =
+    findCatalogSpecialty(catalog.specialties, preselectedSpecialty) ??
+    findCatalogSpecialty(catalog.specialties, preselectedTreatment);
   // Explicit page/button context (e.g. a doctor's specialty or AI-detected
   // treatment) must not inherit a package from an earlier treatment page.
-  const hasExplicitPageContext = Boolean(pageSpecialtySlug || preselectedPackageId);
+  const hasExplicitPageContext = Boolean(
+    preselectedSpecialty || pageMatchedSpecialty || preselectedPackageId,
+  );
   const effectivePackageId =
     preselectedPackageId ?? (hasExplicitPageContext ? undefined : selectedPackageId ?? undefined);
   const matchedPackage = effectivePackageId
     ? catalog.packages.find((p) => p.id === effectivePackageId)
     : undefined;
-  const browsedSlug =
-    selectedSpecialtySlug || specialtySlugOfOption(normalizeTreatment(selectedSpecialty));
+  const browsedMatchedSpecialty =
+    findCatalogSpecialty(catalog.specialties, selectedSpecialtySlug) ??
+    findCatalogSpecialty(catalog.specialties, selectedSpecialty);
   // If a package matches in the catalog, derive Specialty from it so
   // Specialty and Package stay consistent even without a specialty prop.
   const defaultSpecialty =
     matchedPackage?.specialtyId ??
-    specialtyValueOf(pageSpecialtySlug) ??
-    specialtyValueOf(browsedSlug) ??
+    pageMatchedSpecialty?.id ??
+    browsedMatchedSpecialty?.id ??
     'Select';
   // The page's package, while it belongs to the resolved specialty.
   const defaultPackage =
@@ -351,7 +357,6 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   ]);
 
   const wasOpenRef = useRef(false);
-  const prevHasCatalogRef = useRef(hasCatalog);
 
   // Reset form cleanly every time the modal opens (even if closed externally),
   // and keep specialty/package synced with the catalog until the user picks.
@@ -394,26 +399,6 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
       setValue('packageKey', defaultPackage);
     }
   }, [isOpen, defaultSpecialty, defaultPackage, reset, setValue]);
-
-  // If the user picked a text specialty while the catalog was still loading,
-  // remap it to the catalog specialty id once the catalog arrives.
-  useEffect(() => {
-    const catalogJustLoaded = hasCatalog && !prevHasCatalogRef.current;
-    prevHasCatalogRef.current = hasCatalog;
-
-    if (!isOpen || !catalogJustLoaded || !pickedTreatmentRef.current) return;
-
-    const current = getValues('treatmentCategory');
-    const slug = specialtySlugOfOption(current);
-    const catalogId = slug
-      ? catalog.specialties.find((s) => s.slug === slug)?.id
-      : undefined;
-    if (catalogId) {
-      setValue('treatmentCategory', catalogId);
-      setValue('packageKey', '');
-      clearErrors('packageKey');
-    }
-  }, [isOpen, hasCatalog, catalog.specialties, getValues, setValue, clearErrors]);
 
   // Handle Close
   const handleClose = useCallback(() => {
@@ -928,14 +913,23 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
                     {/* Specialty (from the catalog in context) */}
                     <div>
-                      <label
-                        htmlFor={`${titleId}-treatment`}
-                        className="block text-xs font-bold text-gray-800 mb-1.5"
-                      >
-                        Specialty <span className="text-red-500">*</span>
-                      </label>
+                      <div className="flex items-center justify-between mb-1.5">
+                        <label
+                          htmlFor={`${titleId}-treatment`}
+                          className="block text-xs font-bold text-gray-800"
+                        >
+                          Specialty <span className="text-red-500">*</span>
+                        </label>
+                        {catalog.isLoading && (
+                          <span className="inline-flex items-center gap-1 text-[11px] text-gray-500">
+                            <Loader2 className="w-3 h-3 animate-spin text-[#0b383e]" />
+                            Loading...
+                          </span>
+                        )}
+                      </div>
                       <select
                         id={`${titleId}-treatment`}
+                        disabled={catalog.isLoading}
                         aria-invalid={!!errors.treatmentCategory}
                         aria-describedby={
                           errors.treatmentCategory
@@ -956,18 +950,14 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                             : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
                         }`}
                       >
-                        <option value="Select">Select</option>
-                        {hasCatalog
-                          ? catalog.specialties.map((specialty) => (
-                              <option key={specialty.id} value={specialty.id}>
-                                {specialty.name}
-                              </option>
-                            ))
-                          : TREATMENT_OPTIONS.map((t) => (
-                              <option key={t} value={t}>
-                                {t}
-                              </option>
-                            ))}
+                        <option value="Select">
+                          {catalog.isLoading ? 'Loading specialties...' : 'Select'}
+                        </option>
+                        {catalog.specialties.map((specialty) => (
+                          <option key={specialty.id} value={specialty.id}>
+                            {specialty.name}
+                          </option>
+                        ))}
                       </select>
                       {errors.treatmentCategory && (
                         <p
@@ -977,6 +967,20 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                         >
                           {errors.treatmentCategory.message}
                         </p>
+                      )}
+                      {catalog.isError && !hasCatalog && (
+                        <div className="mt-1.5 flex items-center justify-between text-[11px] text-red-700 bg-red-50 p-2 rounded-lg border border-red-200">
+                          <span>Unable to load specialties. Please retry.</span>
+                          {catalog.refetch && (
+                            <button
+                              type="button"
+                              onClick={() => catalog.refetch?.()}
+                              className="font-bold underline ml-2 hover:text-red-900 cursor-pointer"
+                            >
+                              Retry
+                            </button>
+                          )}
+                        </div>
                       )}
                     </div>
 

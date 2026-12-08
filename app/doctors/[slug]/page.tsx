@@ -114,12 +114,7 @@ export default async function DoctorDetailPage({ params }: DoctorPageProps) {
   const { doctor } = page;
 
   const hospitalObj = hospitals.find((h) => h.slug === doctor.hospital);
-  const hospitalDisplayName = hospitalObj ? hospitalObj.name : doctor.hospitalName || (
-    doctor.hospital === 'fortis-mohali' ? 'Fortis Hospital' :
-    doctor.hospital === 'max-super-speciality-mohali' ? 'Max Super Speciality Hospital' :
-    doctor.hospital === 'landmark-chandigarh' ? 'Landmark Hospital' :
-    doctor.hospital === 'livasa-mohali' ? 'Livasa Hospital' : 'Partner Hospital'
-  );
+  const hospitalDisplayName = hospitalObj?.name || doctor.hospitalName || 'Partner Hospital';
   const hospitalCity = hospitalObj?.city ? hospitalObj.city.split(',')[0] : 'Mohali';
 
   const doctorJsonLd = {

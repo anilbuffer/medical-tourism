@@ -6,6 +6,7 @@ import { AppProviders } from "@/components/providers/AppProviders";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
 import { MedicalBusinessJsonLd } from "@/components/seo/MedicalBusinessJsonLd";
+import { getSpecialties } from "@/lib/website/data";
 
 const mulish = Mulish({
   subsets: ["latin"],
@@ -61,11 +62,13 @@ export const metadata: Metadata = {
   },
 };
 
-export default function RootLayout({
+export default async function RootLayout({
   children,
 }: {
   children: React.ReactNode;
 }) {
+  const specialties = await getSpecialties().catch(() => []);
+
   return (
     <html lang="en" className={`${mulish.variable} ${kalam.variable} font-sans scroll-smooth antialiased`}>
       <head>
@@ -84,7 +87,7 @@ export default function RootLayout({
       </head>
       <body className="min-h-screen bg-surface-base text-high flex flex-col font-sans selection:bg-secondary/30 selection:text-primary">
         <AppProviders>
-          <Navbar />
+          <Navbar specialties={specialties} />
           {children}
           <Footer />
         </AppProviders>

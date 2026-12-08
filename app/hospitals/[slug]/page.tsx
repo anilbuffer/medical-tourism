@@ -6,7 +6,7 @@ import { OpenConsultationButton } from '@/components/OpenConsultationButton';
 import { VideoConsultationCard } from '@/components/VideoConsultationCard';
 import { WhatsAppCard } from '@/components/WhatsAppCard';
 import type { Doctor, HospitalTreatment } from '@/types';
-import { getDoctorCards, getHospitalCards, getHospitalPage } from '@/lib/website/data';
+import { getHospitalCards, getHospitalPage } from '@/lib/website/data';
 import { absoluteImageUrl } from '@/lib/website/urls';
 import { 
   ArrowRight, 
@@ -18,46 +18,16 @@ import {
   User
 } from 'lucide-react';
 
-interface SpecialistCategory {
-  key: string;
-  name: string;
-  groups: string[];
-}
-
-const ALLOWED_SPECIALIST_CATEGORIES: SpecialistCategory[] = [
-  {
-    key: 'ortho',
-    name: 'Orthopaedics & Joint Care',
-    groups: ['ortho'],
-  },
-  {
-    key: 'cosmetic',
-    name: 'Cosmetic Surgery',
-    groups: ['cosmetic', 'plastic'],
-  },
-  {
-    key: 'dental',
-    name: 'Dental Implants & Smile Design',
-    groups: ['dental'],
-  },
-  {
-    key: 'eye',
-    name: 'Eye Care & Refractive Surgery',
-    groups: ['eye'],
-  },
-  {
-    key: 'fertility',
-    name: 'Fertility & IVF',
-    groups: ['fertility'],
-  },
-  {
-    key: 'cardiac',
-    name: 'Cardiology & Cardiac Surgery',
-    groups: ['cardiac'],
-  },
-];
-
-const ALLOWED_GROUPS = new Set(ALLOWED_SPECIALIST_CATEGORIES.flatMap((c) => c.groups));
+const SPECIALTY_CATEGORY_LABELS: Record<string, string> = {
+  ortho: 'Orthopaedics & Joint Care',
+  orthopaedics: 'Orthopaedics & Joint Care',
+  cosmetic: 'Cosmetic Surgery',
+  plastic: 'Cosmetic Surgery',
+  dental: 'Dental Implants & Smile Design',
+  eye: 'Eye Care & Refractive Surgery',
+  fertility: 'Fertility & IVF',
+  cardiac: 'Cardiology & Cardiac Surgery',
+};
 
 function parseYears(years: string | null | undefined): number {
   if (!years) return 0;
@@ -66,42 +36,41 @@ function parseYears(years: string | null | undefined): number {
 }
 
 function getHospitalSpecialists(
-  hospitalSlug: string,
   doctors: Doctor[],
 ): (Doctor & { categoryName: string })[] {
-  // 1. Strictly filter verified doctors belonging to THIS hospital only
-  const hospitalDoctors = doctors.filter((doc) => {
-    if (doc.hospital === hospitalSlug) return true;
-    if (hospitalSlug === 'sangam-netralaya' && doc.slug === 'dr-ashish-ahuja') return true;
-    if (hospitalSlug === 'landmark-chandigarh' && doc.slug === 'dr-vikas-gupta') return true;
-    return false;
-  });
-
-  // 2. Filter doctors belonging to the 6 allowed categories
-  const eligible = hospitalDoctors.filter((doc) => doc.group && ALLOWED_GROUPS.has(doc.group));
-
-  // Group by category key and sort by highest years of experience descending
+  const categoryOrder: string[] = [];
+  const categoryLabels: Record<string, string> = {};
   const byCategory: Record<string, Doctor[]> = {};
-  for (const cat of ALLOWED_SPECIALIST_CATEGORIES) {
-    byCategory[cat.key] = eligible
-      .filter((doc) => cat.groups.includes(doc.group || ''))
-      .sort((a, b) => parseYears(b.years) - parseYears(a.years));
+
+  for (const doc of doctors) {
+    const key = doc.group || doc.specialtySlug || doc.specialty || 'specialist';
+    if (!byCategory[key]) {
+      byCategory[key] = [];
+      categoryOrder.push(key);
+      categoryLabels[key] =
+        SPECIALTY_CATEGORY_LABELS[key] || doc.groupLabel || doc.specialty || 'Specialist';
+    }
+    byCategory[key].push(doc);
+  }
+
+  for (const key of categoryOrder) {
+    byCategory[key].sort((a, b) => parseYears(b.years) - parseYears(a.years));
   }
 
   const selected: (Doctor & { categoryName: string })[] = [];
   const selectedSlugs = new Set<string>();
 
-  // Round-robin selection: pick 1 specialist from each available category first for variety
+  // Round-robin selection: pick 1 specialist from each available specialty first for variety
   let addedInPass = true;
   while (selected.length < 6 && addedInPass) {
     addedInPass = false;
-    for (const cat of ALLOWED_SPECIALIST_CATEGORIES) {
+    for (const key of categoryOrder) {
       if (selected.length >= 6) break;
-      const nextDoc = byCategory[cat.key]?.find((d) => !selectedSlugs.has(d.slug));
+      const nextDoc = byCategory[key]?.find((d) => !selectedSlugs.has(d.slug));
       if (nextDoc) {
         selected.push({
           ...nextDoc,
-          categoryName: cat.name,
+          categoryName: categoryLabels[key],
         });
         selectedSlugs.add(nextDoc.slug);
         addedInPass = true;
@@ -109,7 +78,6 @@ function getHospitalSpecialists(
     }
   }
 
-  // Ensure maximum 6 specialists of this hospital only
   return selected.slice(0, 6);
 }
 
@@ -175,10 +143,9 @@ export async function generateMetadata({ params }: HospitalPageProps) {
 
 export default async function HospitalDetailPage({ params }: HospitalPageProps) {
   const { slug } = await params;
-  const [page, allHospitals, allDoctors] = await Promise.all([
+  const [page, allHospitals] = await Promise.all([
     getHospitalPage(slug),
     getHospitalCards(),
-    getDoctorCards(),
   ]);
 
   if (!page) {
@@ -195,8 +162,8 @@ export default async function HospitalDetailPage({ params }: HospitalPageProps) 
     img: t.img,
   }));
 
-  // Get up to 6 specialists exclusively from this hospital, from the 6 approved categories
-  const specialists = getHospitalSpecialists(hospital.slug, allDoctors);
+  // Get up to 6 specialists from this hospital's API doctors across its specialties
+  const specialists = getHospitalSpecialists(page.doctors);
 
   // Other partner hospitals
   const otherHospitals = allHospitals.filter((h) => h.slug !== hospital.slug);
