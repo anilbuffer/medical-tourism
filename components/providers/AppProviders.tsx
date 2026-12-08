@@ -1,6 +1,6 @@
 'use client';
 
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, { createContext, useCallback, useContext, useState, ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
 import { CountryOption, COUNTRIES } from '@/data/countriesData';
 import {
@@ -18,6 +18,12 @@ import { FloatingAiWidget } from '@/components/FloatingAiWidget';
 export { useConsultation, useConsultationModal, type ConsultationContextType };
 export { useChat, type ChatContextType, type ChatRequest };
 
+export interface TreatmentSelection {
+  specialty?: string;
+  specialtySlug?: string;
+  packageId?: string | null;
+}
+
 interface AppContextType {
   selectedCountry: CountryOption;
   setSelectedCountry: (country: CountryOption) => void;
@@ -25,6 +31,10 @@ interface AppContextType {
   setOtherComparisonCountry: (country: string) => void;
   selectedSpecialty: string;
   setSelectedSpecialty: (specialty: string) => void;
+  selectedSpecialtySlug: string;
+  selectedPackageId: string | null;
+  setTreatmentSelection: (selection: TreatmentSelection) => void;
+  clearTreatmentSelection: () => void;
 }
 
 const AppContext = createContext<AppContextType | null>(null);
@@ -38,8 +48,22 @@ export function useApp() {
 }
 
 export function useSpecialty() {
-  const { selectedSpecialty, setSelectedSpecialty } = useApp();
-  return { selectedSpecialty, setSelectedSpecialty };
+  const {
+    selectedSpecialty,
+    setSelectedSpecialty,
+    selectedSpecialtySlug,
+    selectedPackageId,
+    setTreatmentSelection,
+    clearTreatmentSelection,
+  } = useApp();
+  return {
+    selectedSpecialty,
+    setSelectedSpecialty,
+    selectedSpecialtySlug,
+    selectedPackageId,
+    setTreatmentSelection,
+    clearTreatmentSelection,
+  };
 }
 
 export function useCountry() {
@@ -73,7 +97,28 @@ export function AppProviders({ children }: { children: ReactNode }) {
 
   const [selectedCountry, setSelectedCountry] = useState<CountryOption>(COUNTRIES[0]);
   const [otherComparisonCountry, setOtherComparisonCountry] = useState<string>('Saudi Arabia');
-  const [selectedSpecialty, setSelectedSpecialty] = useState<string>('');
+  const [selectedSpecialty, setSelectedSpecialtyState] = useState<string>('');
+  const [selectedSpecialtySlug, setSelectedSpecialtySlug] = useState<string>('');
+  const [selectedPackageId, setSelectedPackageId] = useState<string | null>(null);
+
+  const setSelectedSpecialty = useCallback((specialty: string) => {
+    setSelectedSpecialtyState(specialty);
+    setSelectedSpecialtySlug('');
+    // Switching specialty outside a specific treatment clears any stale package.
+    setSelectedPackageId(null);
+  }, []);
+
+  const setTreatmentSelection = useCallback((selection: TreatmentSelection) => {
+    setSelectedSpecialtyState(selection.specialty ?? '');
+    setSelectedSpecialtySlug(selection.specialtySlug ?? '');
+    setSelectedPackageId(selection.packageId ?? null);
+  }, []);
+
+  const clearTreatmentSelection = useCallback(() => {
+    setSelectedSpecialtyState('');
+    setSelectedSpecialtySlug('');
+    setSelectedPackageId(null);
+  }, []);
 
   return (
     <QueryClientProvider client={queryClient}>
@@ -87,6 +132,10 @@ export function AppProviders({ children }: { children: ReactNode }) {
               setOtherComparisonCountry,
               selectedSpecialty,
               setSelectedSpecialty,
+              selectedSpecialtySlug,
+              selectedPackageId,
+              setTreatmentSelection,
+              clearTreatmentSelection,
             }}
           >
             <ChatProvider>

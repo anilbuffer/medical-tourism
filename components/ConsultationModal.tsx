@@ -247,10 +247,6 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   const hasCatalog = catalog.specialties.length > 0;
   const specialtyValueOf = (slug?: string) =>
     hasCatalog ? catalog.specialties.find((s) => s.slug === slug)?.id : optionForSpecialty(slug);
-  const specialtySlugOf = (value?: string) =>
-    hasCatalog
-      ? catalog.specialties.find((s) => s.id === value)?.slug
-      : specialtySlugOfOption(value);
 
   // TanStack Query: Mutation for submitting the public lead
   const leadMutation = useMutation({
@@ -259,23 +255,37 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
   const isSubmitting = leadMutation.isPending;
 
-  const { selectedSpecialty, setSelectedSpecialty } = useSpecialty();
+  const { selectedSpecialty, selectedSpecialtySlug, selectedPackageId } = useSpecialty();
 
   // The page's specialty when it said so; else one guessed from its title
-  // (AI chat, hospitals); else the one picked elsewhere (home, navbar).
+  // (AI chat, hospitals); else the one persisted from browsing (/treatments).
   const pageSpecialtySlug =
     preselectedSpecialty ??
     (preselectedTreatment
       ? specialtySlugOfOption(normalizeTreatment(preselectedTreatment))
       : undefined);
-  const browsedSlug = specialtySlugOfOption(normalizeTreatment(selectedSpecialty));
+  // Explicit page/button context (e.g. a doctor's specialty or AI-detected
+  // treatment) must not inherit a package from an earlier treatment page.
+  const hasExplicitPageContext = Boolean(pageSpecialtySlug || preselectedPackageId);
+  const effectivePackageId =
+    preselectedPackageId ?? (hasExplicitPageContext ? undefined : selectedPackageId ?? undefined);
+  const matchedPackage = effectivePackageId
+    ? catalog.packages.find((p) => p.id === effectivePackageId)
+    : undefined;
+  const browsedSlug =
+    selectedSpecialtySlug || specialtySlugOfOption(normalizeTreatment(selectedSpecialty));
+  // If a package matches in the catalog, derive Specialty from it so
+  // Specialty and Package stay consistent even without a specialty prop.
   const defaultSpecialty =
-    specialtyValueOf(pageSpecialtySlug) ?? specialtyValueOf(browsedSlug) ?? 'Select';
-  // The page's package, while it is one of that specialty's.
+    matchedPackage?.specialtyId ??
+    specialtyValueOf(pageSpecialtySlug) ??
+    specialtyValueOf(browsedSlug) ??
+    'Select';
+  // The page's package, while it belongs to the resolved specialty.
   const defaultPackage =
-    catalog.packages.find(
-      (p) => p.id === preselectedPackageId && p.specialtyId === defaultSpecialty
-    )?.id ?? '';
+    matchedPackage && matchedPackage.specialtyId === defaultSpecialty
+      ? matchedPackage.id
+      : '';
   // Once the patient picks, the defaults above stop applying.
   const pickedTreatmentRef = useRef(false);
 
@@ -286,6 +296,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
     trigger,
     setValue,
     setError,
+    clearErrors,
     setFocus,
     getValues,
     reset,
@@ -339,24 +350,75 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
     trigger,
   ]);
 
-  // Keep the defaults in step with the page (and with the catalog, if it
-  // arrives while the form is open) until the patient picks themselves.
+  const wasOpenRef = useRef(false);
+  const prevHasCatalogRef = useRef(hasCatalog);
+
+  // Reset form cleanly every time the modal opens (even if closed externally),
+  // and keep specialty/package synced with the catalog until the user picks.
   useEffect(() => {
-    if (isOpen && !pickedTreatmentRef.current && defaultSpecialty !== 'Select') {
+    const justOpened = isOpen && !wasOpenRef.current;
+    wasOpenRef.current = isOpen;
+
+    if (!isOpen) {
+      pickedTreatmentRef.current = false;
+      return;
+    }
+
+    if (justOpened) {
+      setStep(1);
+      setApiError(null);
+      setSubmittedData(null);
+      pickedTreatmentRef.current = false;
+      reset({
+        fullName: '',
+        country: 'Select',
+        countryOther: '',
+        phone: '',
+        email: '',
+        treatmentCategory: defaultSpecialty,
+        packageKey: defaultPackage,
+        referralSourceKey: 'Select',
+        referralSourceOther: '',
+        tellUsMore: '',
+        privacyConsentGiven: false,
+        patientDob: '',
+        doctorBudgetPreference: '',
+        treatmentTimeline: '',
+        preferredHospitalOrCity: '',
+      });
+      return;
+    }
+
+    if (!pickedTreatmentRef.current && defaultSpecialty !== 'Select') {
       setValue('treatmentCategory', defaultSpecialty);
       setValue('packageKey', defaultPackage);
     }
-  }, [isOpen, defaultSpecialty, defaultPackage, setValue]);
+  }, [isOpen, defaultSpecialty, defaultPackage, reset, setValue]);
 
-  // Handle Close & Reset
+  // If the user picked a text specialty while the catalog was still loading,
+  // remap it to the catalog specialty id once the catalog arrives.
+  useEffect(() => {
+    const catalogJustLoaded = hasCatalog && !prevHasCatalogRef.current;
+    prevHasCatalogRef.current = hasCatalog;
+
+    if (!isOpen || !catalogJustLoaded || !pickedTreatmentRef.current) return;
+
+    const current = getValues('treatmentCategory');
+    const slug = specialtySlugOfOption(current);
+    const catalogId = slug
+      ? catalog.specialties.find((s) => s.slug === slug)?.id
+      : undefined;
+    if (catalogId) {
+      setValue('treatmentCategory', catalogId);
+      setValue('packageKey', '');
+      clearErrors('packageKey');
+    }
+  }, [isOpen, hasCatalog, catalog.specialties, getValues, setValue, clearErrors]);
+
+  // Handle Close
   const handleClose = useCallback(() => {
-    setStep(1);
-    setApiError(null);
-    setSubmittedData(null);
-    pickedTreatmentRef.current = false;
-    reset();
     onClose();
-  }, [reset, onClose]);
+  }, [onClose]);
 
   // Handle ESC key press and body overflow lock when modal is open
   useEffect(() => {
@@ -881,15 +943,11 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                             : undefined
                         }
                         {...register('treatmentCategory', {
-                          onChange: (e) => {
+                          onChange: () => {
                             pickedTreatmentRef.current = true;
                             // Another specialty's packages do not apply.
                             setValue('packageKey', '');
-                            // The rest of the site follows the specialty
-                            // under its fixed title (home, navbar).
-                            setSelectedSpecialty(
-                              optionForSpecialty(specialtySlugOf(e.target.value)) ?? ''
-                            );
+                            clearErrors('packageKey');
                           },
                         })}
                         className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white ${

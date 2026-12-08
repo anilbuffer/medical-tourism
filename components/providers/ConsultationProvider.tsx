@@ -71,12 +71,10 @@ export function ConsultationProvider({ children }: { children: ReactNode }) {
   const [preselectedSpecialty, setPreselectedSpecialty] = useState<string | undefined>(undefined);
 
   const setOpen = (open: boolean, treatmentTitle?: string, topic?: ConsultationTopic) => {
-    if (treatmentTitle !== undefined) {
-      setPreselectedTreatment(treatmentTitle);
-    }
-    // Opened from a page about another package or specialty, or about
-    // none: forget the last one.
+    // Always overwrite or clear previous preselection on open so a prior
+    // treatment/package never leaks into a generic consultation button.
     if (open) {
+      setPreselectedTreatment(treatmentTitle);
       setPreselectedPackageId(topic?.packageId ?? undefined);
       setPreselectedSpecialty(topic?.specialty ?? undefined);
     }

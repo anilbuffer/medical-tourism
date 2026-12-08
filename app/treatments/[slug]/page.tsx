@@ -4,6 +4,7 @@ import { notFound, redirect } from 'next/navigation';
 import { PageHero } from '@/components/PageHero';
 import { CtaBand } from '@/components/CtaBand';
 import { OpenConsultationButton } from '@/components/OpenConsultationButton';
+import { TreatmentSelectionSync } from '@/components/TreatmentSelectionSync';
 import { getWhatsAppUrl } from '@/constants/whatsapp';
 import { TreatmentsDoctorsCarousel } from '@/components/TreatmentsDoctorsCarousel';
 import { getDoctorCards, getTreatmentCards, getTreatmentPage } from '@/lib/website/data';
@@ -136,6 +137,11 @@ export default async function TreatmentDetailPage({ params }: Props) {
 
   return (
     <main className="min-h-screen bg-[#fafcfb]">
+      <TreatmentSelectionSync
+        specialtySlug={treatment.spec}
+        specialtyName={treatment.specName}
+        packageId={treatment.packageId ?? null}
+      />
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(treatmentJsonLd) }}

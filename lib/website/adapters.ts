@@ -130,10 +130,12 @@ export function toTreatmentCardItem(card: PublicTreatmentCard): TreatmentItem {
 
 /**
  * A treatment's page. Its "what the price includes" comes from its first
- * package, which is also the one an enquiry from the page names.
+ * package; a single package is auto-selected in the enquiry form, while
+ * multiple packages (or none) leave the choice to the patient.
  */
 export function toTreatmentItem(treatment: PublicTreatment): TreatmentItem {
   const main = treatment.packages[0];
+  const singlePackage = treatment.packages.length === 1 ? main : undefined;
   return {
     ...toTreatmentCardItem(treatment),
     intro: treatment.intro ?? '',
@@ -147,7 +149,7 @@ export function toTreatmentItem(treatment: PublicTreatment): TreatmentItem {
     guide: treatment.guideSlug,
     note: treatment.note,
     hospitals: treatment.hospitals.map((hospital) => hospital.slug),
-    packageId: main?.id ?? null,
+    packageId: singlePackage?.id ?? null,
     seoTitle: treatment.seoTitle,
     seoDescription: treatment.seoDescription,
   };

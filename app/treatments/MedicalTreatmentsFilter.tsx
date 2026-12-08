@@ -23,11 +23,13 @@ const SPECIALTY_PARAM_ALIASES: Record<string, string> = {
   plastic: 'cosmetic',
 };
 
-function normalizeSpecialtyParam(param: string | null): string {
+function normalizeSpecialtyParam(param: string | null, specialties: SpecialtyItem[]): string {
   if (!param) return 'all';
   const cleaned = param.trim().toLowerCase();
   const resolved = SPECIALTY_PARAM_ALIASES[cleaned] ?? cleaned;
-  return resolved in SPECIALTY_TITLE_BY_ID ? resolved : 'all';
+  const isKnown =
+    resolved in SPECIALTY_TITLE_BY_ID || specialties.some((spec) => spec.id === resolved);
+  return isKnown ? resolved : 'all';
 }
 
 interface MedicalTreatmentsFilterProps {
@@ -45,36 +47,57 @@ export const MedicalTreatmentsFilter: React.FC<MedicalTreatmentsFilterProps> = (
   const pathname = usePathname();
   const searchParams = useSearchParams();
   const rawSpecialtyParam = searchParams.get('specialty');
-  const activeFilter = normalizeSpecialtyParam(rawSpecialtyParam);
+  const activeFilter = normalizeSpecialtyParam(rawSpecialtyParam, specialties);
 
-  const { setSelectedSpecialty } = useSpecialty();
+  const {
+    selectedSpecialtySlug,
+    setTreatmentSelection,
+    clearTreatmentSelection,
+  } = useSpecialty();
   const prevEffectParamRef = useRef<string | null>(null);
+
+  const titleForSpecialty = (slug: string) =>
+    SPECIALTY_TITLE_BY_ID[slug] ?? specialties.find((s) => s.id === slug)?.name ?? '';
 
   useEffect(() => {
     const prev = prevEffectParamRef.current;
     prevEffectParamRef.current = activeFilter;
 
     if (activeFilter !== 'all') {
-      const title = SPECIALTY_TITLE_BY_ID[activeFilter];
-      if (title) {
-        setSelectedSpecialty(title);
+      // Preserve an active package when returning to a matching ?specialty= filter.
+      if (selectedSpecialtySlug !== activeFilter) {
+        setTreatmentSelection({
+          specialty: titleForSpecialty(activeFilter),
+          specialtySlug: activeFilter,
+          packageId: null,
+        });
       }
     } else if (prev !== null && prev !== 'all') {
-      setSelectedSpecialty('');
+      clearTreatmentSelection();
     }
-  }, [activeFilter, setSelectedSpecialty]);
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [activeFilter, clearTreatmentSelection, setTreatmentSelection]);
 
   const handleSelectFilter = (filterId: string) => {
-    const nextFilter = filterId in SPECIALTY_TITLE_BY_ID ? filterId : 'all';
+    const isKnown =
+      filterId in SPECIALTY_TITLE_BY_ID || specialties.some((spec) => spec.id === filterId);
+    const nextFilter = isKnown ? filterId : 'all';
+
+    if (nextFilter === 'all') {
+      clearTreatmentSelection();
+    } else {
+      setTreatmentSelection({
+        specialty: titleForSpecialty(nextFilter),
+        specialtySlug: nextFilter,
+        packageId: null,
+      });
+    }
+
     const isAlreadySynced =
       activeFilter === nextFilter &&
       (nextFilter === 'all' ? rawSpecialtyParam === null : rawSpecialtyParam === nextFilter);
 
     if (isAlreadySynced) return;
-
-    setSelectedSpecialty(
-      nextFilter === 'all' ? '' : (SPECIALTY_TITLE_BY_ID[nextFilter] ?? '')
-    );
 
     const params = new URLSearchParams(searchParams.toString());
     if (nextFilter === 'all') {
@@ -147,6 +170,13 @@ export const MedicalTreatmentsFilter: React.FC<MedicalTreatmentsFilterProps> = (
           <Link
             key={t.slug}
             href={`/treatments/${t.slug}`}
+            onClick={() =>
+              setTreatmentSelection({
+                specialty: titleForSpecialty(t.spec) || t.specName,
+                specialtySlug: t.spec,
+                packageId: null,
+              })
+            }
             className="group flex flex-col justify-between rounded-[24px] bg-white border border-[#e6ecea] overflow-hidden shadow-[0_1px_3px_rgba(11,56,62,0.04)] hover:shadow-xl hover:-translate-y-1 hover:border-[#8bd2ea] transition-all"
           >
             <div>
