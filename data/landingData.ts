@@ -5,13 +5,11 @@ export const HERO_LANDING = {
     "accent": "All the Way Home"
   },
   "primaryCta": {
-    "label": "How It Works",
-    "href": "/how-it-works"
+    "label": "Talk To Us"
   },
   "secondaryCta": {
-    "label": "Talk to Us",
-    "href": "#",
-    "isWhatsApp": false
+    "label": "How it works",
+    "href": "/how-it-works"
   },
   "scrollCue": "Scroll down to know more",
   "stats": [],

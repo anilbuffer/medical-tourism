@@ -3,13 +3,11 @@
 import React from 'react';
 import HeroSlideshow, { HeroSlideshowProps } from './HeroSlideshow';
 import { useCountry } from '@/components/providers/AppProviders';
+import { HERO_LANDING } from '@/data/landingData';
 
-export interface HeroSectionProps extends Partial<HeroSlideshowProps> {
-  onOpenConsultation?: () => void;
-}
+export type HeroSectionProps = Partial<HeroSlideshowProps>;
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
-  onOpenConsultation,
   showHeader = false,
   slides,
   markets,
@@ -29,19 +27,17 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       markets={markets}
       slideDuration={slideDuration}
       rotatingLines={rotatingLines}
-      onOpenConsultation={onOpenConsultation}
       defaultMarketCode={selectedCountry?.code || 'SA'}
       primaryCta={{
-        label: primaryCta?.label || 'Talk To Us',
-        href: primaryCta?.href || '#',
-        target: primaryCta?.target,
-        rel: primaryCta?.rel,
+        label: primaryCta?.label || HERO_LANDING.primaryCta.label,
         onClick: primaryCta?.onClick,
       }}
       secondaryCta={{
-        label: secondaryCta?.label || 'How it works',
-        href: secondaryCta?.href || '/how-it-works',
+        label: secondaryCta?.label || HERO_LANDING.secondaryCta.label,
+        href: secondaryCta?.href || HERO_LANDING.secondaryCta.href,
         onClick: secondaryCta?.onClick,
+        target: secondaryCta?.target,
+        rel: secondaryCta?.rel,
       }}
       nextSectionId={nextSectionId}
       {...restProps}

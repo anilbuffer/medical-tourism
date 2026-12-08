@@ -70,7 +70,7 @@ export const Footer: React.FC = () => {
                 <div aria-hidden="true" className="h-px w-20 bg-gray-200" />
 
                 {/* Trustpilot Review Box */}
-                <div className="flex flex-col items-start gap-2">
+                {/* <div className="flex flex-col items-start gap-2">
                   <div className="flex items-center gap-1 flex-nowrap shrink-0">
                     {[...Array(5)].map((_, i) => (
                       <div 
@@ -85,7 +85,7 @@ export const Footer: React.FC = () => {
                   <p className="text-sm font-semibold whitespace-nowrap text-gray-800">
                     TrustScore <span className="font-extrabold text-gray-950">4.8</span>
                   </p>
-                </div>
+                </div> */}
 
                 {/* Social Media Rounded Outlined Buttons */}
                 <div className="pt-2">

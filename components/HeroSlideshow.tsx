@@ -2,6 +2,9 @@
 
 import React, { useCallback, useEffect, useId, useRef, useState } from "react";
 import Link from "next/link";
+import { ArrowRight, ChevronDown, Menu, Plus } from "lucide-react";
+import { useConsultation } from "@/components/providers/AppProviders";
+import { HERO_LANDING } from "@/data/landingData";
 import HeroSearchBox from "./HeroSearchBox";
 
 /* ------------------------------------------------------------------ */
@@ -29,12 +32,11 @@ export type HeroSlideshowProps = {
   onMarketChange?: (market: Market) => void;
   /** Lines that rotate under the headline. */
   rotatingLines?: string[];
-  primaryCta?: { label: string; href?: string; onClick?: () => void; target?: string; rel?: string };
+  primaryCta?: { label: string; onClick?: () => void };
   secondaryCta?: { label: string; href?: string; onClick?: () => void; target?: string; rel?: string };
   bookHref?: string;
   logoHref?: string;
   onMenuClick?: () => void;
-  onOpenConsultation?: () => void;
   /** id of the section that follows the hero (used by the scroll cue). */
   nextSectionId?: string;
   /** Milliseconds each slide stays on screen. */
@@ -113,14 +115,15 @@ export default function HeroSlideshow({
   defaultMarketCode = "SA",
   onMarketChange,
   primaryCta = {
-    label: "Talk To Us",
-    href: "#",
+    label: HERO_LANDING.primaryCta.label,
   },
-  secondaryCta = { label: "How it works", href: "/how-it-works" },
+  secondaryCta = {
+    label: HERO_LANDING.secondaryCta.label,
+    href: HERO_LANDING.secondaryCta.href,
+  },
   bookHref = "#consultation",
   logoHref = "/",
   onMenuClick,
-  onOpenConsultation,
   nextSectionId = "services",
   slideDuration = 3500,
   showHeader = false,
@@ -131,6 +134,7 @@ export default function HeroSlideshow({
   const reducedMotion = usePrefersReducedMotion();
   const pageVisible = usePageVisible();
   const gradientId = useId().replace(/:/g, "");
+  const { setOpen } = useConsultation();
 
   /* ---------- Slideshow ---------- */
   const [active, setActive] = useState(0);
@@ -185,27 +189,10 @@ export default function HeroSlideshow({
     onMarketChange?.(m);
   };
 
-  const handlePrimaryClick = (e: React.MouseEvent) => {
-    if (primaryCta.onClick) {
-      e.preventDefault();
-      primaryCta.onClick();
-    } else if (onOpenConsultation && !primaryCta.href) {
-      e.preventDefault();
-      onOpenConsultation();
-    }
-  };
-
   const handleSecondaryClick = (e: React.MouseEvent) => {
     if (secondaryCta.onClick) {
       e.preventDefault();
       secondaryCta.onClick();
-    }
-  };
-
-  const handleBookClick = (e: React.MouseEvent) => {
-    if (onOpenConsultation) {
-      e.preventDefault();
-      onOpenConsultation();
     }
   };
 
@@ -246,9 +233,7 @@ export default function HeroSlideshow({
                 onClick={() => setMenuOpen((o) => !o)}
               >
                 <span>{market.label}</span>
-                <svg width="14" height="14" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M6 9l6 6 6-6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" />
-                </svg>
+                <ChevronDown className="w-3.5 h-3.5" strokeWidth={2.2} aria-hidden="true" />
                 <span className="sr-only">Change the country you are travelling from</span>
               </button>
               {menuOpen && (
@@ -275,9 +260,7 @@ export default function HeroSlideshow({
 
             <a className="inline-flex items-center gap-2.5 text-white font-extrabold text-base sm:text-lg tracking-tight no-underline whitespace-nowrap" href={logoHref} aria-label="Your Medicare Trip home">
               <span className="w-9 h-9 rounded-lg bg-[#3ba4e6] grid place-items-center">
-                <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M12 4v16M4 12h16" stroke="#fff" strokeWidth="3.2" strokeLinecap="round" />
-                </svg>
+                <Plus className="w-[18px] h-[18px] text-white" strokeWidth={3.2} aria-hidden="true" />
               </span>
               YOUR MEDICARE TRIP
             </a>
@@ -286,14 +269,15 @@ export default function HeroSlideshow({
               <a 
                 className="hidden sm:inline-flex items-center h-12 px-6 rounded-full bg-white text-gray-900 no-underline font-semibold text-sm hover:bg-gray-100 transition-colors shadow-md" 
                 href={bookHref} 
-                onClick={handleBookClick}
+                onClick={(e) => {
+                  e.preventDefault();
+                  setOpen(true);
+                }}
               >
                 Send Enquiry
               </a>
               <button type="button" className="w-11 h-11 rounded-full border border-white/35 bg-transparent text-white grid place-items-center cursor-pointer hover:bg-white/10 transition-colors" aria-label="Open menu" onClick={onMenuClick}>
-                <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true">
-                  <path d="M4 7h16M4 12h16M4 17h16" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-                </svg>
+                <Menu className="w-[22px] h-[22px]" strokeWidth={2} aria-hidden="true" />
               </button>
             </div>
           </div>
@@ -338,22 +322,20 @@ export default function HeroSlideshow({
           )}
 
           <div className="hero-rise flex flex-wrap justify-center gap-3.5 sm:gap-4 -mt-2 sm:-mt-3" style={{ animationDelay: "500ms" }}>
-            <a 
-              className="inline-flex items-center justify-center gap-2.5 h-14 px-8 rounded-full font-bold text-base bg-[#8fd8e8] text-[#0d2b52] hover:bg-[#a8e3ef] hover:-translate-y-0.5 transition-all shadow-lg cursor-pointer no-underline" 
-              href={primaryCta.href || "#"}
-              onClick={handlePrimaryClick}
-              target={primaryCta.target || (primaryCta.href?.startsWith('http') ? '_blank' : undefined)}
-              rel={primaryCta.rel || (primaryCta.href?.startsWith('http') ? 'noopener noreferrer' : undefined)}
+            <button
+              type="button"
+              className="inline-flex items-center justify-center gap-2.5 h-14 px-8 rounded-full font-bold text-base bg-[#8fd8e8] text-[#0d2b52] hover:bg-[#a8e3ef] hover:-translate-y-0.5 transition-all shadow-lg cursor-pointer"
+              onClick={primaryCta.onClick ?? (() => setOpen(true))}
             >
               <span>{primaryCta.label}</span>
-              <svg width="18" height="18" viewBox="0 0 24 24" aria-hidden="true">
-                <path d="M5 12h14M13 6l6 6-6 6" fill="none" stroke="currentColor" strokeWidth="2.2" strokeLinecap="round" strokeLinejoin="round" />
-              </svg>
-            </a>
-            <Link 
-              className="inline-flex items-center justify-center gap-2 h-14 px-8 rounded-full font-bold text-base text-white border-[1.5px] border-white/55 bg-white/5 hover:bg-white/15 hover:-translate-y-0.5 transition-all cursor-pointer no-underline" 
-              href={secondaryCta.href || "/how-it-works"}
+              <ArrowRight className="w-[18px] h-[18px]" strokeWidth={2.2} aria-hidden="true" />
+            </button>
+            <Link
+              className="inline-flex items-center justify-center gap-2 h-14 px-8 rounded-full font-bold text-base text-white border-[1.5px] border-white/55 bg-white/5 hover:bg-white/15 hover:-translate-y-0.5 transition-all cursor-pointer no-underline"
+              href={secondaryCta.href || HERO_LANDING.secondaryCta.href}
               onClick={handleSecondaryClick}
+              target={secondaryCta.target}
+              rel={secondaryCta.rel}
             >
               {secondaryCta.label}
             </Link>
