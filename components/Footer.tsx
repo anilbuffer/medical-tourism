@@ -10,6 +10,7 @@ import {
   ArrowRight
 } from 'lucide-react';
 import { useConsultation } from '@/components/providers/AppProviders';
+import { COMPANY_CONTACT } from '@/data/contactData';
 import { BrandLogo } from './BrandLogo';
 
 export const Footer: React.FC = () => {
@@ -203,37 +204,43 @@ export const Footer: React.FC = () => {
                 </ul>
               </div>
 
-              {/* Column 4: Contact Us & Grievances */}
-              <div className="flex min-w-0 flex-col gap-8">
-                
-                {/* Contact Us */}
+              {/* Column 4: Contact Us */}
+              <div className="flex min-w-0 flex-col">
                 <div className="min-w-0">
                   <h3 className="text-base font-semibold text-gray-950">
                     Contact Us
                   </h3>
                   <div className="mt-3 lg:mt-4 space-y-3 text-sm text-gray-600">
+                    <div className="space-y-0.5">
+                      <p className="font-semibold text-gray-900 text-xs sm:text-sm leading-snug">
+                        {COMPANY_CONTACT.companyName}
+                      </p>
+                      <p className="text-xs text-gray-500 font-medium">
+                        CIN: {COMPANY_CONTACT.cin}
+                      </p>
+                    </div>
                     <div className="flex min-w-0 items-start gap-2.5">
                       <Mail className="mt-0.5 size-4 shrink-0 text-gray-500" />
                       <a 
-                        href="mailto:contact@example.com" 
+                        href={COMPANY_CONTACT.emailHref} 
                         className="min-w-0 block transition-colors hover:text-gray-950 truncate"
                       >
-                        contact@example.com
+                        {COMPANY_CONTACT.email}
                       </a>
                     </div>
                     <div className="flex min-w-0 items-center gap-2.5">
                       <Phone className="size-4 shrink-0 text-gray-500" />
                       <a 
-                        href="tel:+442079460991" 
+                        href={COMPANY_CONTACT.phoneHref} 
                         className="transition-colors hover:text-gray-950 whitespace-nowrap"
                       >
-                        +44 20 7946 0991
+                        {COMPANY_CONTACT.phone}
                       </a>
                     </div>
                     <div className="flex min-w-0 items-start gap-2.5">
                       <MapPin className="mt-0.5 size-4 shrink-0 text-gray-500" />
                       <p className="leading-relaxed break-words text-xs sm:text-sm">
-                        123 Healthcare Boulevard, Suite 400, London, EC1A 1BB, United Kingdom
+                        REGD. OFFICE: {COMPANY_CONTACT.registeredOffice}
                       </p>
                     </div>
                     <div className="pt-2">
@@ -248,45 +255,6 @@ export const Footer: React.FC = () => {
                     </div>
                   </div>
                 </div>
-
-                {/* For Grievances Contact */}
-                <div className="min-w-0 pt-2 border-t border-gray-100 lg:border-none lg:pt-0">
-                  <h3 className="text-base font-semibold text-gray-950">
-                    For Grievances Contact
-                  </h3>
-                  <div className="mt-2 lg:mt-3 space-y-2.5 text-sm text-gray-600">
-                    <p className="font-semibold text-gray-900">
-                      Mr. Alex Morgan
-                    </p>
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <Mail className="size-4 shrink-0 text-gray-500" />
-                      <a 
-                        href="mailto:grievance@example.com" 
-                        className="min-w-0 block whitespace-nowrap transition-colors hover:text-gray-950 truncate text-xs sm:text-sm"
-                      >
-                        grievance@example.com
-                      </a>
-                    </div>
-                    <div className="flex min-w-0 items-center gap-2.5">
-                      <Phone className="size-4 shrink-0 text-gray-500" />
-                      <a 
-                        href="tel:+919876543210" 
-                        className="transition-colors hover:text-gray-950 whitespace-nowrap text-xs sm:text-sm"
-                      >
-                        +91 98765 43210
-                      </a>
-                    </div>
-                    <div className="pt-1">
-                      <Link 
-                        href="/grievance" 
-                        className="text-xs font-bold text-[#095458] hover:underline inline-flex items-center gap-1"
-                      >
-                        Grievance redressal process &rarr;
-                      </Link>
-                    </div>
-                  </div>
-                </div>
-
               </div>
 
             </div>

@@ -1,4 +1,5 @@
 import { PageHero } from '@/components/PageHero';
+import { COMPANY_CONTACT } from '@/data/contactData';
 import { 
   ShieldCheck, 
   Calendar, 
@@ -70,29 +71,31 @@ export default function GrievancePage() {
               </p>
 
               <div className="mt-4 p-5 rounded-2xl bg-[#fafcfb] border border-[#e6ecea] space-y-2.5">
-                <div className="font-bold text-[#0b383e] text-lg">
-                  [Grievance Officer Name]
-                </div>
-                <div className="text-sm font-semibold text-medium">
+                <div className="font-bold text-[#0b383e] text-base sm:text-lg">
                   Designated Grievance &amp; Data Protection Officer
                 </div>
                 <div className="pt-2 border-t border-[#f0f4f3] flex flex-col gap-2 text-sm text-medium">
                   <div className="flex items-center gap-2">
                     <Mail className="w-4 h-4 text-[#095458] shrink-0" />
                     <a 
-                      href="mailto:grievance@yourmedicaretrip.com"
+                      href={COMPANY_CONTACT.emailHref}
                       className="text-[#095458] font-bold hover:underline"
                     >
-                      grievance@yourmedicaretrip.com
+                      {COMPANY_CONTACT.email}
                     </a>
                   </div>
                   <div className="flex items-center gap-2">
                     <Phone className="w-4 h-4 text-[#095458] shrink-0" />
-                    <span>[Grievance contact number]</span>
+                    <a
+                      href={COMPANY_CONTACT.phoneHref}
+                      className="text-[#095458] font-bold hover:underline"
+                    >
+                      {COMPANY_CONTACT.phone}
+                    </a>
                   </div>
                   <div className="flex items-start gap-2">
                     <MapPin className="w-4 h-4 text-[#095458] shrink-0 mt-0.5" />
-                    <span>[Registered legal entity name], [Registered office address], Mohali, Punjab, India</span>
+                    <span>{COMPANY_CONTACT.companyName}, {COMPANY_CONTACT.registeredOffice}</span>
                   </div>
                 </div>
               </div>
@@ -130,10 +133,10 @@ export default function GrievancePage() {
               <p>
                 To help us investigate and resolve your issue quickly, please email the Grievance Officer at{' '}
                 <a 
-                  href="mailto:grievance@yourmedicaretrip.com"
+                  href={COMPANY_CONTACT.emailHref}
                   className="text-[#095458] font-bold underline"
                 >
-                  grievance@yourmedicaretrip.com
+                  {COMPANY_CONTACT.email}
                 </a>{' '}
                 with:
               </p>
