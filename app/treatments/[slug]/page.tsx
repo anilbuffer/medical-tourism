@@ -172,6 +172,7 @@ export default async function TreatmentDetailPage({ params }: Props) {
             <OpenConsultationButton
               treatmentTitle={treatment.name}
               packageId={treatment.packageId}
+              specialty={treatment.spec}
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-bold text-sm bg-white/10 text-white hover:bg-white/20 transition-colors border border-white/20 cursor-pointer"
             >
               <span>Free video consultation</span>
@@ -481,6 +482,7 @@ export default async function TreatmentDetailPage({ params }: Props) {
                 <OpenConsultationButton
                   treatmentTitle={treatment.name}
                   packageId={treatment.packageId}
+                  specialty={treatment.spec}
                   className="w-full inline-flex items-center justify-center gap-2 px-5 py-3 rounded-full font-bold text-sm bg-[#8bd2ea] text-[#0b383e] hover:bg-[#a2ddf0] transition-colors shadow-sm cursor-pointer"
                 >
                   <span>Book consultation</span>

@@ -8,6 +8,8 @@ interface OpenConsultationButtonProps {
   treatmentTitle?: string;
   /** The package the page is about; sent with the enquiry. */
   packageId?: string | null;
+  /** The specialty's slug, preselected in the form. */
+  specialty?: string | null;
   className?: string;
   style?: React.CSSProperties;
   onClick?: (e: React.MouseEvent) => void;
@@ -17,6 +19,7 @@ export const OpenConsultationButton: React.FC<OpenConsultationButtonProps> = ({
   children,
   treatmentTitle,
   packageId,
+  specialty,
   className = '',
   style,
   onClick,
@@ -25,7 +28,7 @@ export const OpenConsultationButton: React.FC<OpenConsultationButtonProps> = ({
 
   const handleClick = (e: React.MouseEvent) => {
     onClick?.(e);
-    setOpen(true, treatmentTitle, packageId);
+    setOpen(true, treatmentTitle, { packageId, specialty });
   };
 
   return (

@@ -9,6 +9,8 @@ export type VideoConsultationCardVariant = 'banner' | 'dark' | 'elevated';
 export interface VideoConsultationCardProps {
   variant?: VideoConsultationCardVariant;
   treatmentTitle?: string;
+  /** The specialty's slug, preselected in the form. */
+  specialty?: string | null;
   badge?: string;
   title?: string;
   buttonText?: string;
@@ -20,6 +22,7 @@ export interface VideoConsultationCardProps {
 export const VideoConsultationCard: React.FC<VideoConsultationCardProps> = ({
   variant = 'banner',
   treatmentTitle,
+  specialty,
   badge,
   title,
   buttonText,
@@ -32,7 +35,7 @@ export const VideoConsultationCard: React.FC<VideoConsultationCardProps> = ({
   const handleClick = (e: React.MouseEvent) => {
     e.preventDefault();
     onClick?.();
-    setOpen(true, treatmentTitle);
+    setOpen(true, treatmentTitle, { specialty });
   };
 
   // 1. Elevated variant (ContactSection on home page)

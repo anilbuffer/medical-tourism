@@ -266,6 +266,7 @@ export default async function DoctorDetailPage({ params }: DoctorPageProps) {
               <div className="mt-8">
                 <OpenConsultationButton
                   treatmentTitle={doctor.specialty}
+                  specialty={doctor.specialtySlug}
                   className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-bold text-sm bg-[#8bd2ea] text-[#0b383e] hover:bg-[#a2ddf0] transition-colors shadow-md cursor-pointer"
                 >
                   <span>Book a consultation</span>
@@ -690,6 +691,7 @@ export default async function DoctorDetailPage({ params }: DoctorPageProps) {
                 </p>
                 <OpenConsultationButton
                   treatmentTitle={doctor.specialty}
+                  specialty={doctor.specialtySlug}
                   className="w-full inline-flex items-center justify-center gap-2 py-3 px-4 rounded-xl font-bold text-xs bg-[#8bd2ea] text-[#0b383e] hover:bg-[#a2ddf0] transition-colors shadow-sm cursor-pointer"
                 >
                   <span>Request Specialist Review</span>
@@ -720,7 +722,11 @@ export default async function DoctorDetailPage({ params }: DoctorPageProps) {
           </p>
 
           <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-[640px] mx-auto mt-9 text-left">
-            <VideoConsultationCard variant="dark" treatmentTitle={doctor.specialty} />
+            <VideoConsultationCard
+              variant="dark"
+              treatmentTitle={doctor.specialty}
+              specialty={doctor.specialtySlug}
+            />
             <WhatsAppCard variant="bordered" />
           </div>
 

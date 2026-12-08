@@ -11,6 +11,7 @@ import {
   type ConsultationContextType,
 } from '@/components/providers/ConsultationProvider';
 import { ChatProvider, useChat, type ChatContextType, type ChatRequest } from '@/components/providers/ChatProvider';
+import { EnquiryCatalogProvider } from '@/components/providers/EnquiryCatalogProvider';
 import { AiChatDrawer } from '@/components/AiChatDrawer';
 import { FloatingAiWidget } from '@/components/FloatingAiWidget';
 
@@ -76,25 +77,27 @@ export function AppProviders({ children }: { children: ReactNode }) {
 
   return (
     <QueryClientProvider client={queryClient}>
-      <ConsultationProvider>
-        <AppContext.Provider
-          value={{
-            selectedCountry,
-            setSelectedCountry,
-            otherComparisonCountry,
-            setOtherComparisonCountry,
-            selectedSpecialty,
-            setSelectedSpecialty,
-          }}
-        >
-          <ChatProvider>
-            {children}
-            <ConsultationModalGlobal />
-            <AiChatDrawer />
-            <FloatingAiWidget />
-          </ChatProvider>
-        </AppContext.Provider>
-      </ConsultationProvider>
+      <EnquiryCatalogProvider>
+        <ConsultationProvider>
+          <AppContext.Provider
+            value={{
+              selectedCountry,
+              setSelectedCountry,
+              otherComparisonCountry,
+              setOtherComparisonCountry,
+              selectedSpecialty,
+              setSelectedSpecialty,
+            }}
+          >
+            <ChatProvider>
+              {children}
+              <ConsultationModalGlobal />
+              <AiChatDrawer />
+              <FloatingAiWidget />
+            </ChatProvider>
+          </AppContext.Provider>
+        </ConsultationProvider>
+      </EnquiryCatalogProvider>
     </QueryClientProvider>
   );
 }

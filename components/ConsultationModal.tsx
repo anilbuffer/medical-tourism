@@ -12,6 +12,7 @@ import { useQuery, useMutation } from '@tanstack/react-query';
 import { queryKeys } from '@/constants';
 import { COUNTRIES } from '@/data/countriesData';
 import { useSpecialty } from '@/components/providers/AppProviders';
+import { useEnquiryCatalog } from '@/components/providers/EnquiryCatalogProvider';
 import {
   createLead,
   getReferralSources,
@@ -50,7 +51,12 @@ export const consultationSchema = z
     countryOther: z.string().trim().optional(),
     phone: z.string().trim(),
     email: requiredEmailSchema(),
-    treatmentCategory: requiredSelectSchema('Please select a treatment'),
+    // The specialty: its id from the catalog, or a fixed option's name
+    // when the catalog is not there.
+    treatmentCategory: requiredSelectSchema('Please select a specialty'),
+    // A package of that specialty. Required when the specialty has any
+    // (checked on Continue, where the catalog is known).
+    packageKey: z.string().optional(),
     referralSourceKey: requiredSelectSchema(
       'Please tell us where you heard about Your Medicare Trip'
     ),
@@ -117,6 +123,29 @@ const TREATMENT_OPTIONS = [
   'Cardiology & Cardiac Surgery',
 ];
 
+/**
+ * The website API's specialty slugs, as the form's options. A page that
+ * knows its specialty (treatment and doctor pages) passes the slug through
+ * the consultation context, so nothing has to be guessed from a name.
+ */
+const OPTION_BY_SPECIALTY: Record<string, string> = {
+  orthopaedics: 'Orthopaedics & Joint Care',
+  cosmetic: 'Cosmetic Surgery',
+  dental: 'Dental Implants & Smile Design',
+  eye: 'Eye Care & Refractive Surgery',
+  fertility: 'Fertility & IVF',
+  cardiac: 'Cardiology & Cardiac Surgery',
+};
+
+export function optionForSpecialty(slug?: string | null): string | undefined {
+  return slug ? OPTION_BY_SPECIALTY[slug] : undefined;
+}
+
+/** The other way round: a fixed option's specialty slug. */
+export function specialtySlugOfOption(option?: string): string | undefined {
+  return Object.keys(OPTION_BY_SPECIALTY).find((slug) => OPTION_BY_SPECIALTY[slug] === option);
+}
+
 const DOCTOR_BUDGET_OPTIONS = [
   'I am looking for the cheapest option, I have a very strict budget.',
   'I am somewhat flexible with my budget. I am looking for value for money — good doctor and decent price.',
@@ -138,23 +167,27 @@ export function normalizeTreatment(treatment?: string): string {
   const exact = TREATMENT_OPTIONS.find((t) => t.toLowerCase() === clean);
   if (exact) return exact;
 
-  if (clean.includes('ortho') || clean.includes('knee') || clean.includes('joint') || clean.includes('hip') || clean.includes('bone') || clean.includes('spine')) {
+  // Used only when the opener did not say the specialty (AI chat, a
+  // doctor's free-text specialty). Most specific first: cardiac before
+  // dental, or "Pacemaker Implantation" would read as an implant.
+  const has = (...words: string[]) => words.some((word) => clean.includes(word));
+  if (has('cardio', 'heart', 'cardiac', 'coronary', 'cabg', 'bypass', 'valve', 'pacemaker', 'aicd', 'angioplasty')) {
+    return 'Cardiology & Cardiac Surgery';
+  }
+  if (has('ortho', 'knee', 'joint', 'hip', 'bone', 'spine', 'acl', 'acdf', 'cervical', 'disc')) {
     return 'Orthopaedics & Joint Care';
   }
-  if (clean.includes('cosmetic') || clean.includes('plastic')) {
+  if (has('cosmetic', 'plastic', 'breast', 'rhinoplasty', 'hair', 'liposuction', 'tummy')) {
     return 'Cosmetic Surgery';
   }
-  if (clean.includes('dental') || clean.includes('smile') || clean.includes('implant') || clean.includes('teeth')) {
+  if (has('dental', 'smile', 'implant', 'teeth')) {
     return 'Dental Implants & Smile Design';
   }
-  if (clean.includes('eye') || clean.includes('cataract') || clean.includes('lasik') || clean.includes('refractive') || clean.includes('vision')) {
+  if (has('eye', 'cataract', 'lasik', 'refractive', 'vision', 'cornea', 'vitrectomy', 'retina')) {
     return 'Eye Care & Refractive Surgery';
   }
-  if (clean.includes('fertility') || clean.includes('ivf')) {
+  if (has('fertility', 'ivf', 'icsi')) {
     return 'Fertility & IVF';
-  }
-  if (clean.includes('cardio') || clean.includes('heart') || clean.includes('cardiac')) {
-    return 'Cardiology & Cardiac Surgery';
   }
 
   const partial = TREATMENT_OPTIONS.find((t) => t.toLowerCase().includes(clean) || clean.includes(t.toLowerCase()));
@@ -171,8 +204,10 @@ interface ConsultationModalProps {
   isOpen: boolean;
   onClose: () => void;
   preselectedTreatment?: string;
-  /** The package the page was about; sent while its treatment stays chosen. */
+  /** The package the page was about; sent while its specialty stays chosen. */
   preselectedPackageId?: string;
+  /** The specialty's slug from the page, via the consultation context. */
+  preselectedSpecialty?: string;
 }
 
 export const ConsultationModal: React.FC<ConsultationModalProps> = ({
@@ -180,6 +215,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   onClose,
   preselectedTreatment,
   preselectedPackageId,
+  preselectedSpecialty,
 }) => {
   const titleId = useId();
 
@@ -204,6 +240,18 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
   const referralSources = referralSourcesResponse?.data ?? [];
 
+  // The specialties and packages, loaded with the website (context). While
+  // they load, or if that failed, the form offers the six fixed
+  // specialties and no packages, so an enquiry can still be sent.
+  const catalog = useEnquiryCatalog();
+  const hasCatalog = catalog.specialties.length > 0;
+  const specialtyValueOf = (slug?: string) =>
+    hasCatalog ? catalog.specialties.find((s) => s.slug === slug)?.id : optionForSpecialty(slug);
+  const specialtySlugOf = (value?: string) =>
+    hasCatalog
+      ? catalog.specialties.find((s) => s.id === value)?.slug
+      : specialtySlugOfOption(value);
+
   // TanStack Query: Mutation for submitting the public lead
   const leadMutation = useMutation({
     mutationFn: (payload: CreateLeadPayload) => createLead(payload),
@@ -213,7 +261,23 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
   const { selectedSpecialty, setSelectedSpecialty } = useSpecialty();
 
-  const defaultTreatment = normalizeTreatment(preselectedTreatment || selectedSpecialty);
+  // The page's specialty when it said so; else one guessed from its title
+  // (AI chat, hospitals); else the one picked elsewhere (home, navbar).
+  const pageSpecialtySlug =
+    preselectedSpecialty ??
+    (preselectedTreatment
+      ? specialtySlugOfOption(normalizeTreatment(preselectedTreatment))
+      : undefined);
+  const browsedSlug = specialtySlugOfOption(normalizeTreatment(selectedSpecialty));
+  const defaultSpecialty =
+    specialtyValueOf(pageSpecialtySlug) ?? specialtyValueOf(browsedSlug) ?? 'Select';
+  // The page's package, while it is one of that specialty's.
+  const defaultPackage =
+    catalog.packages.find(
+      (p) => p.id === preselectedPackageId && p.specialtyId === defaultSpecialty
+    )?.id ?? '';
+  // Once the patient picks, the defaults above stop applying.
+  const pickedTreatmentRef = useRef(false);
 
   const {
     register,
@@ -222,6 +286,8 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
     trigger,
     setValue,
     setError,
+    setFocus,
+    getValues,
     reset,
     watch,
     formState: { errors, touchedFields },
@@ -234,7 +300,8 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
       countryOther: '',
       phone: '',
       email: '',
-      treatmentCategory: defaultTreatment,
+      treatmentCategory: defaultSpecialty,
+      packageKey: defaultPackage,
       referralSourceKey: 'Select',
       referralSourceOther: '',
       tellUsMore: '',
@@ -247,6 +314,8 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   });
 
   const selectedReferralKey = watch('referralSourceKey');
+  const chosenSpecialty = watch('treatmentCategory');
+  const specialtyPackages = catalog.packages.filter((p) => p.specialtyId === chosenSpecialty);
   const selectedCountryValue = watch('country');
   const phoneValue = watch('phone') ?? '';
   const tellUsMoreValue = watch('tellUsMore') ?? '';
@@ -270,21 +339,21 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
     trigger,
   ]);
 
-  // Keep defaults updated when preselected treatment or selected specialty changes
+  // Keep the defaults in step with the page (and with the catalog, if it
+  // arrives while the form is open) until the patient picks themselves.
   useEffect(() => {
-    if (isOpen) {
-      const treatmentToUse = preselectedTreatment || selectedSpecialty;
-      if (treatmentToUse) {
-        setValue('treatmentCategory', normalizeTreatment(treatmentToUse));
-      }
+    if (isOpen && !pickedTreatmentRef.current && defaultSpecialty !== 'Select') {
+      setValue('treatmentCategory', defaultSpecialty);
+      setValue('packageKey', defaultPackage);
     }
-  }, [isOpen, preselectedTreatment, selectedSpecialty, setValue]);
+  }, [isOpen, defaultSpecialty, defaultPackage, setValue]);
 
   // Handle Close & Reset
   const handleClose = useCallback(() => {
     setStep(1);
     setApiError(null);
     setSubmittedData(null);
+    pickedTreatmentRef.current = false;
     reset();
     onClose();
   }, [reset, onClose]);
@@ -320,6 +389,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
         'phone',
         'email',
         'treatmentCategory',
+        'packageKey',
         'referralSourceKey',
         'referralSourceOther',
         'tellUsMore',
@@ -327,6 +397,15 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
       ],
       { shouldFocus: true }
     );
+
+    // The package is required whenever the chosen specialty has packages
+    // to choose from (the schema cannot see the catalog, so it is here).
+    const packageMissing = specialtyPackages.length > 0 && !getValues('packageKey');
+    if (packageMissing) {
+      setError('packageKey', { type: 'required', message: 'Please select a package' });
+      if (valid) setFocus('packageKey');
+      return;
+    }
 
     if (valid) {
       setStep(2);
@@ -379,23 +458,24 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
           ? data.countryOther.trim()
           : data.country;
 
-      // The page's package goes along only while the patient keeps the
-      // treatment the page preselected; a different choice is about
-      // something else.
-      const packageId =
-        preselectedPackageId &&
-        preselectedTreatment &&
-        normalizeTreatment(preselectedTreatment) === data.treatmentCategory
-          ? preselectedPackageId
-          : undefined;
+      // The specialty and the package go as their ids; a fixed option (no
+      // catalog) as text, as before.
+      const specialty = catalog.specialties.find((s) => s.id === data.treatmentCategory);
+      const chosenPackage = specialty
+        ? catalog.packages.find(
+            (p) => p.id === data.packageKey && p.specialtyId === specialty.id
+          )
+        : undefined;
+      const treatmentLabel = chosenPackage?.name ?? specialty?.name ?? data.treatmentCategory;
 
       const payload: CreateLeadPayload = {
         fullName: data.fullName.trim(),
         email: data.email.trim().toLowerCase(),
         phone: formattedPhone,
         country: resolvedCountry,
-        treatmentCategory: data.treatmentCategory,
-        ...(packageId ? { packageId } : {}),
+        treatmentCategory: treatmentLabel,
+        ...(specialty ? { specialtyId: specialty.id } : {}),
+        ...(chosenPackage ? { packageId: chosenPackage.id } : {}),
         notes,
         privacyConsentGiven: true,
         referralSource,
@@ -409,6 +489,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
         setReferenceId(result.data.id);
         setSubmittedData({
           ...data,
+          treatmentCategory: treatmentLabel,
           country: resolvedCountry,
           phone: formattedPhone,
         });
@@ -425,6 +506,9 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
           phone: 'phone',
           country: 'country',
           treatmentCategory: 'treatmentCategory',
+          treatmentId: 'treatmentCategory',
+          specialtyId: 'treatmentCategory',
+          packageId: 'packageKey',
           referralSource: 'referralSourceKey',
           referralSourceOther: 'referralSourceOther',
           privacyConsentGiven: 'privacyConsentGiven',
@@ -780,13 +864,13 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                       )}
                     </div>
 
-                    {/* Treatment interested in */}
+                    {/* Specialty (from the catalog in context) */}
                     <div>
                       <label
                         htmlFor={`${titleId}-treatment`}
                         className="block text-xs font-bold text-gray-800 mb-1.5"
                       >
-                        Treatment interested in <span className="text-red-500">*</span>
+                        Specialty <span className="text-red-500">*</span>
                       </label>
                       <select
                         id={`${titleId}-treatment`}
@@ -798,8 +882,14 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                         }
                         {...register('treatmentCategory', {
                           onChange: (e) => {
-                            const val = e.target.value;
-                            setSelectedSpecialty(val === 'Select' ? '' : val);
+                            pickedTreatmentRef.current = true;
+                            // Another specialty's packages do not apply.
+                            setValue('packageKey', '');
+                            // The rest of the site follows the specialty
+                            // under its fixed title (home, navbar).
+                            setSelectedSpecialty(
+                              optionForSpecialty(specialtySlugOf(e.target.value)) ?? ''
+                            );
                           },
                         })}
                         className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white ${
@@ -809,11 +899,17 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                         }`}
                       >
                         <option value="Select">Select</option>
-                        {TREATMENT_OPTIONS.map((t) => (
-                          <option key={t} value={t}>
-                            {t}
-                          </option>
-                        ))}
+                        {hasCatalog
+                          ? catalog.specialties.map((specialty) => (
+                              <option key={specialty.id} value={specialty.id}>
+                                {specialty.name}
+                              </option>
+                            ))
+                          : TREATMENT_OPTIONS.map((t) => (
+                              <option key={t} value={t}>
+                                {t}
+                              </option>
+                            ))}
                       </select>
                       {errors.treatmentCategory && (
                         <p
@@ -825,6 +921,60 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                         </p>
                       )}
                     </div>
+
+                    {/* Package: the chosen specialty's, from the catalog */}
+                    {hasCatalog && (
+                      <div>
+                        <label
+                          htmlFor={`${titleId}-package`}
+                          className="block text-xs font-bold text-gray-800 mb-1.5"
+                        >
+                          Package{' '}
+                          {specialtyPackages.length > 0 && <span className="text-red-500">*</span>}
+                        </label>
+                        <select
+                          id={`${titleId}-package`}
+                          disabled={specialtyPackages.length === 0}
+                          aria-invalid={!!errors.packageKey}
+                          aria-describedby={
+                            errors.packageKey ? `${titleId}-package-error` : undefined
+                          }
+                          {...register('packageKey', {
+                            onChange: () => {
+                              pickedTreatmentRef.current = true;
+                            },
+                          })}
+                          className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white disabled:bg-gray-50 disabled:text-gray-400 ${
+                            errors.packageKey
+                              ? 'border-red-500 focus:ring-2 focus:ring-red-200'
+                              : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
+                          }`}
+                        >
+                          {/* A placeholder, not a choice: the package is required. */}
+                          <option value="" disabled>
+                            {chosenSpecialty === 'Select'
+                              ? 'Select a specialty first'
+                              : specialtyPackages.length === 0
+                                ? 'No packages for this specialty'
+                                : 'Select a package'}
+                          </option>
+                          {specialtyPackages.map((pkg) => (
+                            <option key={pkg.id} value={pkg.id}>
+                              {pkg.name}
+                            </option>
+                          ))}
+                        </select>
+                        {errors.packageKey && (
+                          <p
+                            id={`${titleId}-package-error`}
+                            role="alert"
+                            className="mt-1 text-xs text-red-600 font-medium"
+                          >
+                            {errors.packageKey.message}
+                          </p>
+                        )}
+                      </div>
+                    )}
 
                     {/* Where did you hear about Your Medicare Trip? (Loaded dynamically from API) */}
                     <div>

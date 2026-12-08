@@ -245,6 +245,7 @@ export function toDoctorCardItem(card: PublicDoctorCard): Doctor {
     initials: initialsOf(card.name),
     group: doctorGroupOf(card.group),
     groupLabel: card.group?.name,
+    specialtySlug: card.group?.slug,
     hospital: card.hospital?.slug ?? null,
     hospitalName: card.hospital?.name ?? null,
     type: 'doctor',

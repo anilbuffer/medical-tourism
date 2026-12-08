@@ -172,6 +172,8 @@ export interface Doctor {
   initials?: string;
   group?: string;
   groupLabel?: string;
+  /** The specialty's slug, from the website API (for the enquiry form). */
+  specialtySlug?: string;
   hospital?: string | null;
   /** The hospital's name as the API sends it, beside its slug. */
   hospitalName?: string | null;
