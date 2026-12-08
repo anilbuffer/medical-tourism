@@ -24,9 +24,15 @@ import {
   type ApiErrorResponse,
 } from '@/services/leads';
 import {
+  parsePhoneNumberFromString,
+  getCountryCallingCode,
+  getCountries,
+} from 'libphonenumber-js';
+import {
   VALIDATION_LIMITS,
   getCountryCallingCodeHint,
   getPhoneExample,
+  resolveCountryCode,
   sanitizePhoneInput,
   validatePhoneNumber,
   normalizePhoneToE164,
@@ -42,6 +48,39 @@ import {
 } from '@/lib/validation';
 import { DobPicker } from '@/components/ui/DobPicker';
 
+const VALID_CALLING_CODES = new Set(
+  getCountries().map((code) => getCountryCallingCode(code))
+);
+
+const PHONE_CODE_OPTIONS = COUNTRIES.filter((c) => c.code !== 'OT').map((c) => ({
+  code: c.code,
+  name: c.name,
+  label: getCountryCallingCodeHint(c.code) ?? '',
+}));
+
+function mapCountryToPhoneCode(countryValue?: string): string {
+  if (!countryValue || countryValue === 'Select') return 'Select';
+  if (countryValue === 'Other') return 'Other';
+  return resolveCountryCode(countryValue) ?? 'Select';
+}
+
+function sanitizeCustomCountryCode(raw: string, previousValue = ''): string {
+  const cleaned = raw.replace(/[^\d+]/g, '');
+  if (!cleaned || (cleaned === '+' && previousValue.length > 1)) return '';
+  const digits = cleaned.replace(/\D/g, '').slice(0, 3);
+  return digits ? `+${digits}` : '+';
+}
+
+function getFullPhoneInput(phone: string, country: string, customCode?: string): string {
+  const trimmed = phone.trim();
+  if (!trimmed || trimmed.startsWith('+')) return trimmed;
+  const prefix =
+    country === 'Other'
+      ? customCode?.trim() ?? ''
+      : getCountryCallingCodeHint(country) ?? '';
+  return prefix ? `${prefix}${trimmed}` : trimmed;
+}
+
 /* ------------------------------------------------------------------ */
 /* Form Schema & Types (Zod)                                          */
 /* ------------------------------------------------------------------ */
@@ -52,6 +91,7 @@ export const consultationSchema = z
     fullName: requiredNameSchema('full name'),
     country: requiredSelectSchema('Please select your country'),
     countryOther: z.string().trim().optional(),
+    phoneCustomCountryCode: z.string().trim().optional(),
     phone: z.string().trim(),
     email: requiredEmailSchema(),
     // The specialty: its id from the catalog, or a fixed option's name
@@ -86,13 +126,81 @@ export const consultationSchema = z
     ),
   })
   .superRefine((data, ctx) => {
-    const phoneResult = validatePhoneNumber(data.phone, data.country);
-    if (!phoneResult.valid) {
+    const isOtherCountry = data.country === 'Other';
+    const isNoCountry = !data.country || data.country === 'Select';
+    const customCode = data.phoneCustomCountryCode?.trim() ?? '';
+    const customDigits = customCode.replace(/\D/g, '');
+    const isCustomCodeValid =
+      /^\+\d{1,3}$/.test(customCode) && VALID_CALLING_CODES.has(customDigits);
+
+    if (isOtherCountry && !isCustomCodeValid) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
-        message: phoneResult.error || 'Please enter a valid phone number',
+        message:
+          !customCode || customCode === '+'
+            ? 'Please enter a country code (e.g. +91)'
+            : 'Please enter a valid country code (e.g. +91, +971)',
+        path: ['phoneCustomCountryCode'],
+      });
+    }
+
+    if (isNoCountry) {
+      ctx.addIssue({
+        code: z.ZodIssueCode.custom,
+        message: !data.phone.trim()
+          ? 'Please enter your phone number'
+          : 'Please select your country first',
         path: ['phone'],
       });
+    } else if (isOtherCountry && !isCustomCodeValid) {
+      if (!data.phone.trim()) {
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: 'Please enter your phone number',
+          path: ['phone'],
+        });
+      }
+    } else {
+      const targetCountry = isOtherCountry ? undefined : data.country;
+      const trimmedPhone = data.phone.trim();
+
+      if (!trimmedPhone) {
+        const nationalEx = !isOtherCountry
+          ? getPhoneExample(data.country).replace(/^\+\d+\s*/, '')
+          : '';
+        ctx.addIssue({
+          code: z.ZodIssueCode.custom,
+          message: targetCountry
+            ? `Please enter your ${targetCountry} phone number${nationalEx ? ` (e.g. ${nationalEx})` : ''}`
+            : 'Please enter your phone number',
+          path: ['phone'],
+        });
+      } else {
+        const fullPhone = getFullPhoneInput(
+          trimmedPhone,
+          data.country,
+          data.phoneCustomCountryCode
+        );
+        const phoneResult = validatePhoneNumber(fullPhone, targetCountry);
+
+        if (!phoneResult.valid) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: phoneResult.error || 'Please enter a valid phone number',
+            path: ['phone'],
+          });
+        } else if (
+          isOtherCountry &&
+          trimmedPhone.startsWith('+') &&
+          parsePhoneNumberFromString(trimmedPhone)?.countryCallingCode !== customDigits
+        ) {
+          ctx.addIssue({
+            code: z.ZodIssueCode.custom,
+            message: `Phone number must match country code +${customDigits}`,
+            path: ['phone'],
+          });
+        }
+      }
     }
 
     validateConditionalOtherField(ctx, {
@@ -315,6 +423,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
       fullName: '',
       country: 'Select',
       countryOther: '',
+      phoneCustomCountryCode: '',
       phone: '',
       email: '',
       treatmentCategory: defaultSpecialty,
@@ -334,22 +443,33 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   const chosenSpecialty = watch('treatmentCategory');
   const specialtyPackages = catalog.packages.filter((p) => p.specialtyId === chosenSpecialty);
   const selectedCountryValue = watch('country');
+  const derivedPhoneCode = mapCountryToPhoneCode(selectedCountryValue);
+  const phoneCustomCountryCodeValue = watch('phoneCustomCountryCode') ?? '';
   const phoneValue = watch('phone') ?? '';
   const tellUsMoreValue = watch('tellUsMore') ?? '';
-  const countryDialHint = getCountryCallingCodeHint(selectedCountryValue);
+  const isNoCountrySelected = !selectedCountryValue || selectedCountryValue === 'Select';
+  const isOtherCountrySelected = selectedCountryValue === 'Other';
+  const phonePlaceholder =
+    !isNoCountrySelected && !isOtherCountrySelected
+      ? `e.g. ${getPhoneExample(selectedCountryValue).replace(/^\+\d+\s*/, '')}`
+      : 'Enter phone number';
 
-  const prevCountryRef = useRef(selectedCountryValue);
+  const prevPhoneCodeKeyRef = useRef(
+    `${selectedCountryValue}|${phoneCustomCountryCodeValue}`
+  );
 
-  // Re-validate phone whenever country changes and user has typed/touched phone or has a phone error
+  // Re-validate phone whenever country or custom code changes and user has typed/touched phone or has a phone error
   useEffect(() => {
-    if (prevCountryRef.current === selectedCountryValue) return;
-    prevCountryRef.current = selectedCountryValue;
+    const nextKey = `${selectedCountryValue}|${phoneCustomCountryCodeValue}`;
+    if (prevPhoneCodeKeyRef.current === nextKey) return;
+    prevPhoneCodeKeyRef.current = nextKey;
 
     if (phoneValue.trim().length > 0 || errors.phone || touchedFields.phone) {
       void trigger('phone');
     }
   }, [
     selectedCountryValue,
+    phoneCustomCountryCodeValue,
     phoneValue,
     errors.phone,
     touchedFields.phone,
@@ -378,6 +498,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
         fullName: '',
         country: 'Select',
         countryOther: '',
+        phoneCustomCountryCode: '',
         phone: '',
         email: '',
         treatmentCategory: defaultSpecialty,
@@ -433,6 +554,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
         'fullName',
         'country',
         'countryOther',
+        'phoneCustomCountryCode',
         'phone',
         'email',
         'treatmentCategory',
@@ -464,7 +586,10 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
     setApiError(null);
 
     try {
-      const formattedPhone = normalizePhoneToE164(data.phone, data.country);
+      const formattedPhone = normalizePhoneToE164(
+        getFullPhoneInput(data.phone, data.country, data.phoneCustomCountryCode),
+        data.country === 'Other' || data.country === 'Select' ? undefined : data.country
+      );
       const dobForDb = formatDobForDb(data.patientDob);
 
       // Build structured notes format (DOB is pure YYYY-MM-DD without timestamp)
@@ -739,7 +864,14 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                           aria-describedby={
                             errors.country ? `${titleId}-country-error` : undefined
                           }
-                          {...register('country')}
+                          {...register('country', {
+                            onChange: (e) => {
+                              if (e.target.value !== 'Other') {
+                                setValue('phoneCustomCountryCode', '');
+                                clearErrors('phoneCustomCountryCode');
+                              }
+                            },
+                          })}
                           className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white ${
                             errors.country
                               ? 'border-red-500 focus:ring-2 focus:ring-red-200'
@@ -764,71 +896,118 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                         )}
                       </div>
 
-                      {/* Phone / WhatsApp (International / Country-aware format) */}
+                      {/* Phone / WhatsApp (Country Code Select + Number Input) */}
                       <div>
                         <label
                           htmlFor={`${titleId}-phone`}
                           className="block text-xs font-bold text-gray-800 mb-1.5"
                         >
-                          Phone / WhatsApp{' '}
-                          {countryDialHint && (
-                            <span className="text-gray-500 font-semibold">
-                              ({countryDialHint})
-                            </span>
-                          )}{' '}
-                          <span className="text-red-500">*</span>
+                          Phone / WhatsApp <span className="text-red-500">*</span>
                         </label>
-                        <Controller
-                          name="phone"
-                          control={control}
-                          render={({ field }) => (
-                            <input
-                              id={`${titleId}-phone`}
-                              type="tel"
-                              inputMode="tel"
-                              autoComplete="tel"
-                              maxLength={VALIDATION_LIMITS.PHONE_INPUT_MAX}
-                              placeholder={`e.g. ${getPhoneExample(selectedCountryValue)}`}
-                              aria-invalid={!!errors.phone}
-                              aria-describedby={
-                                errors.phone ? `${titleId}-phone-error` : undefined
-                              }
-                              value={field.value}
-                              onBlur={field.onBlur}
-                              onChange={(e) => {
-                                const input = e.target;
-                                const raw = input.value;
-                                const cursorPos = input.selectionStart ?? raw.length;
-                                const sanitized = sanitizePhoneInput(raw);
-
-                                field.onChange(sanitized);
-
-                                if (sanitized !== raw) {
-                                  const nextCursor = sanitizePhoneInput(
-                                    raw.slice(0, cursorPos)
-                                  ).length;
-                                  requestAnimationFrame(() => {
-                                    if (document.activeElement === input) {
-                                      input.setSelectionRange(nextCursor, nextCursor);
-                                    }
-                                  });
-                                }
-                              }}
-                              className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 ${
-                                errors.phone
-                                  ? 'border-red-500 focus:ring-2 focus:ring-red-200'
-                                  : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
-                              }`}
+                        <div className="flex items-stretch gap-2">
+                          {isOtherCountrySelected ? (
+                            <Controller
+                              name="phoneCustomCountryCode"
+                              control={control}
+                              render={({ field }) => (
+                                <input
+                                  id={`${titleId}-phoneCustomCountryCode`}
+                                  type="tel"
+                                  inputMode="tel"
+                                  autoComplete="tel-country-code"
+                                  aria-label="Country code"
+                                  maxLength={4}
+                                  placeholder="+91"
+                                  aria-invalid={!!errors.phoneCustomCountryCode}
+                                  aria-describedby={
+                                    errors.phoneCustomCountryCode || errors.phone
+                                      ? `${titleId}-phone-error`
+                                      : undefined
+                                  }
+                                  value={field.value ?? ''}
+                                  onBlur={field.onBlur}
+                                  onChange={(e) =>
+                                    field.onChange(
+                                      sanitizeCustomCountryCode(e.target.value, field.value ?? '')
+                                    )
+                                  }
+                                  className={`w-24 shrink-0 px-3 py-3 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 ${
+                                    errors.phoneCustomCountryCode
+                                      ? 'border-red-500 focus:ring-2 focus:ring-red-200'
+                                      : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
+                                  }`}
+                                />
+                              )}
                             />
+                          ) : (
+                            <select
+                              id={`${titleId}-phoneCountryCode`}
+                              aria-label="Country code"
+                              disabled
+                              value={derivedPhoneCode}
+                              className={`w-[84px] shrink-0 appearance-none px-3 py-3 rounded-xl border border-gray-200 text-sm text-center transition-all outline-none bg-gray-50 cursor-not-allowed ${
+                                isNoCountrySelected ? 'text-gray-400' : 'text-gray-800'
+                              }`}
+                            >
+                              <option value="Select">Code</option>
+                              {PHONE_CODE_OPTIONS.map((opt) => (
+                                <option key={opt.code} value={opt.code} title={opt.name}>
+                                  {opt.label}
+                                </option>
+                              ))}
+                            </select>
                           )}
-                        />
-                        {errors.phone && (
+
+                          <Controller
+                            name="phone"
+                            control={control}
+                            render={({ field }) => (
+                              <input
+                                id={`${titleId}-phone`}
+                                type="tel"
+                                inputMode="tel"
+                                autoComplete="tel-national"
+                                maxLength={VALIDATION_LIMITS.PHONE_INPUT_MAX}
+                                placeholder={phonePlaceholder}
+                                aria-invalid={!!errors.phone}
+                                aria-describedby={
+                                  errors.phoneCustomCountryCode || errors.phone
+                                    ? `${titleId}-phone-error`
+                                    : undefined
+                                }
+                                value={field.value}
+                                onBlur={field.onBlur}
+                                onChange={(e) => {
+                                  const input = e.target;
+                                  const raw = input.value;
+                                  const cursorPos = input.selectionStart ?? raw.length;
+                                  const sanitized = sanitizePhoneInput(raw);
+                                  field.onChange(sanitized);
+                                  if (sanitized !== raw) {
+                                    const nextCursor = sanitizePhoneInput(raw.slice(0, cursorPos)).length;
+                                    requestAnimationFrame(() => {
+                                      if (document.activeElement === input) {
+                                        input.setSelectionRange(nextCursor, nextCursor);
+                                      }
+                                    });
+                                  }
+                                }}
+                                className={`flex-1 min-w-0 px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 ${
+                                  errors.phone
+                                    ? 'border-red-500 focus:ring-2 focus:ring-red-200'
+                                    : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
+                                }`}
+                              />
+                            )}
+                          />
+                        </div>
+                        {(errors.phoneCustomCountryCode || errors.phone) && (
                           <p
                             id={`${titleId}-phone-error`}
                             role="alert"
                             className="mt-1 text-xs text-red-600 font-medium"
                           >
-                            {errors.phone.message}
+                            {errors.phoneCustomCountryCode?.message || errors.phone?.message}
                           </p>
                         )}
                       </div>
