@@ -4,19 +4,19 @@ import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import Image from 'next/image';
 import Link from 'next/link';
 import { motion } from 'framer-motion';
-import { ChevronLeft, ChevronRight, Stethoscope, Sparkles, User, HeartPulse, Smile, Scissors, Flower2, Eye, Building2 } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Stethoscope, Sparkles, User, HeartPulse, Smile, Scissors, Flower2, Eye } from 'lucide-react';
 import useEmblaCarousel, { UseEmblaCarouselType } from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import { DOCTORS_SECTION } from '@/data/doctorsData';
-import type { Doctor } from '@/types';
+import type { Doctor, Hospital, SpecialtyItem } from '@/types';
 
-const HOSPITAL_LABELS: Record<string, string> = {
-  'ace-heart-institute': 'ACE Heart Institute',
-  'fortis-mohali': 'Fortis Hospital',
-  'max-super-speciality-mohali': 'Max Super Speciality',
-  'landmark-chandigarh': 'Landmark Hospital',
-  'livasa-mohali': 'Livasa Hospital',
-};
+function matchesDoctorCategory(member: Doctor, category: string): boolean {
+  if (category === 'all') return true;
+  if (member.group === category || member.type === category) return true;
+  if (category === 'orthopaedics' && member.group === 'ortho') return true;
+  if (category === 'ortho' && member.group === 'orthopaedics') return true;
+  return false;
+}
 
 const formatExperience = (years: string | null | undefined): string => {
   if (!years) return 'Senior Specialist';
@@ -27,11 +27,17 @@ const formatExperience = (years: string | null | undefined): string => {
 };
 
 interface DoctorsSectionProps {
-  /** The website's doctors, read from the API by the page. */
+  /** The website's doctors, specialties, and hospitals, read from the API by the page. */
   doctors: Doctor[];
+  specialties?: SpecialtyItem[];
+  hospitals?: Hospital[];
 }
 
-export const DoctorsSection: React.FC<DoctorsSectionProps> = ({ doctors }) => {
+export const DoctorsSection: React.FC<DoctorsSectionProps> = ({
+  doctors,
+  specialties = [],
+  hospitals = [],
+}) => {
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const [prevBtnDisabled, setPrevBtnDisabled] = useState(false);
   const [nextBtnDisabled, setNextBtnDisabled] = useState(false);
@@ -53,13 +59,41 @@ export const DoctorsSection: React.FC<DoctorsSectionProps> = ({ doctors }) => {
     ]
   );
 
-  const categories = DOCTORS_SECTION.categories;
+  const hospitalLabels = useMemo(() => {
+    const map: Record<string, string> = {};
+    for (const h of hospitals) {
+      map[h.slug] = h.short || h.name;
+    }
+    return map;
+  }, [hospitals]);
+
+  const categories = useMemo(() => {
+    const tabs: { label: string; value: string }[] = [{ label: 'All Specialists', value: 'all' }];
+    const covered = new Set<string>();
+
+    for (const spec of specialties) {
+      if (!doctors.some((doc) => matchesDoctorCategory(doc, spec.id))) continue;
+      tabs.push({ label: spec.name, value: spec.id });
+      covered.add(spec.id);
+      if (spec.id === 'orthopaedics') covered.add('ortho');
+    }
+
+    for (const doc of doctors) {
+      if (doc.group && !covered.has(doc.group)) {
+        tabs.push({ label: doc.groupLabel || doc.group, value: doc.group });
+        covered.add(doc.group);
+      }
+    }
+
+    return tabs;
+  }, [doctors, specialties]);
+
   const allMembers = doctors;
 
   const filteredMembers = useMemo(() => {
     return selectedCategory === 'all'
       ? allMembers
-      : allMembers.filter((m: Doctor) => m.group === selectedCategory || m.type === selectedCategory);
+      : allMembers.filter((m: Doctor) => matchesDoctorCategory(m, selectedCategory));
   }, [allMembers, selectedCategory]);
 
   // Featured doctors for homepage (limit to 8 to avoid DOM bloat while keeping carousel responsive)
@@ -115,6 +149,7 @@ export const DoctorsSection: React.FC<DoctorsSectionProps> = ({ doctors }) => {
   const getCategoryIcon = (cat: string) => {
     switch (cat) {
       case 'ortho':
+      case 'orthopaedics':
         return <Stethoscope className="w-3.5 h-3.5" />;
       case 'cardiac':
         return <HeartPulse className="w-3.5 h-3.5" />;
@@ -305,7 +340,7 @@ export const DoctorsSection: React.FC<DoctorsSectionProps> = ({ doctors }) => {
                       <div className="absolute top-3.5 left-3.5 pointer-events-none">
                         <span className="inline-flex items-center gap-1.5 px-2.5 py-1 rounded-full text-[10px] font-bold bg-white/95 backdrop-blur-xs text-[#0b383e] shadow-xs">
                           <span className="w-1.5 h-1.5 rounded-full bg-[#008329]" />
-                          {HOSPITAL_LABELS[member.hospital] || member.hospitalName || member.hospital}
+                          {hospitalLabels[member.hospital] || member.hospitalName || member.hospital}
                         </span>
                       </div>
                     )}

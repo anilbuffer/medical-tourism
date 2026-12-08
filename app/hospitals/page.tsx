@@ -1,12 +1,10 @@
-import Link from 'next/link';
-import Image from 'next/image';
 import { PageHero } from '@/components/PageHero';
 import { getHospitalCards } from '@/lib/website/data';
 import { VideoConsultationCard } from '@/components/VideoConsultationCard';
 import { WhatsAppCard } from '@/components/WhatsAppCard';
+import { HospitalsFilterGrid } from './HospitalsFilterGrid';
 import { 
   MapPin, 
-  ArrowRight, 
   ShieldCheck, 
   Users, 
   Globe, 
@@ -91,90 +89,7 @@ export default async function HospitalListingPage() {
         {/* ======================================================== */}
         {/* SECTION 1: WHERE YOU'LL BE TREATED (HOSPITAL CARDS)      */}
         {/* ======================================================== */}
-        <section>
-          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-10 sm:mb-12 pb-4 border-b border-[#e6ecea]">
-            <div>
-              <h2
-                className="text-[30px] sm:text-[40px] font-bold tracking-tight leading-tight"
-                style={{ color: 'var(--color-primary)' }}
-              >
-                Where you&apos;ll be{' '}
-                <span className="px-2.5 py-0.5 rounded-xl inline-block bg-[rgba(139,210,234,0.25)] font-semibold">
-                  treated
-                </span>
-              </h2>
-            </div>
-
-            {/* Filter Pills */}
-            <div className="flex items-center gap-2">
-              <span className="px-4 py-1.5 rounded-full text-xs font-bold bg-[#0b383e] text-white shadow-xs">
-                All
-              </span>
-              <span className="px-4 py-1.5 rounded-full text-xs font-semibold bg-[#eef6f5] text-medium border border-[#d6e3df]">
-                Mohali (Chandigarh)
-              </span>
-            </div>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8">
-            {hospitals.map((hospital) => (
-              <article
-                key={hospital.slug}
-                className="group bg-white border border-[#e6ecea] rounded-[24px] overflow-hidden shadow-[0_1px_3px_rgba(11,56,62,0.04)] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
-              >
-                <div>
-                  {/* Hospital Image Container */}
-                  <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-100">
-                    <Image
-                      src={hospital.img}
-                      alt={hospital.name}
-                      fill
-                      sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                      className="object-cover group-hover:scale-105 transition-transform duration-500"
-                    />
-                    <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
-                    <div className="absolute top-3.5 left-3.5">
-                      <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white/95 backdrop-blur-xs text-[#0b383e] shadow-xs">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#008329]" />
-                        Partner hospital
-                      </span>
-                    </div>
-                  </div>
-
-                  {/* Body Content */}
-                  <div className="p-6">
-                    <h3
-                      className="text-[20px] sm:text-[22px] font-bold tracking-tight mb-1.5 group-hover:text-[#095458] transition-colors"
-                      style={{ color: 'var(--color-primary)' }}
-                    >
-                      <Link href={`/hospitals/${hospital.slug}`} className="hover:underline">
-                        {hospital.name}
-                      </Link>
-                    </h3>
-                    <p className="text-[16px] text-medium leading-relaxed font-normal mb-3">
-                      {hospital.focus}
-                    </p>
-                    <div className="flex items-center gap-1.5 text-xs font-bold text-[#008329]">
-                      <MapPin className="w-3.5 h-3.5" />
-                      <span>{hospital.city}</span>
-                    </div>
-                  </div>
-                </div>
-
-                {/* Footer Action */}
-                <div className="px-6 pb-6 pt-2 border-t border-[#f1f4f4] flex items-center justify-between">
-                  <Link
-                    href={`/hospitals/${hospital.slug}`}
-                    className="inline-flex items-center gap-1.5 text-sm font-bold text-[#095458] hover:text-[#0b383e] transition-colors"
-                  >
-                    <span>View hospital</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-                  </Link>
-                </div>
-              </article>
-            ))}
-          </div>
-        </section>
+        <HospitalsFilterGrid hospitals={hospitals} />
 
         {/* ======================================================== */}
         {/* SECTION 2: HOW WE CHOOSE HOSPITALS                       */}

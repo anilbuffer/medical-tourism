@@ -5,7 +5,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { usePathname, useSearchParams } from 'next/navigation';
 import { ArrowRight } from 'lucide-react';
-import type { Doctor, SpecialtyItem, TreatmentItem } from '@/types';
+import type { Doctor, Hospital, SpecialtyItem, TreatmentItem } from '@/types';
 import { TreatmentsDoctorsCarousel } from '@/components/TreatmentsDoctorsCarousel';
 import { useSpecialty } from '@/components/providers/AppProviders';
 
@@ -33,16 +33,18 @@ function normalizeSpecialtyParam(param: string | null, specialties: SpecialtyIte
 }
 
 interface MedicalTreatmentsFilterProps {
-  /** The website's treatments, specialties and doctors, read from the API by the page. */
+  /** The website's treatments, specialties, doctors, and hospitals, read from the API by the page. */
   treatments: TreatmentItem[];
   specialties: SpecialtyItem[];
   doctors: Doctor[];
+  hospitals?: Hospital[];
 }
 
 export const MedicalTreatmentsFilter: React.FC<MedicalTreatmentsFilterProps> = ({
   treatments,
   specialties,
   doctors,
+  hospitals = [],
 }) => {
   const pathname = usePathname();
   const searchParams = useSearchParams();
@@ -227,7 +229,12 @@ export const MedicalTreatmentsFilter: React.FC<MedicalTreatmentsFilterProps> = (
 
       {/* Specialists Carousel based on active specialty filter */}
       <div className="mt-16 sm:mt-20 pt-12 sm:pt-16 border-t border-[#e6ecea]">
-        <TreatmentsDoctorsCarousel activeFilter={activeFilter} doctors={doctors} />
+        <TreatmentsDoctorsCarousel
+          activeFilter={activeFilter}
+          doctors={doctors}
+          hospitals={hospitals}
+          specialties={specialties}
+        />
       </div>
     </div>
   );

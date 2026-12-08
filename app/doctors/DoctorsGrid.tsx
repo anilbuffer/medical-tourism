@@ -1,9 +1,9 @@
 'use client';
 
-import { useState, useRef } from 'react';
+import { useState, useRef, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import type { Doctor } from '@/types';
+import type { Doctor, Hospital, SpecialtyItem } from '@/types';
 import { useDebounce } from '@/hooks/useDebounce';
 import { 
   ArrowRight, 
@@ -21,24 +21,45 @@ import {
   X 
 } from 'lucide-react';
 
-type FilterType = 'all' | 'ortho' | 'dental' | 'cosmetic' | 'fertility' | 'eye' | 'cardiac';
-type HospitalFilter = 'all' | 'ace-heart-institute' | 'fortis-mohali' | 'max-super-speciality-mohali' | 'landmark-chandigarh' | 'livasa-mohali' | 'sohana-mohali' | 'sangam-netralaya';
+function getSpecialtyIcon(slug: string) {
+  switch (slug) {
+    case 'ortho':
+    case 'orthopaedics':
+      return Stethoscope;
+    case 'dental':
+      return Smile;
+    case 'cosmetic':
+      return Scissors;
+    case 'fertility':
+      return Flower2;
+    case 'eye':
+      return Eye;
+    case 'cardiac':
+      return HeartPulse;
+    default:
+      return Sparkles;
+  }
+}
 
-const HOSPITAL_NAMES: Record<string, string> = {
-  'ace-heart-institute': 'ACE Heart Institute',
-  'fortis-mohali': 'Fortis Hospital',
-  'max-super-speciality-mohali': 'Max Super Speciality',
-  'landmark-chandigarh': 'Landmark Hospital',
-  'livasa-mohali': 'Livasa Hospital',
-  'sohana-mohali': 'Sohana Hospital',
-  'sangam-netralaya': 'Sangam Netralaya',
-};
+function matchesSpecialtyFilter(doc: Doctor, activeTab: string): boolean {
+  if (activeTab === 'all') return true;
+  if (doc.group === activeTab || doc.specialtySlug === activeTab) return true;
+  if (activeTab === 'orthopaedics' && doc.group === 'ortho') return true;
+  if (activeTab === 'ortho' && doc.group === 'orthopaedics') return true;
+  return false;
+}
 
-/** `doctors` are the website's doctors, read from the API by the page. */
-export function DoctorsGrid({ doctors }: { doctors: Doctor[] }) {
+interface DoctorsGridProps {
+  /** `doctors`, `hospitals`, and `specialties` are read from the API by the page. */
+  doctors: Doctor[];
+  hospitals?: Hospital[];
+  specialties?: SpecialtyItem[];
+}
+
+export function DoctorsGrid({ doctors, hospitals = [], specialties = [] }: DoctorsGridProps) {
   const [searchQuery, setSearchQuery] = useState('');
-  const [activeTab, setActiveTab] = useState<FilterType>('all');
-  const [selectedHospital, setSelectedHospital] = useState<HospitalFilter>('all');
+  const [activeTab, setActiveTab] = useState<string>('all');
+  const [selectedHospital, setSelectedHospital] = useState<string>('all');
   const headingRef = useRef<HTMLHeadingElement>(null);
 
   const debouncedSearch = useDebounce(searchQuery, 300);
@@ -52,29 +73,80 @@ export function DoctorsGrid({ doctors }: { doctors: Doctor[] }) {
     }
   };
 
-  const filterTabs = [
-    { id: 'all', label: 'All Specialists', icon: Sparkles },
-    { id: 'ortho', label: 'Orthopaedics', icon: Stethoscope },
-    { id: 'dental', label: 'Dental', icon: Smile },
-    { id: 'cosmetic', label: 'Cosmetic Surgery', icon: Scissors },
-    { id: 'fertility', label: 'Fertility & IVF', icon: Flower2 },
-    { id: 'eye', label: 'Ophthalmology', icon: Eye },
-    { id: 'cardiac', label: 'Cardiac Care', icon: HeartPulse },
-  ] as const;
+  const hospitalNameBySlug = useMemo(() => {
+    const map: Record<string, string> = {};
+    for (const h of hospitals) {
+      map[h.slug] = h.short || h.name;
+    }
+    for (const doc of doctors) {
+      if (doc.hospital && !map[doc.hospital] && doc.hospitalName) {
+        map[doc.hospital] = doc.hospitalName;
+      }
+    }
+    return map;
+  }, [hospitals, doctors]);
 
-  const hospitalTabs = [
-    { id: 'all', label: 'All Hospitals' },
-    { id: 'ace-heart-institute', label: 'ACE Heart Institute' },
-    // { id: 'fortis-mohali', label: 'Fortis Mohali' },
-    { id: 'max-super-speciality-mohali', label: 'Max Mohali' },
-    { id: 'landmark-chandigarh', label: 'Landmark Hospital' },
-    { id: 'livasa-mohali', label: 'Livasa Hospital' },
-    { id: 'sohana-mohali', label: 'Sohana Hospital' },
-    { id: 'sangam-netralaya', label: 'Sangam Netralaya' },
-  ] as const;
+  const hospitalTabs = useMemo(() => {
+    const doctorHospitalSlugs = new Set(
+      doctors.map((d) => d.hospital).filter((slug): slug is string => Boolean(slug)),
+    );
+    const tabs: { id: string; label: string }[] = [{ id: 'all', label: 'All Hospitals' }];
+    const added = new Set<string>();
+
+    for (const h of hospitals) {
+      if (doctorHospitalSlugs.has(h.slug)) {
+        tabs.push({ id: h.slug, label: h.short || h.name });
+        added.add(h.slug);
+      }
+    }
+    for (const doc of doctors) {
+      if (doc.hospital && !added.has(doc.hospital)) {
+        tabs.push({
+          id: doc.hospital,
+          label: hospitalNameBySlug[doc.hospital] || doc.hospitalName || doc.hospital,
+        });
+        added.add(doc.hospital);
+      }
+    }
+    return tabs;
+  }, [doctors, hospitals, hospitalNameBySlug]);
+
+  const filterTabs = useMemo(() => {
+    const tabs: { id: string; label: string; icon: ReturnType<typeof getSpecialtyIcon> }[] = [
+      { id: 'all', label: 'All Specialists', icon: Sparkles },
+    ];
+    const coveredGroups = new Set<string>();
+
+    for (const spec of specialties) {
+      const hasMatchingDoctor = doctors.some((doc) => matchesSpecialtyFilter(doc, spec.id));
+      if (!hasMatchingDoctor) continue;
+      tabs.push({ id: spec.id, label: spec.name, icon: getSpecialtyIcon(spec.id) });
+      coveredGroups.add(spec.id);
+      if (spec.id === 'orthopaedics') coveredGroups.add('ortho');
+    }
+
+    for (const doc of doctors) {
+      const group = doc.group;
+      if (group && !coveredGroups.has(group)) {
+        tabs.push({
+          id: group,
+          label: doc.groupLabel || group,
+          icon: getSpecialtyIcon(group),
+        });
+        coveredGroups.add(group);
+      }
+    }
+
+    return tabs;
+  }, [doctors, specialties]);
+
+  const hospitalSubtitleNames = useMemo(
+    () => hospitalTabs.filter((t) => t.id !== 'all').map((t) => t.label),
+    [hospitalTabs],
+  );
 
   const filteredDoctors = doctors.filter((doc) => {
-    const matchesSpecialty = activeTab === 'all' || doc.group === activeTab;
+    const matchesSpecialty = matchesSpecialtyFilter(doc, activeTab);
     const matchesHospital = selectedHospital === 'all' || doc.hospital === selectedHospital;
 
     // Search edge cases: leading/trailing whitespace, case insensitivity, multi-term matching on name only
@@ -107,7 +179,9 @@ export function DoctorsGrid({ doctors }: { doctors: Doctor[] }) {
             </span>
           </h2>
           <p className="mt-2 text-sm sm:text-base text-gray-600">
-            Verified specialists across ACE Heart Institute, Fortis Mohali, Max Super Speciality Mohali, Landmark Hospital Chandigarh, Livasa Hospital, Sohana Hospital, and Sangam Netralaya.
+            {hospitalSubtitleNames.length > 0
+              ? `Verified specialists across ${hospitalSubtitleNames.join(', ')}.`
+              : 'Verified specialists across our partner hospitals.'}
           </p>
         </div>
 
@@ -126,7 +200,7 @@ export function DoctorsGrid({ doctors }: { doctors: Doctor[] }) {
                   <button
                     key={hosp.id}
                     type="button"
-                    onClick={() => setSelectedHospital(hosp.id as HospitalFilter)}
+                    onClick={() => setSelectedHospital(hosp.id)}
                     className={`h-[34px] px-3.5 sm:px-4 rounded-full text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
                       isSelected
                         ? 'bg-[#0b383e] text-white shadow-xs'
@@ -149,7 +223,7 @@ export function DoctorsGrid({ doctors }: { doctors: Doctor[] }) {
                 <button
                   key={tab.id}
                   type="button"
-                  onClick={() => setActiveTab(tab.id as FilterType)}
+                  onClick={() => setActiveTab(tab.id)}
                   className={`h-[38px] px-4 sm:px-5 rounded-full text-xs sm:text-sm font-medium transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
                     isSelected
                       ? 'shadow-xs text-white'
@@ -192,7 +266,7 @@ export function DoctorsGrid({ doctors }: { doctors: Doctor[] }) {
       <div className="flex items-center justify-between mb-6">
         <p className="text-sm font-medium text-gray-500">
           Showing <span className="font-bold text-[#0b383e]">{filteredDoctors.length}</span> doctors
-          {selectedHospital !== 'all' && ` at ${HOSPITAL_NAMES[selectedHospital]}`}
+          {selectedHospital !== 'all' && ` at ${hospitalNameBySlug[selectedHospital] || selectedHospital}`}
         </p>
       </div>
 
@@ -234,7 +308,7 @@ export function DoctorsGrid({ doctors }: { doctors: Doctor[] }) {
                     <div className="absolute top-3.5 left-3.5">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white/95 backdrop-blur-xs text-[#0b383e] shadow-xs">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#008329]" />
-                        {(doc.hospital && HOSPITAL_NAMES[doc.hospital]) ||
+                        {(doc.hospital && hospitalNameBySlug[doc.hospital]) ||
                           doc.hospitalName ||
                           'Specialist'}
                       </span>

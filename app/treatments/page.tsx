@@ -3,7 +3,7 @@ import Link from 'next/link';
 import { PageHero } from '@/components/PageHero';
 import { CtaBand } from '@/components/CtaBand';
 import { MedicalTreatmentsFilter } from './MedicalTreatmentsFilter';
-import { getDoctorCards, getSpecialties, getTreatmentCards } from '@/lib/website/data';
+import { getDoctorCards, getHospitalCards, getSpecialties, getTreatmentCards } from '@/lib/website/data';
 import { OpenConsultationButton } from '@/components/OpenConsultationButton';
 import { CardGridSkeleton } from '@/components/feedback/PageSkeletons';
 import { 
@@ -52,10 +52,11 @@ const SPECIALTY_ICONS: Record<string, React.ReactNode> = {
 };
 
 export default async function TreatmentsPage() {
-  const [treatments, specialties, doctors] = await Promise.all([
+  const [treatments, specialties, doctors, hospitals] = await Promise.all([
     getTreatmentCards(),
     getSpecialties(),
     getDoctorCards(),
+    getHospitalCards(),
   ]);
 
   return (
@@ -101,6 +102,7 @@ export default async function TreatmentsPage() {
               treatments={treatments}
               specialties={specialties}
               doctors={doctors}
+              hospitals={hospitals}
             />
           </Suspense>
         </div>

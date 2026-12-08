@@ -7,7 +7,13 @@ import { OpenConsultationButton } from '@/components/OpenConsultationButton';
 import { TreatmentSelectionSync } from '@/components/TreatmentSelectionSync';
 import { getWhatsAppUrl } from '@/constants/whatsapp';
 import { TreatmentsDoctorsCarousel } from '@/components/TreatmentsDoctorsCarousel';
-import { getDoctorCards, getTreatmentCards, getTreatmentPage } from '@/lib/website/data';
+import {
+  getDoctorCards,
+  getHospitalCards,
+  getSpecialties,
+  getTreatmentCards,
+  getTreatmentPage,
+} from '@/lib/website/data';
 import { absoluteImageUrl } from '@/lib/website/urls';
 import { 
   ArrowRight, 
@@ -94,7 +100,12 @@ export default async function TreatmentDetailPage({ params }: Props) {
   if (SLUG_REDIRECTS[slug]) {
     redirect(SLUG_REDIRECTS[slug]);
   }
-  const [page, doctors] = await Promise.all([getTreatmentPage(slug), getDoctorCards()]);
+  const [page, doctors, allHospitals, specialties] = await Promise.all([
+    getTreatmentPage(slug),
+    getDoctorCards(),
+    getHospitalCards(),
+    getSpecialties(),
+  ]);
 
   if (!page) {
     notFound();
@@ -504,7 +515,12 @@ export default async function TreatmentDetailPage({ params }: Props) {
       {/* 3. Specialists Carousel */}
       <section className="py-16 sm:py-24 bg-white border-t border-[#e2ece9]">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-          <TreatmentsDoctorsCarousel activeFilter={treatment.spec} doctors={doctors} />
+          <TreatmentsDoctorsCarousel
+            activeFilter={treatment.spec}
+            doctors={doctors}
+            hospitals={allHospitals}
+            specialties={specialties}
+          />
         </div>
       </section>
 

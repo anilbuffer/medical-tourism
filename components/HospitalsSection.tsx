@@ -43,6 +43,18 @@ export const HospitalsSection: React.FC<HospitalsSectionProps> = ({ onOpenConsul
 
   const touchStartXRef = useRef<number | null>(null);
 
+  const locationTabs = useMemo(() => {
+    const tabs: { id: string; label: string }[] = [{ id: 'all', label: 'All' }];
+    const seen = new Set<string>();
+    for (const card of cards) {
+      if (card.country && !seen.has(card.country)) {
+        seen.add(card.country);
+        tabs.push({ id: card.country, label: card.cityLabel || card.location });
+      }
+    }
+    return tabs;
+  }, [cards]);
+
   const filteredCards = useMemo(
     () =>
       selectedCountry === 'all'
@@ -244,7 +256,7 @@ export const HospitalsSection: React.FC<HospitalsSectionProps> = ({ onOpenConsul
               View all &rarr;
             </Link>
             <div className="flex items-center gap-1.5 bg-gray-100 p-1 rounded-full border border-gray-200 flex-shrink-0">
-              {HOSPITALS_SECTION.countries.map(c => {
+              {locationTabs.map(c => {
               const isSelected = selectedCountry === c.id;
               return (
                 <button

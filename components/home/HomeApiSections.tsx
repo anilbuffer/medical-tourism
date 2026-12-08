@@ -1,7 +1,7 @@
 import { TreatmentCostsSection } from '@/components/TreatmentCostsSection';
 import { HospitalsSection } from '@/components/HospitalsSection';
 import { DoctorsSection } from '@/components/DoctorsSection';
-import { getDoctorCards } from '@/lib/website/data';
+import { getDoctorCards, getHospitalCards, getSpecialties } from '@/lib/website/data';
 import { getHomeHospitals, getHomeTreatmentPrices } from '@/lib/website/home';
 
 /** Async Server Component for the homepage treatment prices section. */
@@ -20,7 +20,11 @@ export async function HomeHospitalsSection() {
 
 /** Async Server Component for the homepage clinical specialists carousel. */
 export async function HomeDoctorsSection() {
-  const doctors = await getDoctorCards();
+  const [doctors, specialties, hospitals] = await Promise.all([
+    getDoctorCards(),
+    getSpecialties(),
+    getHospitalCards(),
+  ]);
   if (doctors.length === 0) return null;
-  return <DoctorsSection doctors={doctors} />;
+  return <DoctorsSection doctors={doctors} specialties={specialties} hospitals={hospitals} />;
 }

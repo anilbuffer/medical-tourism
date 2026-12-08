@@ -6,12 +6,14 @@ import Image from 'next/image';
 import { ChevronLeft, ChevronRight, Stethoscope, ArrowRight, User } from 'lucide-react';
 import useEmblaCarousel, { UseEmblaCarouselType } from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
-import type { Doctor } from '@/types';
+import type { Doctor, Hospital, SpecialtyItem } from '@/types';
 
 interface TreatmentsDoctorsCarouselProps {
   activeFilter: string;
-  /** The website's doctors, read from the API by the page. */
+  /** The website's doctors, hospitals, and specialties, read from the API by the page. */
   doctors: Doctor[];
+  hospitals?: Hospital[];
+  specialties?: SpecialtyItem[];
 }
 
 const SPECIALTY_MAP: Record<string, { group: string; label: string }> = {
@@ -26,29 +28,40 @@ const SPECIALTY_MAP: Record<string, { group: string; label: string }> = {
   dental: { group: 'dental', label: 'Dental' },
 };
 
-const HOSPITAL_NAMES: Record<string, string> = {
-  'ace-heart-institute': 'ACE Heart Institute',
-  'fortis-mohali': 'Fortis Hospital',
-  'max-super-speciality-mohali': 'Max Super Speciality',
-  'landmark-chandigarh': 'Landmark Hospital',
-  'livasa-mohali': 'Livasa Hospital',
-};
-
-export const TreatmentsDoctorsCarousel: React.FC<TreatmentsDoctorsCarouselProps> = ({ activeFilter, doctors }) => {
+export const TreatmentsDoctorsCarousel: React.FC<TreatmentsDoctorsCarouselProps> = ({
+  activeFilter,
+  doctors,
+  hospitals = [],
+  specialties = [],
+}) => {
   const [prevBtnDisabled, setPrevBtnDisabled] = useState(true);
   const [nextBtnDisabled, setNextBtnDisabled] = useState(false);
 
+  const hospitalNames = useMemo(() => {
+    const map: Record<string, string> = {};
+    for (const h of hospitals) {
+      map[h.slug] = h.short || h.name;
+    }
+    return map;
+  }, [hospitals]);
+
+  const apiSpecialtyName = specialties.find((s) => s.id === activeFilter)?.name;
   const specialtyInfo = SPECIALTY_MAP[activeFilter] || {
     group: activeFilter,
-    label: 'Specialist',
+    label: apiSpecialtyName || 'Specialist',
   };
 
   const filteredDoctors = useMemo(() => {
     if (specialtyInfo.group === 'all') {
       return doctors.slice(0, 16);
     }
-    return doctors.filter((doc: Doctor) => doc.group === specialtyInfo.group);
-  }, [doctors, specialtyInfo.group]);
+    return doctors.filter(
+      (doc: Doctor) =>
+        doc.group === specialtyInfo.group ||
+        doc.group === activeFilter ||
+        doc.specialtySlug === activeFilter,
+    );
+  }, [doctors, specialtyInfo.group, activeFilter]);
 
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
@@ -220,7 +233,7 @@ export const TreatmentsDoctorsCarousel: React.FC<TreatmentsDoctorsCarouselProps>
                     <div className="absolute top-3.5 left-3.5">
                       <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white/95 backdrop-blur-xs text-[#0b383e] shadow-xs">
                         <span className="w-1.5 h-1.5 rounded-full bg-[#008329]" />
-                        {(doc.hospital && HOSPITAL_NAMES[doc.hospital]) ||
+                        {(doc.hospital && hospitalNames[doc.hospital]) ||
                           doc.hospitalName ||
                           'Specialist'}
                       </span>

@@ -29,13 +29,29 @@ export interface HomeCategory {
 export interface HomeHospitalCard {
   id: string;
   name: string;
-  /** The location filter; every partner is in the tricity today. */
+  /** Derived city/location filter key from the hospital's location. */
   country: string;
+  /** Human-readable city/location tab label. */
+  cityLabel: string;
   location: string;
   description: string;
   badge: string | null;
   href: string;
   image: { src: string };
+}
+
+/** Extract a concise city label from location strings like "Sector 69, Mohali, Punjab". */
+function extractCityLabel(location: string): string {
+  const parts = location
+    .split(',')
+    .map((part) => part.trim())
+    .filter(Boolean);
+  if (parts.length === 0) return 'Other';
+  if (parts.length >= 3) return parts[parts.length - 2];
+  if (parts.length === 2) {
+    return /^sector\b/i.test(parts[0]) ? parts[1] : parts[0];
+  }
+  return parts[0];
 }
 
 export const getHomeTreatmentPrices = cache(
@@ -80,14 +96,19 @@ export const getHomeTreatmentPrices = cache(
 
 export const getHomeHospitals = cache(async (): Promise<HomeHospitalCard[]> => {
   const hospitals = await getHospitalCards();
-  return hospitals.map((hospital) => ({
-    id: hospital.slug,
-    name: hospital.name,
-    country: 'mohali',
-    location: hospital.city,
-    description: hospital.focus,
-    badge: hospital.badge ?? null,
-    href: `/hospitals/${hospital.slug}`,
-    image: { src: hospital.img },
-  }));
+  return hospitals.map((hospital) => {
+    const cityLabel = extractCityLabel(hospital.city);
+    const country = cityLabel.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '') || 'other';
+    return {
+      id: hospital.slug,
+      name: hospital.name,
+      country,
+      cityLabel,
+      location: hospital.city,
+      description: hospital.focus,
+      badge: hospital.badge ?? null,
+      href: `/hospitals/${hospital.slug}`,
+      image: { src: hospital.img },
+    };
+  });
 });
