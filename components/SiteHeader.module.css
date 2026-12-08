@@ -76,7 +76,7 @@
   margin: 0 auto;
   display: flex;
   align-items: center;
-  gap: clamp(16px, 2.4vw, 36px);
+  gap: clamp(14px, 1.8vw, 32px);
   padding: 0 max(32px, env(safe-area-inset-right, 0px)) 0 max(32px, env(safe-area-inset-left, 0px));
   border-radius: 0;
   /* top-of-page bar: completely transparent, no border or shadow */
@@ -97,7 +97,7 @@
 
 /* Compact leaf pill in translucent teal */
 .isScrolled .pill {
-  max-width: 1240px;
+  max-width: 1320px;
   height: 72px;
   padding: 0 10px 0 24px;
   border-radius: 32px 6px 32px 6px;
@@ -167,8 +167,10 @@
 /* ---------- Nav ---------- */
 
 .nav {
-  flex: 1;
+  flex: 1 1 auto;
   min-width: 0;
+  display: flex;
+  justify-content: center;
   transition: opacity 0.25s ease;
 }
 
@@ -176,7 +178,7 @@
   display: flex;
   align-items: center;
   justify-content: center;
-  gap: 6px;
+  gap: 4px;
   margin: 0;
   padding: 0;
   list-style: none;
@@ -186,14 +188,14 @@
   display: inline-flex;
   align-items: center;
   gap: 7px;
-  padding: 9px 15px;
+  padding: 9px 14px;
   border: 0;
   border-radius: 999px;
   background: none;
   color: var(--text);
   font: inherit;
   font-weight: 700;
-  font-size: 1.02rem;
+  font-size: 1rem;
   text-decoration: none;
   white-space: nowrap;
   cursor: pointer;
@@ -490,6 +492,49 @@
 }
 
 /* ---------- Responsive ---------- */
+
+@media (max-width: 1400px) and (min-width: 1181px) {
+  .pill {
+    gap: 12px;
+    padding: 0 max(20px, env(safe-area-inset-right, 0px)) 0 max(20px, env(safe-area-inset-left, 0px));
+  }
+  .isScrolled .pill {
+    padding: 0 10px 0 18px;
+  }
+  .nav > ul {
+    gap: 2px;
+  }
+  .navLink {
+    gap: 5px;
+    padding: 8px 10px;
+    font-size: 0.9rem;
+  }
+  .actions {
+    gap: 8px;
+  }
+  .marketBtn {
+    height: 42px;
+    min-width: 64px;
+    padding: 0 10px;
+  }
+  .book {
+    height: 44px;
+    padding: 0 16px;
+    gap: 6px;
+    font-size: 0.9rem;
+  }
+  .isScrolled .book {
+    height: 44px;
+  }
+  .burger {
+    width: 44px;
+    height: 44px;
+  }
+  .isScrolled .burger {
+    width: 44px;
+    height: 44px;
+  }
+}
 
 @media (max-width: 1180px) {
   .nav {
