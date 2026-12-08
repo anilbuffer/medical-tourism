@@ -204,20 +204,7 @@ export const BLOGS: BlogPost[] = [
         ],
       },
     ],
-    aboutAuthor: {
-      heading: 'About the Author',
-      paragraphs: [
-        {
-          text: 'Written by the Your Medicare Trip content team. Your Medicare Trip is a medical travel service that coordinates treatment for international patients at partner hospitals in Chandigarh and Mohali, India. Medically reviewed by [Dr. NAME, specialty, NMC registration no.]. This article is general information and not immigration or legal advice. Visa rules change, so check the official portal on the day you apply. See our work at yourmedicaretrip.com/guides.',
-          links: [
-            {
-              label: 'yourmedicaretrip.com/guides',
-              href: '/guides',
-            },
-          ],
-        },
-      ],
-    },
+
     faqs: [
       {
         question: 'What did India announce on November 11, 2026?',
@@ -478,20 +465,7 @@ export const BLOGS: BlogPost[] = [
         ],
       },
     ],
-    aboutAuthor: {
-      heading: 'About the Author',
-      paragraphs: [
-        {
-          text: 'Written by the Your Medicare Trip content team. Your Medicare Trip is a medical travel service that coordinates treatment for international patients at partner hospitals in Chandigarh and Mohali, India. Medically reviewed by [Dr. NAME, orthopaedic surgeon, NMC registration no.]. Prices are starting ranges and may change, and this article is general information, not medical or financial advice. See our work at yourmedicaretrip.com/guides.',
-          links: [
-            {
-              label: 'yourmedicaretrip.com/guides',
-              href: '/guides',
-            },
-          ],
-        },
-      ],
-    },
+ 
     faqs: [
       {
         question: 'How much does knee replacement cost in India for Saudi patients?',
@@ -744,20 +718,7 @@ export const BLOGS: BlogPost[] = [
         ],
       },
     ],
-    aboutAuthor: {
-      heading: 'About the Author',
-      paragraphs: [
-        {
-          text: "Written by the Your Medicare Trip content team. Your Medicare Trip is a medical travel service that coordinates treatment for international patients at partner hospitals in Chandigarh and Mohali, India. Medically reviewed by [Dr. NAME, orthopaedic surgeon, NMC registration no.]. This article is general information, not personal medical advice. Follow your own surgeon's instructions. See our work at yourmedicaretrip.com/guides.",
-          links: [
-            {
-              label: 'yourmedicaretrip.com/guides',
-              href: '/guides',
-            },
-          ],
-        },
-      ],
-    },
+
     faqs: [
       {
         question: 'How many days should I stay in India for a knee replacement?',
@@ -1028,20 +989,7 @@ export const BLOGS: BlogPost[] = [
         ],
       },
     ],
-    aboutAuthor: {
-      heading: 'About the Author',
-      paragraphs: [
-        {
-          text: 'Written by the Your Medicare Trip content team. Your Medicare Trip is a medical travel service that coordinates treatment for international patients at partner hospitals in Chandigarh and Mohali, India. Medically reviewed by [Dr. NAME, specialty, NMC registration no.]. This article is general information and not medical advice. See our work at yourmedicaretrip.com/guides.',
-          links: [
-            {
-              label: 'yourmedicaretrip.com/guides',
-              href: '/guides',
-            },
-          ],
-        },
-      ],
-    },
+
     faqs: [
       {
         question: 'Is medical tourism in India safe?',

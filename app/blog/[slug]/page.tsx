@@ -384,25 +384,6 @@ export default async function BlogDetailPage({ params }: Props) {
                 </section>
               ))}
 
-              {/* About the Author */}
-              {post.aboutAuthor && (
-                <section className="mt-10 sm:mt-12 pt-8 border-t border-[#e6ecea]">
-                  <h2 className="text-[20px] sm:text-[23px] font-bold text-[#0b383e] tracking-[-0.015em] leading-[1.3] mb-3.5">
-                    {post.aboutAuthor.heading}
-                  </h2>
-                  <div className="space-y-4">
-                    {post.aboutAuthor.paragraphs.map((para, pIdx) => (
-                      <p
-                        key={pIdx}
-                        className="text-[15px] sm:text-[16px] text-[#404948] leading-[1.75] font-normal"
-                      >
-                        {renderTextWithLinks(para.text, para.links)}
-                      </p>
-                    ))}
-                  </div>
-                </section>
-              )}
-
               {/* Frequently Asked Questions */}
               {post.faqs && post.faqs.length > 0 && (
                 <section className="mt-10 sm:mt-12 pt-8 border-t border-[#e6ecea]">
