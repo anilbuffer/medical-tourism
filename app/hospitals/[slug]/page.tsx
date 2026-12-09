@@ -296,7 +296,7 @@ export default async function HospitalDetailPage({ params }: HospitalPageProps) 
 
                       <div className="pt-3 border-t border-[#f1f4f4]">
                         <Link
-                          href={`/treatments/${treatment.slug}`}
+                          href={`/treatments/${treatment.slug}?hospital=${encodeURIComponent(hospital.slug)}`}
                           className="inline-flex items-center gap-1.5 text-xs font-bold text-[#095458] hover:text-[#0b383e]"
                         >
                           <span>See details</span>

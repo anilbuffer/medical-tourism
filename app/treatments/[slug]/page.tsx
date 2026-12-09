@@ -1,3 +1,4 @@
+import { Suspense } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
 import { notFound, redirect } from 'next/navigation';
@@ -7,6 +8,7 @@ import { OpenConsultationButton } from '@/components/OpenConsultationButton';
 import { TreatmentSelectionSync } from '@/components/TreatmentSelectionSync';
 import { getWhatsAppUrl } from '@/constants/whatsapp';
 import { TreatmentsDoctorsCarousel } from '@/components/TreatmentsDoctorsCarousel';
+import { TreatmentDoctorsSection } from '@/components/TreatmentDoctorsSection';
 import { TreatmentPriceCountryNote } from '@/components/TreatmentPriceCountryNote';
 import {
   getDoctorCards,
@@ -513,12 +515,23 @@ export default async function TreatmentDetailPage({ params }: Props) {
       {/* 3. Specialists Carousel */}
       <section className="py-16 sm:py-24 bg-white border-t border-[#e2ece9]">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-          <TreatmentsDoctorsCarousel
-            activeFilter={treatment.spec}
-            doctors={doctors}
-            hospitals={allHospitals}
-            specialties={specialties}
-          />
+          <Suspense
+            fallback={
+              <TreatmentsDoctorsCarousel
+                activeFilter={treatment.spec}
+                doctors={doctors}
+                hospitals={allHospitals}
+                specialties={specialties}
+              />
+            }
+          >
+            <TreatmentDoctorsSection
+              activeFilter={treatment.spec}
+              doctors={doctors}
+              hospitals={allHospitals}
+              specialties={specialties}
+            />
+          </Suspense>
         </div>
       </section>
 

@@ -3,7 +3,7 @@
 import React, { useState, useEffect, useCallback, useMemo } from 'react';
 import Link from 'next/link';
 import Image from 'next/image';
-import { ChevronLeft, ChevronRight, Stethoscope, ArrowRight, User } from 'lucide-react';
+import { ChevronLeft, ChevronRight, Stethoscope, ArrowRight, User, Building2 } from 'lucide-react';
 import useEmblaCarousel, { UseEmblaCarouselType } from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import type { Doctor, Hospital, SpecialtyItem } from '@/types';
@@ -14,6 +14,8 @@ interface TreatmentsDoctorsCarouselProps {
   doctors: Doctor[];
   hospitals?: Hospital[];
   specialties?: SpecialtyItem[];
+  /** Optional hospital slug (e.g. from `?hospital=`) to show specialists from that hospital only. */
+  hospitalFilter?: string | null;
 }
 
 const SPECIALTY_MAP: Record<string, { group: string; label: string }> = {
@@ -33,6 +35,7 @@ export const TreatmentsDoctorsCarousel: React.FC<TreatmentsDoctorsCarouselProps>
   doctors,
   hospitals = [],
   specialties = [],
+  hospitalFilter = null,
 }) => {
   const [prevBtnDisabled, setPrevBtnDisabled] = useState(true);
   const [nextBtnDisabled, setNextBtnDisabled] = useState(false);
@@ -45,6 +48,12 @@ export const TreatmentsDoctorsCarousel: React.FC<TreatmentsDoctorsCarouselProps>
     return map;
   }, [hospitals]);
 
+  const activeHospital = useMemo(() => {
+    if (!hospitalFilter) return null;
+    const normalized = hospitalFilter.trim().toLowerCase();
+    return hospitals.find((h) => h.slug.toLowerCase() === normalized) ?? null;
+  }, [hospitalFilter, hospitals]);
+
   const apiSpecialtyName = specialties.find((s) => s.id === activeFilter)?.name;
   const specialtyInfo = SPECIALTY_MAP[activeFilter] || {
     group: activeFilter,
@@ -52,16 +61,24 @@ export const TreatmentsDoctorsCarousel: React.FC<TreatmentsDoctorsCarouselProps>
   };
 
   const filteredDoctors = useMemo(() => {
-    if (specialtyInfo.group === 'all') {
-      return doctors.slice(0, 16);
-    }
-    return doctors.filter(
-      (doc: Doctor) =>
-        doc.group === specialtyInfo.group ||
-        doc.group === activeFilter ||
-        doc.specialtySlug === activeFilter,
-    );
-  }, [doctors, specialtyInfo.group, activeFilter]);
+    const bySpecialty =
+      specialtyInfo.group === 'all'
+        ? doctors
+        : doctors.filter(
+            (doc: Doctor) =>
+              doc.group === specialtyInfo.group ||
+              doc.group === activeFilter ||
+              doc.specialtySlug === activeFilter,
+          );
+
+    const byHospital = activeHospital
+      ? bySpecialty.filter((doc: Doctor) => doc.hospital === activeHospital.slug)
+      : bySpecialty;
+
+    return specialtyInfo.group === 'all' && !activeHospital
+      ? byHospital.slice(0, 16)
+      : byHospital;
+  }, [doctors, specialtyInfo.group, activeFilter, activeHospital]);
 
   const [emblaRef, emblaApi] = useEmblaCarousel(
     {
@@ -122,21 +139,30 @@ export const TreatmentsDoctorsCarousel: React.FC<TreatmentsDoctorsCarouselProps>
     }
   }, [emblaApi]);
 
-  if (filteredDoctors.length === 0) {
+  if (filteredDoctors.length === 0 && !activeHospital) {
     return null;
   }
 
   const headingHighlight =
     specialtyInfo.group === 'all' ? 'clinical team' : `${specialtyInfo.label}`;
+  const activeHospitalLabel = activeHospital ? activeHospital.short || activeHospital.name : null;
 
   return (
     <div className="w-full">
       {/* Header and Controls */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8 sm:mb-10">
         <div>
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider mb-2.5 bg-[#eef6f5] text-[#0b383e] border border-[#d6e9e4]">
-            <Stethoscope className="w-3.5 h-3.5 text-[#008329]" />
-            <span>Care Team &amp; Specialists</span>
+          <div className="flex flex-wrap items-center gap-2 mb-2.5">
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold uppercase tracking-wider bg-[#eef6f5] text-[#0b383e] border border-[#d6e9e4]">
+              <Stethoscope className="w-3.5 h-3.5 text-[#008329]" />
+              <span>Care Team &amp; Specialists</span>
+            </div>
+            {activeHospitalLabel && (
+              <div className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#dcf1f8] text-[#0b383e] border border-[#b8e0ea]">
+                <Building2 className="w-3.5 h-3.5 text-[#095458]" />
+                <span>{activeHospitalLabel}</span>
+              </div>
+            )}
           </div>
           <h3 className="text-[26px] sm:text-[34px] font-bold tracking-tight text-[#0b383e] leading-tight">
             Meet our{' '}
@@ -144,9 +170,12 @@ export const TreatmentsDoctorsCarousel: React.FC<TreatmentsDoctorsCarouselProps>
               {headingHighlight}
             </span>{' '}
             specialists
+            {activeHospitalLabel ? ` at ${activeHospitalLabel}` : ''}
           </h3>
           <p className="mt-2 text-sm sm:text-base text-gray-600 max-w-2xl font-normal leading-relaxed">
-            Consult on video directly with accredited surgeons who evaluate your case and plan treatment before you travel.
+            {activeHospital
+              ? `Showing specialists practicing at ${activeHospital.name}. Consult on video directly before you travel.`
+              : 'Consult on video directly with accredited surgeons who evaluate your case and plan treatment before you travel.'}
           </p>
         </div>
 
@@ -160,39 +189,49 @@ export const TreatmentsDoctorsCarousel: React.FC<TreatmentsDoctorsCarouselProps>
           </Link>
 
           {/* Carousel Arrows */}
-          <div className="flex items-center gap-1.5">
-            <button
-              type="button"
-              onClick={scrollPrev}
-              disabled={prevBtnDisabled}
-              className={`w-9 h-9 rounded-full flex items-center justify-center border transition-all cursor-pointer ${
-                !prevBtnDisabled
-                  ? 'border-gray-300 bg-white text-gray-900 shadow-xs hover:border-gray-900 hover:bg-gray-50'
-                  : 'border-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed opacity-40'
-              }`}
-              aria-label="Previous specialist"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </button>
+          {filteredDoctors.length > 0 && (
+            <div className="flex items-center gap-1.5">
+              <button
+                type="button"
+                onClick={scrollPrev}
+                disabled={prevBtnDisabled}
+                className={`w-9 h-9 rounded-full flex items-center justify-center border transition-all cursor-pointer ${
+                  !prevBtnDisabled
+                    ? 'border-gray-300 bg-white text-gray-900 shadow-xs hover:border-gray-900 hover:bg-gray-50'
+                    : 'border-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed opacity-40'
+                }`}
+                aria-label="Previous specialist"
+              >
+                <ChevronLeft className="w-4 h-4" />
+              </button>
 
-            <button
-              type="button"
-              onClick={scrollNext}
-              disabled={nextBtnDisabled}
-              className={`w-9 h-9 rounded-full flex items-center justify-center border transition-all cursor-pointer ${
-                !nextBtnDisabled
-                  ? 'border-gray-300 bg-white text-gray-900 shadow-xs hover:border-gray-900 hover:bg-gray-50'
-                  : 'border-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed opacity-40'
-              }`}
-              aria-label="Next specialist"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </button>
-          </div>
+              <button
+                type="button"
+                onClick={scrollNext}
+                disabled={nextBtnDisabled}
+                className={`w-9 h-9 rounded-full flex items-center justify-center border transition-all cursor-pointer ${
+                  !nextBtnDisabled
+                    ? 'border-gray-300 bg-white text-gray-900 shadow-xs hover:border-gray-900 hover:bg-gray-50'
+                    : 'border-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed opacity-40'
+                }`}
+                aria-label="Next specialist"
+              >
+                <ChevronRight className="w-4 h-4" />
+              </button>
+            </div>
+          )}
         </div>
       </div>
 
-      {/* Embla Slider Viewport */}
+      {/* Empty state when filtered hospital has no specialists for this specialty */}
+      {filteredDoctors.length === 0 && activeHospital ? (
+        <div className="rounded-[24px] bg-[#fafcfb] border border-[#e6ecea] p-8 sm:p-10 text-center">
+          <p className="text-base font-semibold text-[#0b383e]">
+            No {specialtyInfo.label.toLowerCase()} specialists are currently listed at {activeHospital.name}.
+          </p>
+        </div>
+      ) : (
+      /* Embla Slider Viewport */
       <div className="overflow-hidden w-full -mx-4 px-4 sm:mx-0 sm:px-0 py-2" ref={emblaRef}>
         <div className="flex -ml-5 sm:-ml-6 touch-pan-y items-stretch">
           {filteredDoctors.map((doc: Doctor) => (
@@ -277,6 +316,7 @@ export const TreatmentsDoctorsCarousel: React.FC<TreatmentsDoctorsCarouselProps>
           ))}
         </div>
       </div>
+      )}
     </div>
   );
 };
