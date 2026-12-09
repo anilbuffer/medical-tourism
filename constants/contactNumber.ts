@@ -1,0 +1,1 @@
+export const CONTACT_NUMBER = '7986530961';
