@@ -4,8 +4,11 @@ import React from 'react';
 import HeroSlideshow, { HeroSlideshowProps } from './HeroSlideshow';
 import { useCountry } from '@/components/providers/AppProviders';
 import { HERO_LANDING } from '@/data/landingData';
+import { WHATSAPP_URL } from '@/constants';
 
-export type HeroSectionProps = Partial<HeroSlideshowProps>;
+export type HeroSectionProps = Omit<Partial<HeroSlideshowProps>, 'primaryCta'> & {
+  primaryCta?: { label: string };
+};
 
 export const HeroSection: React.FC<HeroSectionProps> = ({
   showHeader = false,
@@ -30,7 +33,7 @@ export const HeroSection: React.FC<HeroSectionProps> = ({
       defaultMarketCode={selectedCountry?.code || 'SA'}
       primaryCta={{
         label: primaryCta?.label || HERO_LANDING.primaryCta.label,
-        onClick: primaryCta?.onClick,
+        onClick: () => window.open(WHATSAPP_URL, '_blank', 'noopener,noreferrer'),
       }}
       secondaryCta={{
         label: secondaryCta?.label || HERO_LANDING.secondaryCta.label,
