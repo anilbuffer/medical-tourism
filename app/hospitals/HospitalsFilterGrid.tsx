@@ -98,60 +98,58 @@ export function HospitalsFilterGrid({ hospitals }: HospitalsFilterGridProps) {
 
       <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-7 sm:gap-8">
         {filteredHospitals.map((hospital) => (
-          <article
+          <Link
             key={hospital.slug}
-            className="group bg-white border border-[#e6ecea] rounded-[24px] overflow-hidden shadow-[0_1px_3px_rgba(11,56,62,0.04)] hover:shadow-xl hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between"
+            href={`/hospitals/${hospital.slug}`}
+            className="group block rounded-[24px] focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#095458]"
           >
-            <div>
-              {/* Hospital Image Container */}
-              <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-100">
-                <Image
-                  src={hospital.img}
-                  alt={hospital.name}
-                  fill
-                  sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
-                  className="object-cover group-hover:scale-105 transition-transform duration-500"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute top-3.5 left-3.5">
-                  <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white/95 backdrop-blur-xs text-[#0b383e] shadow-xs">
-                    <span className="w-1.5 h-1.5 rounded-full bg-[#008329]" />
-                    {hospital.badge || 'Partner hospital'}
-                  </span>
+            <article className="bg-white border border-[#e6ecea] rounded-[24px] overflow-hidden shadow-[0_1px_3px_rgba(11,56,62,0.04)] group-hover:shadow-xl group-hover:-translate-y-1 transition-all duration-300 flex flex-col justify-between h-full">
+              <div>
+                {/* Hospital Image Container */}
+                <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-100">
+                  <Image
+                    src={hospital.img}
+                    alt={hospital.name}
+                    fill
+                    sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                    className="object-cover group-hover:scale-105 transition-transform duration-500"
+                  />
+                  <div className="absolute inset-0 bg-gradient-to-t from-black/40 via-transparent to-transparent pointer-events-none" />
+                  <div className="absolute top-3.5 left-3.5">
+                    <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-[11px] font-bold bg-white/95 backdrop-blur-xs text-[#0b383e] shadow-xs">
+                      <span className="w-1.5 h-1.5 rounded-full bg-[#008329]" />
+                      {hospital.badge || 'Partner hospital'}
+                    </span>
+                  </div>
                 </div>
-              </div>
 
-              {/* Body Content */}
-              <div className="p-6">
-                <h3
-                  className="text-[20px] sm:text-[22px] font-bold tracking-tight mb-1.5 group-hover:text-[#095458] transition-colors"
-                  style={{ color: 'var(--color-primary)' }}
-                >
-                  <Link href={`/hospitals/${hospital.slug}`} className="hover:underline">
+                {/* Body Content */}
+                <div className="p-6">
+                  <h3
+                    className="text-[20px] sm:text-[22px] font-bold tracking-tight mb-1.5 group-hover:text-[#095458] transition-colors"
+                    style={{ color: 'var(--color-primary)' }}
+                  >
                     {hospital.name}
-                  </Link>
-                </h3>
-                <p className="text-[16px] text-medium leading-relaxed font-normal mb-3">
-                  {hospital.focus}
-                </p>
-                <div className="flex items-center gap-1.5 text-xs font-bold text-[#008329]">
-                  <MapPin className="w-3.5 h-3.5" />
-                  <span>{hospital.city}</span>
+                  </h3>
+                  <p className="text-[16px] text-medium leading-relaxed font-normal mb-3">
+                    {hospital.focus}
+                  </p>
+                  <div className="flex items-center gap-1.5 text-xs font-bold text-[#008329]">
+                    <MapPin className="w-3.5 h-3.5" />
+                    <span>{hospital.city}</span>
+                  </div>
                 </div>
               </div>
-            </div>
 
-            {/* Footer Action */}
-            <div className="px-6 pb-6 pt-2 border-t border-[#f1f4f4] flex items-center justify-between">
-              <Link
-                href={`/hospitals/${hospital.slug}`}
-                className="inline-flex items-center gap-1.5 text-sm font-bold text-[#095458] hover:text-[#0b383e] transition-colors"
-              >
-                <span>View hospital</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </div>
-          </article>
+              {/* Footer Action */}
+              <div className="px-6 pb-6 pt-2 border-t border-[#f1f4f4] flex items-center justify-between">
+                <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#095458] transition-colors">
+                  <span>View hospital</span>
+                  <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                </span>
+              </div>
+            </article>
+          </Link>
         ))}
       </div>
     </section>

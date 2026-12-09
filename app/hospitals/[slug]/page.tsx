@@ -272,9 +272,10 @@ export default async function HospitalDetailPage({ params }: HospitalPageProps) 
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 gap-5">
                   {treatments.map((treatment) => (
-                    <div
+                    <Link
                       key={treatment.slug}
-                      className="bg-white border border-[#e6ecea] rounded-[20px] p-5 shadow-[0_1px_3px_rgba(11,56,62,0.03)] hover:border-[#8bd2ea] hover:shadow-md transition-all flex flex-col justify-between"
+                      href={`/treatments/${treatment.slug}?hospital=${encodeURIComponent(hospital.slug)}`}
+                      className="bg-white border border-[#e6ecea] rounded-[20px] p-5 shadow-[0_1px_3px_rgba(11,56,62,0.03)] hover:border-[#8bd2ea] hover:shadow-md transition-all flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#095458]"
                     >
                       <div>
                         <div className="mb-3">
@@ -295,15 +296,12 @@ export default async function HospitalDetailPage({ params }: HospitalPageProps) 
                       </div>
 
                       <div className="pt-3 border-t border-[#f1f4f4]">
-                        <Link
-                          href={`/treatments/${treatment.slug}?hospital=${encodeURIComponent(hospital.slug)}`}
-                          className="inline-flex items-center gap-1.5 text-xs font-bold text-[#095458] hover:text-[#0b383e]"
-                        >
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold text-[#095458]">
                           <span>See details</span>
                           <ArrowRight className="w-3.5 h-3.5" />
-                        </Link>
+                        </span>
                       </div>
-                    </div>
+                    </Link>
                   ))}
                 </div>
               </section>
