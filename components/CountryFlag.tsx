@@ -1,4 +1,3 @@
-
 import React from 'react';
 
 interface CountryFlagProps {
@@ -35,26 +34,32 @@ const ASHOKA_CHAKRA_SPOKES = [
   { deg: 345, x2: 522, y2: 281 },
 ];
 
+const FRAME_CLASS =
+  'relative inline-flex items-center justify-center w-[22px] h-[15px] sm:w-[24px] sm:h-[16px] rounded-[3px] overflow-hidden border border-black/15 shadow-[0_1px_2px_rgba(0,0,0,0.12)] flex-shrink-0 align-middle';
+
+function FlagFrame({
+  title,
+  className = '',
+  children,
+}: {
+  title: string;
+  className?: string;
+  children: React.ReactNode;
+}) {
+  return (
+    <span className={`${FRAME_CLASS} ${className}`} title={title}>
+      {children}
+    </span>
+  );
+}
+
 export const CountryFlag: React.FC<CountryFlagProps> = ({ code = '', market = '', className = '' }) => {
   const c = code.toUpperCase().trim();
   const m = market.toLowerCase().trim();
 
-  // Helper for UK / United Kingdom / Great Britain
-  if (
-    c === 'GB' ||
-    c === 'UK' ||
-    c === 'GBR' ||
-    m.includes('kingdom') ||
-    m.includes('britain') ||
-    m.includes('england') ||
-    m === 'uk' ||
-    m === 'gb'
-  ) {
+  if (c === 'GB' || m === 'uk') {
     return (
-      <span 
-        className={`relative inline-flex items-center justify-center w-[22px] h-[15px] sm:w-[24px] sm:h-[16px] rounded-[3px] overflow-hidden border border-black/15 shadow-[0_1px_2px_rgba(0,0,0,0.12)] flex-shrink-0 align-middle ${className}`}
-        title="United Kingdom"
-      >
+      <FlagFrame title="UK" className={className}>
         <svg viewBox="0 0 60 30" className="w-full h-full block">
           <defs>
             <clipPath id="uk-flag-saltire">
@@ -67,337 +72,149 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({ code = '', market = ''
           <path d="M30 0v30M0 15h60" stroke="#FFFFFF" strokeWidth="10" />
           <path d="M30 0v30M0 15h60" stroke="#C8102E" strokeWidth="6" />
         </svg>
-      </span>
+      </FlagFrame>
     );
   }
 
-  // Helper for Saudi Arabia
-  if (
-    c === 'SA' ||
-    c === 'KSA' ||
-    c === 'SAU' ||
-    m.includes('saudi') ||
-    m.includes('arabia')
-  ) {
+  if (c === 'SA' || m === 'saudi arabia') {
     return (
-      <span 
-        className={`relative inline-flex items-center justify-center w-[22px] h-[15px] sm:w-[24px] sm:h-[16px] rounded-[3px] overflow-hidden border border-black/15 shadow-[0_1px_2px_rgba(0,0,0,0.12)] flex-shrink-0 align-middle ${className}`}
-        title="Saudi Arabia"
-      >
+      <FlagFrame title="Saudi Arabia" className={className}>
         <svg viewBox="0 0 900 600" className="w-full h-full block">
           <rect width="900" height="600" fill="#006C35" />
           <g fill="#FFFFFF">
-            {/* Arabic inscription representation */}
             <path d="M260 270c10-18 28-26 48-22 18 4 28 18 36 34 14-22 34-36 60-32 24 4 36 22 42 42 16-24 40-34 68-28 26 6 36 26 42 48 18-20 42-28 68-22 22 6 32 24 38 42h-30c-4-12-10-22-22-25-14-3-26 2-34 14-4 6-6 13-8 21h-28c-2-12-6-24-16-31-12-8-26-6-36 4-6 6-8 15-10 27h-28c-2-14-8-26-20-33-14-8-28-5-38 6-6 7-8 16-10 27h-28c-2-12-6-22-16-29-12-8-24-5-32 4-6 7-8 15-10 25h-32c0-16 4-32 18-45z" opacity="0.95" />
-            {/* Sword */}
             <path d="M250 362h360v12H250z" />
             <polygon points="610,358 660,368 610,378" />
             <rect x="235" y="354" width="15" height="28" rx="3" />
             <circle cx="225" cy="368" r="7" />
           </g>
         </svg>
-      </span>
+      </FlagFrame>
     );
   }
 
-  // Helper for UAE
-  if (
-    c === 'AE' ||
-    c === 'ARE' ||
-    c === 'UAE' ||
-    m.includes('uae') ||
-    m.includes('emirates') ||
-    m === 'ae'
-  ) {
+  if (c === 'EG' || m === 'egypt') {
     return (
-      <span 
-        className={`relative inline-flex items-center justify-center w-[22px] h-[15px] sm:w-[24px] sm:h-[16px] rounded-[3px] overflow-hidden border border-black/15 shadow-[0_1px_2px_rgba(0,0,0,0.12)] flex-shrink-0 align-middle ${className}`}
-        title="United Arab Emirates"
-      >
-        <svg viewBox="0 0 1200 600" className="w-full h-full block">
-          <rect width="1200" height="200" fill="#00732F" />
-          <rect y="200" width="1200" height="200" fill="#FFFFFF" />
-          <rect y="400" width="1200" height="200" fill="#000000" />
-          <rect width="300" height="600" fill="#FF0000" />
-        </svg>
-      </span>
-    );
-  }
-
-  // Helper for Turkey
-  if (
-    c === 'TR' ||
-    c === 'TUR' ||
-    m.includes('turkey') ||
-    m.includes('türkiye') ||
-    m === 'tr'
-  ) {
-    return (
-      <span 
-        className={`relative inline-flex items-center justify-center w-[22px] h-[15px] sm:w-[24px] sm:h-[16px] rounded-[3px] overflow-hidden border border-black/15 shadow-[0_1px_2px_rgba(0,0,0,0.12)] flex-shrink-0 align-middle ${className}`}
-        title="Turkey"
-      >
-        <svg viewBox="0 0 1200 800" className="w-full h-full block">
-          <rect width="1200" height="800" fill="#E30A17" />
-          <circle cx="430" cy="400" r="200" fill="#FFFFFF" />
-          <circle cx="480" cy="400" r="160" fill="#E30A17" />
-          <polygon points="630,400 710,425 680,345 730,380 645,380" fill="#FFFFFF" transform="rotate(-19 680 380)" />
-        </svg>
-      </span>
-    );
-  }
-
-  // Helper for Thailand
-  if (
-    c === 'TH' ||
-    c === 'THA' ||
-    m.includes('thailand') ||
-    m === 'th'
-  ) {
-    return (
-      <span 
-        className={`relative inline-flex items-center justify-center w-[22px] h-[15px] sm:w-[24px] sm:h-[16px] rounded-[3px] overflow-hidden border border-black/15 shadow-[0_1px_2px_rgba(0,0,0,0.12)] flex-shrink-0 align-middle ${className}`}
-        title="Thailand"
-      >
-        <svg viewBox="0 0 900 600" className="w-full h-full block">
-          <rect width="900" height="600" fill="#A51931" />
-          <rect y="100" width="900" height="400" fill="#FFFFFF" />
-          <rect y="200" width="900" height="200" fill="#2D2A4A" />
-        </svg>
-      </span>
-    );
-  }
-
-  // Helper for Oman
-  if (
-    c === 'OM' ||
-    c === 'OMN' ||
-    m.includes('oman') ||
-    m === 'om'
-  ) {
-    return (
-      <span 
-        className={`relative inline-flex items-center justify-center w-[22px] h-[15px] sm:w-[24px] sm:h-[16px] rounded-[3px] overflow-hidden border border-black/15 shadow-[0_1px_2px_rgba(0,0,0,0.12)] flex-shrink-0 align-middle ${className}`}
-        title="Oman"
-      >
-        <svg viewBox="0 0 1200 600" className="w-full h-full block">
-          <rect width="1200" height="200" fill="#FFFFFF" />
-          <rect y="200" width="1200" height="200" fill="#DB161B" />
-          <rect y="400" width="1200" height="200" fill="#008000" />
-          <rect width="300" height="600" fill="#DB161B" />
-        </svg>
-      </span>
-    );
-  }
-
-  // Helper for Egypt
-  if (
-    c === 'EG' ||
-    c === 'EGY' ||
-    m.includes('egypt') ||
-    m === 'eg'
-  ) {
-    return (
-      <span 
-        className={`relative inline-flex items-center justify-center w-[22px] h-[15px] sm:w-[24px] sm:h-[16px] rounded-[3px] overflow-hidden border border-black/15 shadow-[0_1px_2px_rgba(0,0,0,0.12)] flex-shrink-0 align-middle ${className}`}
-        title="Egypt"
-      >
+      <FlagFrame title="Egypt" className={className}>
         <svg viewBox="0 0 900 600" className="w-full h-full block">
           <rect width="900" height="200" fill="#C8102E" />
           <rect y="200" width="900" height="200" fill="#FFFFFF" />
           <rect y="400" width="900" height="200" fill="#000000" />
           <path d="M430 260 h40 v40 h-40 z M420 310 h60 v15 h-60 z" fill="#C09A3E" />
         </svg>
-      </span>
+      </FlagFrame>
     );
   }
 
-  // Helper for Bangladesh
-  if (
-    c === 'BD' ||
-    c === 'BGD' ||
-    m.includes('bangladesh') ||
-    m === 'bd'
-  ) {
+  if (c === 'BD' || m === 'bangladesh') {
     return (
-      <span 
-        className={`relative inline-flex items-center justify-center w-[22px] h-[15px] sm:w-[24px] sm:h-[16px] rounded-[3px] overflow-hidden border border-black/15 shadow-[0_1px_2px_rgba(0,0,0,0.12)] flex-shrink-0 align-middle ${className}`}
-        title="Bangladesh"
-      >
+      <FlagFrame title="Bangladesh" className={className}>
         <svg viewBox="0 0 1000 600" className="w-full h-full block">
           <rect width="1000" height="600" fill="#006a4e" />
           <circle cx="450" cy="300" r="200" fill="#f42a41" />
         </svg>
-      </span>
+      </FlagFrame>
     );
   }
 
-  // Helper for Iraq
-  if (
-    c === 'IQ' ||
-    c === 'IRQ' ||
-    m.includes('iraq') ||
-    m === 'iq'
-  ) {
+  if (c === 'IQ' || m === 'iraq') {
     return (
-      <span 
-        className={`relative inline-flex items-center justify-center w-[22px] h-[15px] sm:w-[24px] sm:h-[16px] rounded-[3px] overflow-hidden border border-black/15 shadow-[0_1px_2px_rgba(0,0,0,0.12)] flex-shrink-0 align-middle ${className}`}
-        title="Iraq"
-      >
+      <FlagFrame title="Iraq" className={className}>
         <svg viewBox="0 0 900 600" className="w-full h-full block">
           <rect width="900" height="200" fill="#ce1126" />
           <rect y="200" width="900" height="200" fill="#ffffff" />
           <rect y="400" width="900" height="200" fill="#000000" />
           <path d="M380 270 h140 v60 h-140 z" fill="#007a3d" opacity="0.9" />
         </svg>
-      </span>
+      </FlagFrame>
     );
   }
 
-  // Helper for USA
-  if (
-    c === 'US' ||
-    c === 'USA' ||
-    m.includes('united states') ||
-    m.includes('america') ||
-    m === 'us'
-  ) {
+  if (c === 'US' || m === 'usa') {
     return (
-      <span 
-        className={`relative inline-flex items-center justify-center w-[22px] h-[15px] sm:w-[24px] sm:h-[16px] rounded-[3px] overflow-hidden border border-black/15 shadow-[0_1px_2px_rgba(0,0,0,0.12)] flex-shrink-0 align-middle ${className}`}
-        title="United States"
-      >
+      <FlagFrame title="USA" className={className}>
         <svg viewBox="0 0 741 390" className="w-full h-full block">
-          <rect width="741" height="390" fill="#B22234"/>
-          <path d="M0 30h741M0 90h741M0 150h741M0 210h741M0 270h741M0 330h741" stroke="#FFFFFF" strokeWidth="30"/>
-          <rect width="296.4" height="210" fill="#3C3B6E"/>
+          <rect width="741" height="390" fill="#B22234" />
+          <path d="M0 30h741M0 90h741M0 150h741M0 210h741M0 270h741M0 330h741" stroke="#FFFFFF" strokeWidth="30" />
+          <rect width="296.4" height="210" fill="#3C3B6E" />
           <g fill="#FFFFFF">
-            <circle cx="49" cy="35" r="9"/>
-            <circle cx="98" cy="35" r="9"/>
-            <circle cx="148" cy="35" r="9"/>
-            <circle cx="197" cy="35" r="9"/>
-            <circle cx="247" cy="35" r="9"/>
-            <circle cx="74" cy="70" r="9"/>
-            <circle cx="123" cy="70" r="9"/>
-            <circle cx="173" cy="70" r="9"/>
-            <circle cx="222" cy="70" r="9"/>
-            <circle cx="49" cy="105" r="9"/>
-            <circle cx="98" cy="105" r="9"/>
-            <circle cx="148" cy="105" r="9"/>
-            <circle cx="197" cy="105" r="9"/>
-            <circle cx="247" cy="105" r="9"/>
-            <circle cx="74" cy="140" r="9"/>
-            <circle cx="123" cy="140" r="9"/>
-            <circle cx="173" cy="140" r="9"/>
-            <circle cx="222" cy="140" r="9"/>
-            <circle cx="49" cy="175" r="9"/>
-            <circle cx="98" cy="175" r="9"/>
-            <circle cx="148" cy="175" r="9"/>
-            <circle cx="197" cy="175" r="9"/>
-            <circle cx="247" cy="175" r="9"/>
+            <circle cx="49" cy="35" r="9" />
+            <circle cx="98" cy="35" r="9" />
+            <circle cx="148" cy="35" r="9" />
+            <circle cx="197" cy="35" r="9" />
+            <circle cx="247" cy="35" r="9" />
+            <circle cx="74" cy="70" r="9" />
+            <circle cx="123" cy="70" r="9" />
+            <circle cx="173" cy="70" r="9" />
+            <circle cx="222" cy="70" r="9" />
+            <circle cx="49" cy="105" r="9" />
+            <circle cx="98" cy="105" r="9" />
+            <circle cx="148" cy="105" r="9" />
+            <circle cx="197" cy="105" r="9" />
+            <circle cx="247" cy="105" r="9" />
+            <circle cx="74" cy="140" r="9" />
+            <circle cx="123" cy="140" r="9" />
+            <circle cx="173" cy="140" r="9" />
+            <circle cx="222" cy="140" r="9" />
+            <circle cx="49" cy="175" r="9" />
+            <circle cx="98" cy="175" r="9" />
+            <circle cx="148" cy="175" r="9" />
+            <circle cx="197" cy="175" r="9" />
+            <circle cx="247" cy="175" r="9" />
           </g>
         </svg>
-      </span>
+      </FlagFrame>
     );
   }
 
-  // Helper for Canada
-  if (
-    c === 'CA' ||
-    c === 'CAN' ||
-    m.includes('canada') ||
-    m === 'ca'
-  ) {
+  if (c === 'CA' || m === 'canada') {
     return (
-      <span 
-        className={`relative inline-flex items-center justify-center w-[22px] h-[15px] sm:w-[24px] sm:h-[16px] rounded-[3px] overflow-hidden border border-black/15 shadow-[0_1px_2px_rgba(0,0,0,0.12)] flex-shrink-0 align-middle ${className}`}
-        title="Canada"
-      >
+      <FlagFrame title="Canada" className={className}>
         <svg viewBox="0 0 1000 500" className="w-full h-full block">
-          <rect width="250" height="500" fill="#D80621"/>
-          <rect x="250" width="500" height="500" fill="#FFFFFF"/>
-          <rect x="750" width="250" height="500" fill="#D80621"/>
-          <path d="M500 95 l18 45 42 -12 -12 40 45 10 -30 35 30 18 -55 10 2 20 -35 -15 -5 54 h-10 l-5 -54 -35 15 2 -20 -55 -10 30 -18 -30 -35 45 -10 -12 -40 42 12 z" fill="#D80621"/>
+          <rect width="250" height="500" fill="#D80621" />
+          <rect x="250" width="500" height="500" fill="#FFFFFF" />
+          <rect x="750" width="250" height="500" fill="#D80621" />
+          <path d="M500 95 l18 45 42 -12 -12 40 45 10 -30 35 30 18 -55 10 2 20 -35 -15 -5 54 h-10 l-5 -54 -35 15 2 -20 -55 -10 30 -18 -30 -35 45 -10 -12 -40 42 12 z" fill="#D80621" />
         </svg>
-      </span>
+      </FlagFrame>
     );
   }
 
-  // Helper for Australia
-  if (
-    c === 'AU' ||
-    c === 'AUS' ||
-    m.includes('australia') ||
-    m === 'au'
-  ) {
+  if (c === 'AU' || m === 'australia') {
     return (
-      <span 
-        className={`relative inline-flex items-center justify-center w-[22px] h-[15px] sm:w-[24px] sm:h-[16px] rounded-[3px] overflow-hidden border border-black/15 shadow-[0_1px_2px_rgba(0,0,0,0.12)] flex-shrink-0 align-middle ${className}`}
-        title="Australia"
-      >
+      <FlagFrame title="Australia" className={className}>
         <svg viewBox="0 0 1200 600" className="w-full h-full block">
-          <rect width="1200" height="600" fill="#00008B"/>
+          <rect width="1200" height="600" fill="#00008B" />
           <g transform="scale(0.5)">
-            <rect width="600" height="300" fill="#012169"/>
-            <path d="M0 0l600 300m0-300L0 300" stroke="#FFFFFF" strokeWidth="60"/>
-            <path d="M0 0l600 300m0-300L0 300" stroke="#C8102E" strokeWidth="40"/>
-            <path d="M300 0v300M0 150h600" stroke="#FFFFFF" strokeWidth="100"/>
-            <path d="M300 0v300M0 150h600" stroke="#C8102E" strokeWidth="60"/>
+            <rect width="600" height="300" fill="#012169" />
+            <path d="M0 0l600 300m0-300L0 300" stroke="#FFFFFF" strokeWidth="60" />
+            <path d="M0 0l600 300m0-300L0 300" stroke="#C8102E" strokeWidth="40" />
+            <path d="M300 0v300M0 150h600" stroke="#FFFFFF" strokeWidth="100" />
+            <path d="M300 0v300M0 150h600" stroke="#C8102E" strokeWidth="60" />
           </g>
           <g fill="#FFFFFF">
-            <circle cx="300" cy="450" r="55"/>
-            <circle cx="900" cy="150" r="22"/>
-            <circle cx="1020" cy="240" r="22"/>
-            <circle cx="900" cy="400" r="22"/>
-            <circle cx="780" cy="280" r="22"/>
-            <circle cx="960" cy="310" r="14"/>
+            <circle cx="300" cy="450" r="55" />
+            <circle cx="900" cy="150" r="22" />
+            <circle cx="1020" cy="240" r="22" />
+            <circle cx="900" cy="400" r="22" />
+            <circle cx="780" cy="280" r="22" />
+            <circle cx="960" cy="310" r="14" />
           </g>
         </svg>
-      </span>
+      </FlagFrame>
     );
   }
 
-  // Helper for Germany
-  if (
-    c === 'DE' ||
-    c === 'DEU' ||
-    c === 'GER' ||
-    m.includes('german') ||
-    m.includes('deutsch')
-  ) {
+  if (c === 'IN' || m === 'india') {
     return (
-      <span 
-        className={`relative inline-flex items-center justify-center w-[22px] h-[15px] sm:w-[24px] sm:h-[16px] rounded-[3px] overflow-hidden border border-black/15 shadow-[0_1px_2px_rgba(0,0,0,0.12)] flex-shrink-0 align-middle ${className}`}
-        title="Germany"
-      >
-        <svg viewBox="0 0 5 3" className="w-full h-full block">
-          <rect width="5" height="1" fill="#000000" />
-          <rect y="1" width="5" height="1" fill="#DD0000" />
-          <rect y="2" width="5" height="1" fill="#FFCE00" />
-        </svg>
-      </span>
-    );
-  }
-
-  // Helper for India
-  if (
-    c === 'IN' ||
-    c === 'IND' ||
-    m.includes('india') ||
-    m === 'in'
-  ) {
-    return (
-      <span 
-        className={`relative inline-flex items-center justify-center w-[22px] h-[15px] sm:w-[24px] sm:h-[16px] rounded-[3px] overflow-hidden border border-black/15 shadow-[0_1px_2px_rgba(0,0,0,0.12)] flex-shrink-0 align-middle ${className}`}
-        title="India"
-      >
+      <FlagFrame title="India" className={className}>
         <svg viewBox="0 0 900 600" className="w-full h-full block">
           <rect width="900" height="200" fill="#FF9933" />
           <rect y="200" width="900" height="200" fill="#FFFFFF" />
           <rect y="400" width="900" height="200" fill="#138808" />
           <circle cx="450" cy="300" r="75" fill="none" stroke="#000080" strokeWidth="12" />
           <circle cx="450" cy="300" r="15" fill="#000080" />
-          {ASHOKA_CHAKRA_SPOKES.map(spoke => (
+          {ASHOKA_CHAKRA_SPOKES.map((spoke) => (
             <line
               key={spoke.deg}
               x1="450"
@@ -409,20 +226,16 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({ code = '', market = ''
             />
           ))}
         </svg>
-      </span>
+      </FlagFrame>
     );
   }
 
-  // Global / Default
   return (
-    <span 
-      className={`relative inline-flex items-center justify-center w-[22px] h-[15px] sm:w-[24px] sm:h-[16px] rounded-[3px] overflow-hidden border border-black/15 shadow-[0_1px_2px_rgba(0,0,0,0.12)] bg-sky-700 text-white flex-shrink-0 align-middle ${className}`}
-      title="Global"
-    >
+    <FlagFrame title="Global" className={`bg-sky-700 text-white ${className}`}>
       <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 stroke-current fill-none" strokeWidth="2">
         <circle cx="12" cy="12" r="10" />
         <path d="M2 12h20M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z" />
       </svg>
-    </span>
+    </FlagFrame>
   );
 };
