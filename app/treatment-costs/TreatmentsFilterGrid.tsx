@@ -178,10 +178,7 @@ export const TreatmentsFilterGrid: React.FC<TreatmentsFilterGridProps> = ({
           const compFlagCode = compCountryObj?.code || comparisonPrice?.flagCode || (!isOtherSelected ? selectedCountry?.code : undefined);
           const compMinAmount = comparisonPrice?.amount || 0;
           const indMinAmount = indiaPrice?.amount ?? costData?.priceFrom ?? t.priceFrom ?? 0;
-          
-          const calculatedSavings = indiaPrice && compMinAmount && compMinAmount > indMinAmount
-            ? Math.round(((compMinAmount - indMinAmount) / compMinAmount) * 100)
-            : (costData?.savingsPercent || 0);
+          const savingsPercent = costData?.savingsPercent || 0;
 
           // "Range" only for a real range: a "from" price reads "Starting from
           // $X", and a price given after review has no India row at all.
@@ -194,11 +191,14 @@ export const TreatmentsFilterGrid: React.FC<TreatmentsFilterGridProps> = ({
             ? costData?.priceRange || indiaPrice.range || `$${indMinAmount.toLocaleString()} – $${indiaTop.toLocaleString()}`
             : `$${indMinAmount.toLocaleString()}`;
 
-          const comparisonRangeText = comparisonPrice?.range 
-            ? `${comparisonPrice.range} USD`
-            : comparisonPrice?.maxAmount && comparisonPrice.maxAmount > compMinAmount
-            ? `$${compMinAmount.toLocaleString()} – $${comparisonPrice.maxAmount.toLocaleString()} USD`
-            : `$${compMinAmount.toLocaleString()} USD`;
+          const cleanRange = comparisonPrice?.range?.replace(/\s*USD$/i, '').trim();
+          const comparisonRangeText = !comparisonPrice || !compMinAmount
+            ? 'Quoted on review'
+            : cleanRange
+            ? cleanRange
+            : comparisonPrice.maxAmount && comparisonPrice.maxAmount > compMinAmount
+            ? `$${compMinAmount.toLocaleString()} – $${comparisonPrice.maxAmount.toLocaleString()}`
+            : `$${compMinAmount.toLocaleString()}`;
 
           return (
             <article
@@ -254,7 +254,7 @@ export const TreatmentsFilterGrid: React.FC<TreatmentsFilterGridProps> = ({
                   <div className="px-3.5 py-2.5 flex items-center justify-between text-sm text-gray-700">
                     <span className="font-medium text-gray-800">Verified Savings</span>
                     <span className="font-bold text-[#008329] shrink-0">
-                      Save ~{calculatedSavings}%
+                      Save ~{savingsPercent}%
                     </span>
                   </div>
                 </div>

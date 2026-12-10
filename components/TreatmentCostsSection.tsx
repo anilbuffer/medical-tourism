@@ -256,18 +256,16 @@ export const TreatmentCostsSection: React.FC<TreatmentCostsSectionProps> = ({
             const compFlagCode = compCountryObj?.code || comparisonPrice?.flagCode || (!isOtherSelected ? activeCountry?.code : undefined);
 
             const compMinAmount = comparisonPrice?.amount || 0;
-            const indMinAmount = indiaPrice?.amount || 0;
-            const calculatedSavings = indiaPrice && compMinAmount && compMinAmount > indMinAmount 
-              ? Math.round(((compMinAmount - indMinAmount) / compMinAmount) * 100)
-              : (card.savingsPercent || 0);
+            const savingsPercent = card.savingsPercent || 0;
 
+            const cleanRange = comparisonPrice?.range?.replace(/\s*USD$/i, '').trim();
             const comparisonRangeText = !comparisonPrice || !compMinAmount
               ? 'Quoted on review'
-              : comparisonPrice.range 
-              ? `${comparisonPrice.range} USD`
+              : cleanRange
+              ? cleanRange
               : comparisonPrice.maxAmount && comparisonPrice.maxAmount > compMinAmount
-              ? `$${compMinAmount.toLocaleString()} – $${comparisonPrice.maxAmount.toLocaleString()} USD`
-              : `$${compMinAmount.toLocaleString()} USD`;
+              ? `$${compMinAmount.toLocaleString()} – $${comparisonPrice.maxAmount.toLocaleString()}`
+              : `$${compMinAmount.toLocaleString()}`;
 
             return (
               <motion.div
@@ -339,7 +337,7 @@ export const TreatmentCostsSection: React.FC<TreatmentCostsSectionProps> = ({
                     <div className="px-3.5 py-2.5 flex items-center justify-between text-sm text-gray-700">
                       <span className="font-medium text-gray-800">Verified Savings</span>
                       <span className="font-bold text-[#008329] shrink-0">
-                        {calculatedSavings > 0 ? `Save ~${calculatedSavings}%` : 'On review'}
+                        {savingsPercent > 0 ? `Save ~${savingsPercent}%` : 'On review'}
                       </span>
                     </div>
                   </div>
