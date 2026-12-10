@@ -41,7 +41,6 @@ import {
   requiredEmailSchema,
   requiredDobSchema,
   requiredSelectSchema,
-  optionalShortTextSchema,
   optionalLongTextSchema,
   requiredConsentSchema,
   validateConditionalOtherField,
@@ -120,10 +119,6 @@ export const consultationSchema = z
     treatmentTimeline: z
       .string()
       .min(1, 'Please select your planned timeline'),
-    preferredHospitalOrCity: optionalShortTextSchema(
-      VALIDATION_LIMITS.SHORT_TEXT_MAX,
-      'Preferred hospital or city'
-    ),
   })
   .superRefine((data, ctx) => {
     const isOtherCountry = data.country === 'Other';
@@ -435,7 +430,6 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
       patientDob: '',
       doctorBudgetPreference: '',
       treatmentTimeline: '',
-      preferredHospitalOrCity: '',
     },
   });
 
@@ -510,7 +504,6 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
         patientDob: '',
         doctorBudgetPreference: '',
         treatmentTimeline: '',
-        preferredHospitalOrCity: '',
       });
       return;
     }
@@ -604,9 +597,6 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
       if (data.treatmentTimeline) {
         noteParts.push(`Timeline: ${data.treatmentTimeline}`);
       }
-      if (data.preferredHospitalOrCity?.trim()) {
-        noteParts.push(`Preferred city: ${data.preferredHospitalOrCity.trim()}`);
-      }
 
       const notes = noteParts.join('\n');
 
@@ -685,9 +675,6 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
           referralSourceOther: 'referralSourceOther',
           privacyConsentGiven: 'privacyConsentGiven',
         };
-        const step2FieldMap: Record<string, keyof ConsultationFormValues> = {
-          preferredCity: 'preferredHospitalOrCity',
-        };
 
         let shouldReturnToStep1 = false;
         if (Array.isArray(errorData?.errors)) {
@@ -699,12 +686,6 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
             if (step1Key) {
               setError(step1Key, { type: 'server', message: firstMessage });
               shouldReturnToStep1 = true;
-              continue;
-            }
-
-            const step2Key = step2FieldMap[item.field];
-            if (step2Key) {
-              setError(step2Key, { type: 'server', message: firstMessage });
             }
           }
         }
@@ -1595,43 +1576,6 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                       {errors.treatmentTimeline && (
                         <p className="mt-1 text-xs text-red-600 font-medium">
                           {errors.treatmentTimeline.message}
-                        </p>
-                      )}
-                    </div>
-
-                    {/* Preferred Hospital or City */}
-                    <div>
-                      <label
-                        htmlFor={`${titleId}-preferredCity`}
-                        className="block text-xs font-bold text-gray-800 mb-1.5"
-                      >
-                        Do you have any preferred hospital or city?
-                      </label>
-                      <input
-                        id={`${titleId}-preferredCity`}
-                        type="text"
-                        maxLength={VALIDATION_LIMITS.SHORT_TEXT_MAX}
-                        placeholder="Enter preferred hospital or city"
-                        aria-invalid={!!errors.preferredHospitalOrCity}
-                        aria-describedby={
-                          errors.preferredHospitalOrCity
-                            ? `${titleId}-preferredCity-error`
-                            : undefined
-                        }
-                        {...register('preferredHospitalOrCity')}
-                        className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 ${
-                          errors.preferredHospitalOrCity
-                            ? 'border-red-500 focus:ring-2 focus:ring-red-200'
-                            : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
-                        }`}
-                      />
-                      {errors.preferredHospitalOrCity && (
-                        <p
-                          id={`${titleId}-preferredCity-error`}
-                          role="alert"
-                          className="mt-1 text-xs text-red-600 font-medium"
-                        >
-                          {errors.preferredHospitalOrCity.message}
                         </p>
                       )}
                     </div>
