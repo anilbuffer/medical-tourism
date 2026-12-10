@@ -1,13 +1,5 @@
 import { z } from 'zod';
 import {
-  parsePhoneNumberFromString,
-  getExampleNumber,
-  getCountryCallingCode,
-  isSupportedCountry,
-  type CountryCode,
-} from 'libphonenumber-js';
-import examples from 'libphonenumber-js/mobile/examples';
-import {
   parse,
   format,
   isValid,
@@ -25,6 +17,8 @@ export const VALIDATION_LIMITS = {
   NAME_MIN: 2,
   NAME_MAX: 100,
   EMAIL_MAX: 254,
+  PHONE_DIGITS_MIN: 7,
+  PHONE_DIGITS_MAX: 15,
   PHONE_INPUT_MAX: 25,
   SHORT_TEXT_MIN: 2,
   SHORT_TEXT_MAX: 150,
@@ -38,22 +32,36 @@ export const DOB_DISPLAY_FORMAT = 'MM-dd-yyyy';
 export const DOB_DB_FORMAT = 'yyyy-MM-dd';
 
 /* ------------------------------------------------------------------ */
-/* Country & International Phone Validation (libphonenumber-js)       */
+/* Country & Simple Zod Phone Validation (7-15 Digits)                */
 /* ------------------------------------------------------------------ */
 
-const COUNTRY_NAME_TO_CODE = new Map<string, CountryCode>(
-  COUNTRIES.filter((c) => c.code !== 'OT' && isSupportedCountry(c.code)).map(
-    (c) => [c.name.toLowerCase(), c.code as CountryCode]
+const COUNTRY_PHONE_META: Record<
+  string,
+  { callingCode: string; example: string }
+> = {
+  SA: { callingCode: '966', example: '+966 51 234 5678' },
+  BD: { callingCode: '880', example: '+880 1812 345678' },
+  GB: { callingCode: '44', example: '+44 7400 123456' },
+  AU: { callingCode: '61', example: '+61 412 345 678' },
+  US: { callingCode: '1', example: '+1 201 555 0123' },
+  CA: { callingCode: '1', example: '+1 506 234 5678' },
+  IQ: { callingCode: '964', example: '+964 791 234 5678' },
+  EG: { callingCode: '20', example: '+20 100 123 4567' },
+};
+
+const COUNTRY_NAME_TO_CODE = new Map<string, string>(
+  COUNTRIES.filter((c) => c.code !== 'OT' && c.code in COUNTRY_PHONE_META).map(
+    (c) => [c.name.toLowerCase(), c.code]
   )
 );
 
 /**
  * Resolves a country name (e.g. "Saudi Arabia", "UK") or ISO-2 code
- * to a libphonenumber-js CountryCode. Returns undefined for "Select" or "Other".
+ * to a country code key. Returns undefined for "Select" or "Other".
  */
 export function resolveCountryCode(
   countryNameOrCode?: string
-): CountryCode | undefined {
+): string | undefined {
   if (!countryNameOrCode) return undefined;
   const trimmed = countryNameOrCode.trim();
   if (!trimmed || trimmed === 'Select' || trimmed === 'Other') {
@@ -61,7 +69,7 @@ export function resolveCountryCode(
   }
 
   const upper = trimmed.toUpperCase();
-  if (upper.length === 2 && isSupportedCountry(upper)) {
+  if (upper.length === 2 && upper in COUNTRY_PHONE_META) {
     return upper;
   }
 
@@ -70,10 +78,13 @@ export function resolveCountryCode(
 
 /**
  * Sanitizes raw phone input while typing or pasting:
- * allows digits, spaces, hyphens, parentheses, and a single leading '+'
- * (preserving '+' even when preceded by whitespace on paste).
+ * allows digits, spaces, hyphens, parentheses, and a single leading '+',
+ * and enforces a strict cap of `maxDigits` (default 15) digits.
  */
-export function sanitizePhoneInput(value: string): string {
+export function sanitizePhoneInput(
+  value: string,
+  maxDigits: number = VALIDATION_LIMITS.PHONE_DIGITS_MAX
+): string {
   const cleaned = value.replace(/[^\d\s+\-()]/g, '');
   if (!cleaned) return '';
 
@@ -82,7 +93,22 @@ export function sanitizePhoneInput(value: string): string {
 
   const startsWithPlus = trimmedStart.startsWith('+');
   const withoutPlus = trimmedStart.replace(/\+/g, '');
-  return startsWithPlus ? `+${withoutPlus}` : withoutPlus;
+  const bodySource = startsWithPlus ? withoutPlus.trimStart() : withoutPlus;
+
+  let digitCount = 0;
+  let result = startsWithPlus ? '+' : '';
+
+  for (const ch of bodySource) {
+    if (/\d/.test(ch)) {
+      if (digitCount >= maxDigits) break;
+      digitCount += 1;
+      result += ch;
+    } else if (digitCount < maxDigits) {
+      result += ch;
+    }
+  }
+
+  return result;
 }
 
 function hasBalancedParentheses(value: string): boolean {
@@ -96,19 +122,6 @@ function hasBalancedParentheses(value: string): boolean {
     }
   }
   return depth === 0;
-}
-
-function isDummyPhoneDigits(digits: string): boolean {
-  if (!digits) return true;
-  // All identical digits (e.g. 0000000, 11111111)
-  if (/^(\d)\1+$/.test(digits)) return true;
-  // Prefix followed by 6+ identical trailing digits (e.g. 0500000000, 07000000000)
-  if (/^\d{1,3}(\d)\1{5,}$/.test(digits)) return true;
-  // Obvious ascending/descending sequences of 7+ digits (e.g. 12345678, 0123456789, 987654321)
-  if ('01234567890123456789'.includes(digits) || '98765432109876543210'.includes(digits)) {
-    return true;
-  }
-  return false;
 }
 
 export interface PhoneValidationResult {
@@ -128,7 +141,8 @@ export function getCountryCallingCodeHint(
 ): string | null {
   const countryCode = resolveCountryCode(countryNameOrCode);
   if (!countryCode) return null;
-  return `+${getCountryCallingCode(countryCode)}`;
+  const meta = COUNTRY_PHONE_META[countryCode];
+  return meta ? `+${meta.callingCode}` : null;
 }
 
 /**
@@ -139,119 +153,120 @@ export function getPhoneExample(countryNameOrCode?: string): string {
   const countryCode = resolveCountryCode(countryNameOrCode);
   if (!countryCode) return DEFAULT_PHONE_EXAMPLE;
 
-  const example = getExampleNumber(countryCode, examples);
-  return example ? example.formatInternational() : DEFAULT_PHONE_EXAMPLE;
+  return COUNTRY_PHONE_META[countryCode]?.example ?? DEFAULT_PHONE_EXAMPLE;
 }
 
 /**
- * Strict international phone validation (always requires leading "+<countryCode>"):
- * 1. Generic mode (no specific country selected, e.g. "Select" or "Other"):
- *    - Must start with "+" and pass libphonenumber-js international validation.
- * 2. Country-specific mode (a country is selected, e.g. "Saudi Arabia", "UK"):
- *    - Must start with "+" and match the selected country's numbering plan.
- *    - Rejects numbers missing "+" (e.g. "966512345678" or local "0512345678")
- *      and numbers belonging to a different country.
+ * Zod schema for validating a custom international calling code (e.g. "+91", "+971").
+ */
+export const customCountryCodeSchema = z
+  .string()
+  .trim()
+  .refine((val) => val.length > 0 && val !== '+', {
+    message: 'Please enter a country code (e.g. +91)',
+  })
+  .refine((val) => /^\+[1-9]\d{0,2}$/.test(val), {
+    message: 'Please enter a valid country code (e.g. +91, +971)',
+  });
+
+/**
+ * Zod schema for simple phone number validation (7 to 15 digits, allows mock numbers).
+ */
+export function phoneNumberSchema(example = DEFAULT_PHONE_EXAMPLE) {
+  return z
+    .string()
+    .trim()
+    .min(1, `Please enter your phone number (e.g. ${example})`)
+    .refine(
+      (val) => /^\+?[\d\s\-()]+$/.test(val) && hasBalancedParentheses(val),
+      `Please enter a valid phone number format (e.g. ${example})`
+    )
+    .refine(
+      (val) => {
+        const digits = val.replace(/\D/g, '');
+        return (
+          digits.length >= VALIDATION_LIMITS.PHONE_DIGITS_MIN &&
+          digits.length <= VALIDATION_LIMITS.PHONE_DIGITS_MAX
+        );
+      },
+      `Please enter a valid phone number (${VALIDATION_LIMITS.PHONE_DIGITS_MIN} to ${VALIDATION_LIMITS.PHONE_DIGITS_MAX} digits, e.g. ${example})`
+    );
+}
+
+/**
+ * Simple Zod-based phone validation (7 to 15 digits, allows mock numbers).
+ * If the user enters a leading '+', verifies it matches the selected/custom calling code.
  */
 export function validatePhoneNumber(
   value: string,
-  countryNameOrCode?: string
+  countryNameOrCode?: string,
+  customCountryCode?: string
 ): PhoneValidationResult {
   const trimmed = value.trim();
   const countryCode = resolveCountryCode(countryNameOrCode);
-  const example = getPhoneExample(countryNameOrCode);
-  const callingCode = countryCode ? getCountryCallingCode(countryCode) : null;
+  const callingCode = countryCode
+    ? COUNTRY_PHONE_META[countryCode]?.callingCode ?? null
+    : customCountryCode?.trim().replace(/\D/g, '') || null;
+  const fullExample = getPhoneExample(countryNameOrCode);
+  const nationalExample = countryCode
+    ? fullExample.replace(/^\+\d+\s*/, '')
+    : '9876543210';
 
-  if (!trimmed) {
+  const parsed = phoneNumberSchema(nationalExample).safeParse(trimmed);
+  if (!parsed.success) {
     return {
       valid: false,
-      error: callingCode
-        ? `Please enter your ${countryNameOrCode} phone number starting with +${callingCode} (e.g. ${example})`
-        : `Please enter your phone number with + country code (e.g. ${example})`,
-    };
-  }
-
-  if (!trimmed.startsWith('+')) {
-    return {
-      valid: false,
-      error: callingCode
-        ? `Phone number must start with +${callingCode} (e.g. ${example})`
-        : `Phone number must start with a + country code (e.g. ${example})`,
-    };
-  }
-
-  if (!/^\+[\d\s\-()]+$/.test(trimmed) || !hasBalancedParentheses(trimmed)) {
-    return {
-      valid: false,
-      error: `Please enter a valid phone number format (e.g. ${example})`,
+      error:
+        parsed.error.issues[0]?.message ||
+        `Please enter a valid phone number (${VALIDATION_LIMITS.PHONE_DIGITS_MIN} to ${VALIDATION_LIMITS.PHONE_DIGITS_MAX} digits)`,
     };
   }
 
   const digits = trimmed.replace(/\D/g, '');
-  if (digits.length < 7 || digits.length > 15) {
-    return {
-      valid: false,
-      error: `Please enter a valid phone number (7 to 15 digits, e.g. ${example})`,
-    };
-  }
 
-  if (isDummyPhoneDigits(digits)) {
-    return {
-      valid: false,
-      error: `Please enter a real phone number (e.g. ${example})`,
-    };
-  }
-
-  const parsed = parsePhoneNumberFromString(trimmed);
-  if (!parsed || !parsed.isValid()) {
-    return {
-      valid: false,
-      error: countryCode
-        ? `Please enter a valid ${countryNameOrCode} phone number (e.g. ${example})`
-        : `Please enter a valid international phone number (e.g. ${example})`,
-    };
-  }
-
-  if (countryCode) {
-    const matchesSelectedCountry =
-      parsed.country === countryCode ||
-      parsed.getPossibleCountries().includes(countryCode);
-
-    if (!matchesSelectedCountry) {
+  if (trimmed.startsWith('+') && callingCode) {
+    if (!digits.startsWith(callingCode)) {
       return {
         valid: false,
-        error: `Phone number must start with +${callingCode} for ${countryNameOrCode} (e.g. ${example})`,
+        error: countryCode
+          ? `Phone number must start with +${callingCode} for ${countryNameOrCode} (e.g. ${fullExample})`
+          : `Phone number must match country code +${callingCode}`,
       };
     }
   }
 
-  if (isDummyPhoneDigits(parsed.nationalNumber)) {
-    return {
-      valid: false,
-      error: `Please enter a real phone number (e.g. ${example})`,
-    };
-  }
+  const e164 = trimmed.startsWith('+')
+    ? `+${digits}`
+    : callingCode
+      ? `+${callingCode}${digits}`
+      : digits;
 
   return {
     valid: true,
-    e164: parsed.number,
+    e164,
   };
 }
 
 /**
- * Formats a valid phone number to E.164 (e.g. "+966501234567").
- * Falls back to stripped digits with optional leading '+' if unparseable.
+ * Formats a phone number to "+<countryCode><digits>" for submission.
  */
 export function normalizePhoneToE164(
   value: string,
-  countryNameOrCode?: string
+  countryNameOrCode?: string,
+  customCountryCode?: string
 ): string {
-  const result = validatePhoneNumber(value, countryNameOrCode);
+  const result = validatePhoneNumber(value, countryNameOrCode, customCountryCode);
   if (result.e164) return result.e164;
 
   const trimmed = value.trim();
   const hasPlus = trimmed.startsWith('+');
   const digits = trimmed.replace(/\D/g, '');
-  return hasPlus ? `+${digits}` : digits;
+  if (hasPlus) return `+${digits}`;
+
+  const callingCode =
+    getCountryCallingCodeHint(countryNameOrCode) ??
+    (customCountryCode?.trim() || '');
+  return callingCode ? `${callingCode}${digits}` : digits;
 }
 
 /* ------------------------------------------------------------------ */

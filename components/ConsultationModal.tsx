@@ -24,12 +24,8 @@ import {
   type ApiErrorResponse,
 } from '@/services/leads';
 import {
-  parsePhoneNumberFromString,
-  getCountryCallingCode,
-  getCountries,
-} from 'libphonenumber-js';
-import {
   VALIDATION_LIMITS,
+  customCountryCodeSchema,
   getCountryCallingCodeHint,
   getPhoneExample,
   resolveCountryCode,
@@ -46,10 +42,6 @@ import {
   validateConditionalOtherField,
 } from '@/lib/validation';
 import { DobPicker } from '@/components/ui/DobPicker';
-
-const VALID_CALLING_CODES = new Set(
-  getCountries().map((code) => getCountryCallingCode(code))
-);
 
 const PHONE_CODE_OPTIONS = COUNTRIES.filter((c) => c.code !== 'OT').map((c) => ({
   code: c.code,
@@ -68,16 +60,6 @@ function sanitizeCustomCountryCode(raw: string, previousValue = ''): string {
   if (!cleaned || (cleaned === '+' && previousValue.length > 1)) return '';
   const digits = cleaned.replace(/\D/g, '').slice(0, 3);
   return digits ? `+${digits}` : '+';
-}
-
-function getFullPhoneInput(phone: string, country: string, customCode?: string): string {
-  const trimmed = phone.trim();
-  if (!trimmed || trimmed.startsWith('+')) return trimmed;
-  const prefix =
-    country === 'Other'
-      ? customCode?.trim() ?? ''
-      : getCountryCallingCodeHint(country) ?? '';
-  return prefix ? `${prefix}${trimmed}` : trimmed;
 }
 
 /* ------------------------------------------------------------------ */
@@ -124,17 +106,17 @@ export const consultationSchema = z
     const isOtherCountry = data.country === 'Other';
     const isNoCountry = !data.country || data.country === 'Select';
     const customCode = data.phoneCustomCountryCode?.trim() ?? '';
-    const customDigits = customCode.replace(/\D/g, '');
-    const isCustomCodeValid =
-      /^\+\d{1,3}$/.test(customCode) && VALID_CALLING_CODES.has(customDigits);
+    const customCodeResult = isOtherCountry
+      ? customCountryCodeSchema.safeParse(customCode)
+      : null;
+    const isCustomCodeValid = customCodeResult ? customCodeResult.success : false;
 
-    if (isOtherCountry && !isCustomCodeValid) {
+    if (isOtherCountry && customCodeResult && !customCodeResult.success) {
       ctx.addIssue({
         code: z.ZodIssueCode.custom,
         message:
-          !customCode || customCode === '+'
-            ? 'Please enter a country code (e.g. +91)'
-            : 'Please enter a valid country code (e.g. +91, +971)',
+          customCodeResult.error.issues[0]?.message ||
+          'Please enter a valid country code (e.g. +91, +971)',
         path: ['phoneCustomCountryCode'],
       });
     }
@@ -171,27 +153,16 @@ export const consultationSchema = z
           path: ['phone'],
         });
       } else {
-        const fullPhone = getFullPhoneInput(
+        const phoneResult = validatePhoneNumber(
           trimmedPhone,
-          data.country,
-          data.phoneCustomCountryCode
+          targetCountry,
+          isOtherCountry ? customCode : undefined
         );
-        const phoneResult = validatePhoneNumber(fullPhone, targetCountry);
 
         if (!phoneResult.valid) {
           ctx.addIssue({
             code: z.ZodIssueCode.custom,
             message: phoneResult.error || 'Please enter a valid phone number',
-            path: ['phone'],
-          });
-        } else if (
-          isOtherCountry &&
-          trimmedPhone.startsWith('+') &&
-          parsePhoneNumberFromString(trimmedPhone)?.countryCallingCode !== customDigits
-        ) {
-          ctx.addIssue({
-            code: z.ZodIssueCode.custom,
-            message: `Phone number must match country code +${customDigits}`,
             path: ['phone'],
           });
         }
@@ -580,8 +551,9 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
     try {
       const formattedPhone = normalizePhoneToE164(
-        getFullPhoneInput(data.phone, data.country, data.phoneCustomCountryCode),
-        data.country === 'Other' || data.country === 'Select' ? undefined : data.country
+        data.phone,
+        data.country === 'Other' || data.country === 'Select' ? undefined : data.country,
+        data.country === 'Other' ? data.phoneCustomCountryCode : undefined
       );
       const dobForDb = formatDobForDb(data.patientDob);
 
