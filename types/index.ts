@@ -275,6 +275,12 @@ export interface TreatmentItem {
   priceTo?: number | null;
   priceMode?: 'starting' | 'range' | 'review';
   saving?: string | null;
+  countryPrices?: Array<{
+    market: string;
+    countryCode: string;
+    amount: number;
+    maxAmount?: number | null;
+  }>;
   addon?: boolean;
   img: string;
   summary: string;

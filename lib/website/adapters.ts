@@ -145,6 +145,7 @@ export function toTreatmentItem(treatment: PublicTreatment): TreatmentItem {
     timeline: treatment.timeline,
     included: main?.inclusions ?? [],
     excluded: main?.exclusions ?? [],
+    countryPrices: main?.countryPrices ?? [],
     doctors: treatment.doctors.map((doctor) => doctor.slug),
     guide: treatment.guideSlug,
     note: treatment.note,

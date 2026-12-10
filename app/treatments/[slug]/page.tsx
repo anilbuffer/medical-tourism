@@ -9,7 +9,10 @@ import { TreatmentSelectionSync } from '@/components/TreatmentSelectionSync';
 import { getWhatsAppUrl } from '@/constants/whatsapp';
 import { TreatmentsDoctorsCarousel } from '@/components/TreatmentsDoctorsCarousel';
 import { TreatmentDoctorsSection } from '@/components/TreatmentDoctorsSection';
-import { TreatmentPriceCountryNote } from '@/components/TreatmentPriceCountryNote';
+import {
+  TreatmentPriceCountryNote,
+  TreatmentSavingsBadge,
+} from '@/components/TreatmentPriceCountryNote';
 import {
   getDoctorCards,
   getHospitalCards,
@@ -452,11 +455,11 @@ export default async function TreatmentDetailPage({ params }: Props) {
                           ? `Up to $${treatment.priceTo.toLocaleString()}`
                           : 'USD'}
                       </span>
-                      {treatment.saving && (
-                        <span className="px-2 py-0.5 rounded-md bg-[#eef6f5] text-[#008329] font-bold">
-                          Save {treatment.saving}
-                        </span>
-                      )}
+                      <TreatmentSavingsBadge
+                        priceFrom={treatment.priceFrom}
+                        fallbackSaving={treatment.saving}
+                        countryPrices={treatment.countryPrices}
+                      />
                     </div>
                   </div>
                 ) : (
