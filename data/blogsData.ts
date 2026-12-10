@@ -1,24 +1,4 @@
-import type {
-  BlogSeo,
-  BlogInlineLink,
-  BlogContentBlock,
-  BlogSection,
-  BlogFaqItem,
-  BlogAuthorNote,
-  BlogReference,
-  BlogPost,
-} from '@/types';
-
-export type {
-  BlogSeo,
-  BlogInlineLink,
-  BlogContentBlock,
-  BlogSection,
-  BlogFaqItem,
-  BlogAuthorNote,
-  BlogReference,
-  BlogPost,
-};
+import type { BlogPost } from '@/types';
 
 export const BLOGS: BlogPost[] = [
   {

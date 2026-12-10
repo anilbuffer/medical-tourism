@@ -5,7 +5,7 @@
 import type { NavLink, NavItem, NavGroup } from '@/types';
 export type { NavLink, NavItem, NavGroup };
 
-export const LOGIN_URL =
+const LOGIN_URL =
   process.env.NEXT_PUBLIC_LOGIN_URL ||
   'https://medical-tourism-7tbv.onrender.com/login';
 

@@ -1,5 +1,4 @@
-import type { GuideSection, PatientGuide, GuideItem } from '@/types';
-export type { GuideSection, PatientGuide, GuideItem };
+import type { PatientGuide, GuideItem } from '@/types';
 
 export const GUIDES: GuideItem[] = [
   {
@@ -131,5 +130,3 @@ export const PATIENT_GUIDES: PatientGuide[] = [
     image: '/images/guides/health-checkup-trip-india.jpeg',
   },
 ];
-
-export const PATIENT_GUIDES_DATA = PATIENT_GUIDES;
