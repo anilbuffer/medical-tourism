@@ -78,8 +78,7 @@ export const consultationSchema = z
     // The specialty: its id from the catalog, or a fixed option's name
     // when the catalog is not there.
     treatmentCategory: requiredSelectSchema('Please select a specialty'),
-    // A package of that specialty. Required when the specialty has any
-    // (checked on Continue, where the catalog is known).
+    // A package of that specialty. Optional: '' (the default) means none.
     packageKey: z.string().optional(),
     referralSourceKey: requiredSelectSchema(
       'Please tell us where you heard about Your Medicare Trip'
@@ -377,8 +376,6 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
     setValue,
     setError,
     clearErrors,
-    setFocus,
-    getValues,
     reset,
     watch,
     formState: { errors, touchedFields },
@@ -530,15 +527,6 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
       ],
       { shouldFocus: true }
     );
-
-    // The package is required whenever the chosen specialty has packages
-    // to choose from (the schema cannot see the catalog, so it is here).
-    const packageMissing = specialtyPackages.length > 0 && !getValues('packageKey');
-    if (packageMissing) {
-      setError('packageKey', { type: 'required', message: 'Please select a package' });
-      if (valid) setFocus('packageKey');
-      return;
-    }
 
     if (valid) {
       setStep(2);
@@ -1123,8 +1111,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                           htmlFor={`${titleId}-package`}
                           className="block text-xs font-bold text-gray-800 mb-1.5"
                         >
-                          Package{' '}
-                          {specialtyPackages.length > 0 && <span className="text-red-500">*</span>}
+                          Package <span className="font-normal text-gray-500">(optional)</span>
                         </label>
                         <select
                           id={`${titleId}-package`}
@@ -1144,13 +1131,13 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                               : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
                           }`}
                         >
-                          {/* A placeholder, not a choice: the package is required. */}
-                          <option value="" disabled>
+                          {/* The default: no package. A real choice, so it can be picked back. */}
+                          <option value="">
                             {chosenSpecialty === 'Select'
                               ? 'Select a specialty first'
                               : specialtyPackages.length === 0
                                 ? 'No packages for this specialty'
-                                : 'Select a package'}
+                                : 'Optional'}
                           </option>
                           {specialtyPackages.map((pkg) => (
                             <option key={pkg.id} value={pkg.id}>
