@@ -37,16 +37,16 @@ export const DOB_DB_FORMAT = 'yyyy-MM-dd';
 
 const COUNTRY_PHONE_META: Record<
   string,
-  { callingCode: string; example: string }
+  { callingCode: string; example: string; mobileDigits: number }
 > = {
-  SA: { callingCode: '966', example: '+966 51 234 5678' },
-  BD: { callingCode: '880', example: '+880 1812 345678' },
-  GB: { callingCode: '44', example: '+44 7400 123456' },
-  AU: { callingCode: '61', example: '+61 412 345 678' },
-  US: { callingCode: '1', example: '+1 201 555 0123' },
-  CA: { callingCode: '1', example: '+1 506 234 5678' },
-  IQ: { callingCode: '964', example: '+964 791 234 5678' },
-  EG: { callingCode: '20', example: '+20 100 123 4567' },
+  SA: { callingCode: '966', example: '+966 51 234 5678', mobileDigits: 9 },
+  BD: { callingCode: '880', example: '+880 1812 345678', mobileDigits: 10 },
+  GB: { callingCode: '44', example: '+44 7400 123456', mobileDigits: 10 },
+  AU: { callingCode: '61', example: '+61 412 345 678', mobileDigits: 9 },
+  US: { callingCode: '1', example: '+1 201 555 0123', mobileDigits: 10 },
+  CA: { callingCode: '1', example: '+1 506 234 5678', mobileDigits: 10 },
+  IQ: { callingCode: '964', example: '+964 791 234 5678', mobileDigits: 10 },
+  EG: { callingCode: '20', example: '+20 100 123 4567', mobileDigits: 10 },
 };
 
 const COUNTRY_NAME_TO_CODE = new Map<string, string>(
@@ -231,6 +231,21 @@ export function validatePhoneNumber(
         error: countryCode
           ? `Phone number must start with +${callingCode} for ${countryNameOrCode} (e.g. ${fullExample})`
           : `Phone number must match country code +${callingCode}`,
+      };
+    }
+  }
+
+  if (countryCode) {
+    const expectedMobileDigits = COUNTRY_PHONE_META[countryCode].mobileDigits;
+    const nationalDigits =
+      trimmed.startsWith('+') && callingCode
+        ? digits.slice(callingCode.length)
+        : digits;
+
+    if (nationalDigits.length !== expectedMobileDigits) {
+      return {
+        valid: false,
+        error: `Please enter a valid ${countryNameOrCode} mobile number (${expectedMobileDigits} digits)`,
       };
     }
   }
