@@ -27,6 +27,7 @@ import {
   VALIDATION_LIMITS,
   customCountryCodeSchema,
   getCountryCallingCodeHint,
+  getPhoneDigitsLimit,
   getPhoneExample,
   resolveCountryCode,
   sanitizePhoneInput,
@@ -406,6 +407,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   const specialtyPackages = catalog.packages.filter((p) => p.specialtyId === chosenSpecialty);
   const selectedCountryValue = watch('country');
   const derivedPhoneCode = mapCountryToPhoneCode(selectedCountryValue);
+  const phoneDigitLimit = getPhoneDigitsLimit(selectedCountryValue);
   const phoneCustomCountryCodeValue = watch('phoneCustomCountryCode') ?? '';
   const phoneValue = watch('phone') ?? '';
   const tellUsMoreValue = watch('tellUsMore') ?? '';
@@ -922,10 +924,18 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                                   const input = e.target;
                                   const raw = input.value;
                                   const cursorPos = input.selectionStart ?? raw.length;
-                                  const sanitized = sanitizePhoneInput(raw);
+                                  const plusPrefixDigits = raw.trimStart().startsWith('+')
+                                    ? (getCountryCallingCodeHint(selectedCountryValue)
+                                        ?.replace(/\D/g, '').length ?? 0)
+                                    : 0;
+                                  const maxDigits = phoneDigitLimit + plusPrefixDigits;
+                                  const sanitized = sanitizePhoneInput(raw, maxDigits);
                                   field.onChange(sanitized);
                                   if (sanitized !== raw) {
-                                    const nextCursor = sanitizePhoneInput(raw.slice(0, cursorPos)).length;
+                                    const cursorPrefix = raw.slice(0, cursorPos);
+                                    const cursorMaxDigits = phoneDigitLimit +
+                                      (cursorPrefix.trimStart().startsWith('+') ? plusPrefixDigits : 0);
+                                    const nextCursor = sanitizePhoneInput(cursorPrefix, cursorMaxDigits).length;
                                     requestAnimationFrame(() => {
                                       if (document.activeElement === input) {
                                         input.setSelectionRange(nextCursor, nextCursor);

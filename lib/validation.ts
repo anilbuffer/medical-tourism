@@ -156,6 +156,14 @@ export function getPhoneExample(countryNameOrCode?: string): string {
   return COUNTRY_PHONE_META[countryCode]?.example ?? DEFAULT_PHONE_EXAMPLE;
 }
 
+/** Returns the national phone number digit limit for a known country. */
+export function getPhoneDigitsLimit(countryNameOrCode?: string): number {
+  const countryCode = resolveCountryCode(countryNameOrCode);
+  return countryCode
+    ? COUNTRY_PHONE_META[countryCode]?.mobileDigits ?? VALIDATION_LIMITS.PHONE_DIGITS_MAX
+    : VALIDATION_LIMITS.PHONE_DIGITS_MAX;
+}
+
 /**
  * Zod schema for validating a custom international calling code (e.g. "+91", "+971").
  */
