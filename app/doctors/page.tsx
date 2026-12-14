@@ -5,6 +5,7 @@ import { DoctorsGrid } from './DoctorsGrid';
 import { getDoctorCards, getHospitalCards, getSpecialties } from '@/lib/website/data';
 import { VideoConsultationCard } from '@/components/VideoConsultationCard';
 import { WhatsAppCard } from '@/components/WhatsAppCard';
+import { FOUNDING_CLINICAL_PARTNER } from '@/data/doctorsData';
 import { 
   ArrowRight, 
   Stethoscope, 
@@ -93,14 +94,14 @@ export default async function DoctorListingPage() {
               </h2>
 
               <p className="text-[16px] text-medium leading-[28px] font-normal mb-8 max-w-xl">
-                Every case is reviewed by our founding clinical partner, Dr. Jaswant Singh, before a plan is sent. You&apos;ll speak to your treating specialist on video before you commit, and a senior doctor is on call throughout your stay.
+                Every case is reviewed by our {FOUNDING_CLINICAL_PARTNER.title}, {FOUNDING_CLINICAL_PARTNER.name}, before a plan is sent. You&apos;ll speak to your treating specialist on video before you commit, and a senior doctor is on call throughout your stay.
               </p>
 
               <Link
-                href="/doctors/dr-jaswant-singh"
+                href={FOUNDING_CLINICAL_PARTNER.profileHref}
                 className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-bold text-sm bg-[#0b383e] text-white hover:bg-[#0e484f] transition-all shadow-md group"
               >
-                <span>Meet Dr. Jaswant Singh</span>
+                <span>Meet {FOUNDING_CLINICAL_PARTNER.name}</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </Link>
             </div>
@@ -109,16 +110,16 @@ export default async function DoctorListingPage() {
             <div className="lg:col-span-5 flex justify-center lg:justify-end">
               <div className="relative w-full max-w-[380px] aspect-[4/4.4] rounded-[24px] overflow-hidden shadow-xl border border-gray-100 bg-gray-50">
                 <Image
-                  src="/images/doctors/dr-jaswant-singh.jpg"
-                  alt="Dr. Jaswant Singh"
+                  src={FOUNDING_CLINICAL_PARTNER.imageSrc}
+                  alt={FOUNDING_CLINICAL_PARTNER.imageAlt}
                   fill
                   sizes="(max-width: 1024px) 100vw, 380px"
                   className="object-cover object-top"
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
                 <div className="absolute bottom-4 left-4 right-4 text-white">
-                  <strong className="block text-lg font-bold">Dr. Jaswant Singh</strong>
-                  <span className="text-xs text-white/80 font-medium">Founding Clinical Partner</span>
+                  <strong className="block text-lg font-bold">{FOUNDING_CLINICAL_PARTNER.name}</strong>
+                  <span className="text-xs text-white/80 font-medium">{FOUNDING_CLINICAL_PARTNER.title}</span>
                 </div>
               </div>
             </div>

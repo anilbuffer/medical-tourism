@@ -2,6 +2,7 @@ import { PageHero } from '@/components/PageHero';
 import { OpenConsultationButton } from '@/components/OpenConsultationButton';
 import { VideoConsultationCard } from '@/components/VideoConsultationCard';
 import { WhatsAppCard } from '@/components/WhatsAppCard';
+import { FOUNDING_CLINICAL_PARTNER } from '@/data/doctorsData';
 import { 
   Sparkles, 
   Check, 
@@ -201,14 +202,14 @@ export default function AboutUsPage() {
               <div className="lg:col-span-5 flex justify-center order-2 lg:order-1">
                 <div className="relative w-full max-w-[380px] rounded-2xl overflow-hidden shadow-lg border border-gray-100 aspect-[4/5] bg-gray-100">
                   <img
-                    src="/images/doctors/dr-jaswant-singh.jpg"
-                    alt="Dr. Jaswant Singh - Founding Clinical Partner"
+                    src={FOUNDING_CLINICAL_PARTNER.imageSrc}
+                    alt={FOUNDING_CLINICAL_PARTNER.imageAlt}
                     className="w-full h-full object-cover object-top"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex flex-col justify-end p-5 text-white">
-                    <div className="font-bold text-lg leading-tight">Dr. Jaswant Singh</div>
+                    <div className="font-bold text-lg leading-tight">{FOUNDING_CLINICAL_PARTNER.name}</div>
                     <div className="text-xs text-white/80 font-medium mt-1">
-                      MBBS, MS · Gold Medallist & State Awardee
+                      {FOUNDING_CLINICAL_PARTNER.credentials} · {FOUNDING_CLINICAL_PARTNER.honors}
                     </div>
                   </div>
                 </div>
@@ -225,7 +226,7 @@ export default function AboutUsPage() {
                   className="text-[28px] sm:text-[38px] font-bold tracking-tight text-balance leading-[1.15] mb-4"
                   style={{ color: 'var(--color-primary)' }}
                 >
-                  Dr. Jaswant Singh,{' '}
+                  {FOUNDING_CLINICAL_PARTNER.name},{' '}
                   <span
                     className="px-2.5 py-0.5 rounded-xl inline-block font-semibold"
                     style={{
@@ -234,22 +235,22 @@ export default function AboutUsPage() {
                       color: 'var(--color-primary)',
                     }}
                   >
-                    founding clinical partner
+                    {FOUNDING_CLINICAL_PARTNER.title}
                   </span>
                 </h2>
 
                 <p className="text-base sm:text-lg leading-relaxed text-medium font-normal mb-6">
-                  MBBS, MS (General Surgery). A consultant general and laparoscopic surgeon with more than 25 years of practice, over 5,000 patients operated on, a gold medallist and a State Awardee of the Government of Punjab.
+                  {FOUNDING_CLINICAL_PARTNER.credentials} (General Surgery). A consultant general and laparoscopic surgeon with more than 25 years of practice, over 5,000 patients operated on, a gold medallist and a State Awardee of the Government of Punjab.
                 </p>
 
                 {/* Badges Grid */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 w-full mb-8">
                   <div className="p-3.5 rounded-xl bg-[#f8fafa] border border-[#e1e6e5]">
-                    <div className="text-lg font-black text-high">25+ Years</div>
+                    <div className="text-lg font-black text-high">{FOUNDING_CLINICAL_PARTNER.yearsExperience}</div>
                     <div className="text-xs text-low mt-0.5 font-medium">Surgical Practice</div>
                   </div>
                   <div className="p-3.5 rounded-xl bg-[#f8fafa] border border-[#e1e6e5]">
-                    <div className="text-lg font-black text-high">5,000+</div>
+                    <div className="text-lg font-black text-high">{FOUNDING_CLINICAL_PARTNER.surgeriesCompleted}</div>
                     <div className="text-xs text-low mt-0.5 font-medium">Surgeries Completed</div>
                   </div>
                   <div className="p-3.5 rounded-xl bg-[#f8fafa] border border-[#e1e6e5] col-span-2 sm:col-span-1">

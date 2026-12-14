@@ -4,3 +4,17 @@ export const DOCTORS_SECTION = {
   subtitle:
     'Experienced surgeons and clinical specialists guiding every step of your medical journey across our partner hospitals and clinics.',
 };
+
+/** Centralized profile details for the Founding Clinical Partner referenced across marketing pages. */
+export const FOUNDING_CLINICAL_PARTNER = {
+  slug: 'dr-jaswant-singh',
+  name: 'Dr. Jaswant Singh',
+  title: 'Founding Clinical Partner',
+  credentials: 'MBBS, MS',
+  honors: 'Gold Medallist & State Awardee',
+  imageSrc: '/images/doctors/dr-jaswant-singh.jpg',
+  imageAlt: 'Dr. Jaswant Singh - Founding Clinical Partner',
+  profileHref: '/doctors/dr-jaswant-singh',
+  yearsExperience: '25+ Years',
+  surgeriesCompleted: '5,000+',
+} as const;

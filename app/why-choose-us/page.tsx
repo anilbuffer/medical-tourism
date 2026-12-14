@@ -2,6 +2,7 @@ import { PageHero } from '@/components/PageHero';
 import { OpenConsultationButton } from '@/components/OpenConsultationButton';
 import { VideoConsultationCard } from '@/components/VideoConsultationCard';
 import { WhatsAppCard } from '@/components/WhatsAppCard';
+import { FOUNDING_CLINICAL_PARTNER } from '@/data/doctorsData';
 import { 
   Stethoscope, 
   HeartHandshake, 
@@ -250,7 +251,7 @@ export default function WhyChooseUsPage() {
               <div className="lg:col-span-7 flex flex-col items-start">
                 <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#eef6f5] text-[#0b383e] mb-4">
                   <UserCheck className="w-3.5 h-3.5 text-[#095458]" />
-                  Founding Clinical Partner
+                  {FOUNDING_CLINICAL_PARTNER.title}
                 </span>
 
                 <h2
@@ -271,17 +272,17 @@ export default function WhyChooseUsPage() {
                 </h2>
 
                 <p className="text-base sm:text-lg leading-relaxed text-medium font-normal mb-6">
-                  Dr. Jaswant Singh has more than 25 years of surgical practice in Punjab and has operated on over 5,000 patients. He reviews how every case is planned to ensure safe, ethical, and world-class care delivery.
+                  {FOUNDING_CLINICAL_PARTNER.name} has more than 25 years of surgical practice in Punjab and has operated on over 5,000 patients. He reviews how every case is planned to ensure safe, ethical, and world-class care delivery.
                 </p>
 
                 {/* Badges */}
                 <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 w-full mb-8">
                   <div className="p-3.5 rounded-xl bg-[#f8fafa] border border-[#e1e6e5]">
-                    <div className="text-lg font-black text-high">25+ Years</div>
+                    <div className="text-lg font-black text-high">{FOUNDING_CLINICAL_PARTNER.yearsExperience}</div>
                     <div className="text-xs text-low mt-0.5 font-medium">Surgical Practice</div>
                   </div>
                   <div className="p-3.5 rounded-xl bg-[#f8fafa] border border-[#e1e6e5]">
-                    <div className="text-lg font-black text-high">5,000+</div>
+                    <div className="text-lg font-black text-high">{FOUNDING_CLINICAL_PARTNER.surgeriesCompleted}</div>
                     <div className="text-xs text-low mt-0.5 font-medium">Surgeries Completed</div>
                   </div>
                   <div className="p-3.5 rounded-xl bg-[#f8fafa] border border-[#e1e6e5] col-span-2 sm:col-span-1">
@@ -303,14 +304,14 @@ export default function WhyChooseUsPage() {
               <div className="lg:col-span-5 flex justify-center">
                 <div className="relative w-full max-w-[380px] rounded-2xl overflow-hidden shadow-lg border border-gray-100 aspect-[4/5] bg-gray-100">
                   <img
-                    src="/images/doctors/dr-jaswant-singh.jpg"
-                    alt="Dr. Jaswant Singh - Founding Clinical Partner"
+                    src={FOUNDING_CLINICAL_PARTNER.imageSrc}
+                    alt={FOUNDING_CLINICAL_PARTNER.imageAlt}
                     className="w-full h-full object-cover object-top"
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex flex-col justify-end p-5 text-white">
-                    <div className="font-bold text-lg leading-tight">Dr. Jaswant Singh</div>
+                    <div className="font-bold text-lg leading-tight">{FOUNDING_CLINICAL_PARTNER.name}</div>
                     <div className="text-xs text-white/80 font-medium mt-1">
-                      MBBS, MS · Senior Surgeon & Clinical Director
+                      {FOUNDING_CLINICAL_PARTNER.credentials} · {FOUNDING_CLINICAL_PARTNER.title}
                     </div>
                   </div>
                 </div>
