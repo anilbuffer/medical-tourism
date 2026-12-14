@@ -7,6 +7,7 @@ import type { SpecialtyItem, TreatmentCostData, TreatmentItem } from '@/types';
 import { useCountry } from '@/components/providers/AppProviders';
 import { CountryFlag } from '@/components/CountryFlag';
 import { COMPARISON_COUNTRIES } from '@/data/countriesData';
+import { resolveCostComparison, resolveTargetMarket } from '@/lib/website/pricing';
 
 const CARD_THEMES = [
   {
@@ -46,21 +47,14 @@ export const TreatmentsFilterGrid: React.FC<TreatmentsFilterGridProps> = ({
       ? treatments
       : treatments.filter((t) => t.spec === activeFilter);
 
-  const isOtherSelected =
-    selectedCountry?.code === 'OT' ||
-    selectedCountry?.code === 'OTHER' ||
-    selectedCountry?.market?.toLowerCase() === 'other' ||
-    selectedCountry?.name?.toLowerCase() === 'other';
-
-  const activeCompMarket = isOtherSelected
-    ? otherComparisonCountry || 'Saudi Arabia'
-    : selectedCountry?.market || selectedCountry?.name || 'Saudi Arabia';
+  const { isOtherSelected, targetMarket: activeCompMarket } = resolveTargetMarket(
+    selectedCountry,
+    otherComparisonCountry,
+  );
 
   const activeCompCountryObj = COMPARISON_COUNTRIES.find(
     (c) => c.market.toLowerCase() === activeCompMarket.toLowerCase()
   );
-
-  const targetMarket = activeCompMarket;
 
   return (
     <div>
@@ -161,27 +155,19 @@ export const TreatmentsFilterGrid: React.FC<TreatmentsFilterGridProps> = ({
           const theme = CARD_THEMES[index % CARD_THEMES.length];
           const costData = costs[t.slug];
           const locPrices = costData?.locationPrices;
-          
-          // No India row means the price is given after review: never stand
-          // another country's price in for it.
-          const indiaPrice = locPrices?.find((p) => p.isPrimary || p.market === 'India');
-          
-          const explicitMatch = locPrices?.find((p) => 
-            p.market.toLowerCase() === targetMarket.toLowerCase() ||
-            (!isOtherSelected && selectedCountry?.code && p.flagCode.toLowerCase() === selectedCountry.code.toLowerCase()) ||
-            (p.market.toLowerCase() === 'uae' && (targetMarket.toLowerCase().includes('uae') || targetMarket.toLowerCase().includes('emirates')))
-          );
-          
-          const comparisonPrice = explicitMatch || locPrices?.find((p) => !p.isPrimary && p.market !== 'India') || locPrices?.[1];
-          const compMarketName = comparisonPrice?.market || targetMarket;
-          const compCountryObj = COMPARISON_COUNTRIES.find(c => c.market.toLowerCase() === compMarketName.toLowerCase());
-          const compFlagCode = compCountryObj?.code || comparisonPrice?.flagCode || (!isOtherSelected ? selectedCountry?.code : undefined);
-          const compMinAmount = comparisonPrice?.amount || 0;
+          const {
+            indiaPrice,
+            compMarketName,
+            compFlagCode,
+            comparisonPriceText,
+            savingsPercent: calculatedSavings,
+          } = resolveCostComparison({
+            locationPrices: locPrices,
+            selectedCountry,
+            otherComparisonCountry,
+            fallbackSavingsPercent: costData?.savingsPercent,
+          });
           const indMinAmount = indiaPrice?.amount ?? costData?.priceFrom ?? t.priceFrom ?? 0;
-          const calculatedSavings =
-            indiaPrice && compMinAmount && compMinAmount > indMinAmount
-              ? Math.round(((compMinAmount - indMinAmount) / compMinAmount) * 100)
-              : (costData?.savingsPercent || 0);
 
           // "Range" only for a real range: a "from" price reads "Starting from
           // $X", and a price given after review has no India row at all.
@@ -193,15 +179,6 @@ export const TreatmentsFilterGrid: React.FC<TreatmentsFilterGridProps> = ({
             : isIndiaRange
             ? costData?.priceRange || indiaPrice.range || `$${indMinAmount.toLocaleString()} – $${indiaTop.toLocaleString()}`
             : `$${indMinAmount.toLocaleString()}`;
-
-          const cleanRange = comparisonPrice?.range?.replace(/\s*USD$/i, '').trim();
-          const comparisonRangeText = !comparisonPrice || !compMinAmount
-            ? 'Quoted on review'
-            : cleanRange
-            ? cleanRange
-            : comparisonPrice.maxAmount && comparisonPrice.maxAmount > compMinAmount
-            ? `$${compMinAmount.toLocaleString()} – $${comparisonPrice.maxAmount.toLocaleString()}`
-            : `$${compMinAmount.toLocaleString()}`;
 
           return (
             <article
@@ -249,7 +226,7 @@ export const TreatmentsFilterGrid: React.FC<TreatmentsFilterGridProps> = ({
                       <span className="font-medium text-gray-700">{compMarketName}</span>
                     </div>
                     <span className="font-semibold text-gray-600 shrink-0 text-right">
-                      {comparisonRangeText}
+                      {comparisonPriceText}
                     </span>
                   </div>
 
@@ -257,7 +234,7 @@ export const TreatmentsFilterGrid: React.FC<TreatmentsFilterGridProps> = ({
                   <div className="px-3.5 py-2.5 flex items-center justify-between text-sm text-gray-700">
                     <span className="font-medium text-gray-800">Verified Savings</span>
                     <span className="font-bold text-[#008329] shrink-0">
-                      Save ~{calculatedSavings}%
+                      {calculatedSavings !== null ? `Save ~${calculatedSavings}%` : 'On review'}
                     </span>
                   </div>
                 </div>

@@ -71,10 +71,9 @@ export interface PublicCountryPrice {
   /** Two lowercase letters. */
   countryCode: string;
   currency: string;
-  /** In US dollars. */
+  /** Single price in US dollars. */
   amount: number;
-  maxAmount: number | null;
-  /** As written in that country, e.g. "£14,000". */
+  /** As written in that country, e.g. "$17,920". */
   label: string | null;
 }
 

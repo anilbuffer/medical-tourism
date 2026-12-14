@@ -8,6 +8,7 @@ import { TREATMENTS_SECTION } from '@/data/treatmentsData';
 import { CountryOption, COMPARISON_COUNTRIES } from '@/data/countriesData';
 import { CountryFlag } from '@/components/CountryFlag';
 import type { HomeCategory, HomeTreatmentCard } from '@/lib/website/home';
+import { resolveCostComparison, resolveTargetMarket } from '@/lib/website/pricing';
 import { useConsultation, useCountry } from '@/components/providers/AppProviders';
 
 interface TreatmentCostsSectionProps {
@@ -80,23 +81,16 @@ export const TreatmentCostsSection: React.FC<TreatmentCostsSectionProps> = ({
   const sectionRef = useRef<HTMLElement>(null);
 
 
-  const isOtherSelected =
-    activeCountry?.code === 'OT' ||
-    activeCountry?.code === 'OTHER' ||
-    activeCountry?.market?.toLowerCase() === 'other' ||
-    activeCountry?.name?.toLowerCase() === 'other';
-
-  const activeCompMarket = isOtherSelected 
-    ? (otherComparisonCountry || 'Saudi Arabia')
-    : (activeCountry?.market || activeCountry?.name || 'Saudi Arabia');
+  const { isOtherSelected, targetMarket: activeCompMarket } = resolveTargetMarket(
+    activeCountry,
+    otherComparisonCountry,
+  );
 
   // Filtered Cards: maximum 6 items (two rows of 3 columns)
   const filteredCards = (selectedCategory === 'all'
     ? allCards
     : allCards.filter(c => c.category === selectedCategory)
   ).slice(0, 6);
-
-  const targetMarket = activeCompMarket;
 
   return (
     <section ref={sectionRef} id="treatments" className="py-20 lg:py-28 bg-surface-base">
@@ -227,49 +221,18 @@ export const TreatmentCostsSection: React.FC<TreatmentCostsSectionProps> = ({
         >
           {filteredCards.map((card, index) => {
             const theme = CARD_THEMES[index % CARD_THEMES.length];
-            const indiaPrice = card.locationPrices?.find((p) => p.isPrimary || p.market === 'India');
-            
-            // 1 comparison country matching activeCompMarket
-            const isTargetUK = targetMarket.toLowerCase().includes('kingdom') || (!isOtherSelected && activeCountry?.code === 'GB');
-            const explicitMatch = card.locationPrices?.find((p) => 
-              p.market.toLowerCase() === targetMarket.toLowerCase() ||
-              (!isOtherSelected && activeCountry?.code && p.flagCode.toLowerCase() === activeCountry.code.toLowerCase()) ||
-              (p.market.toLowerCase() === 'uae' && (targetMarket.toLowerCase().includes('uae') || targetMarket.toLowerCase().includes('emirates')))
-            );
-            const fallbackAbroadPrice =
-              card.locationPrices?.find((p) => p.market.toLowerCase() === 'germany') ||
-              card.locationPrices?.find((p) => !p.isPrimary && p.market !== 'India');
-            const comparisonPrice = explicitMatch || (isTargetUK && fallbackAbroadPrice
-              ? {
-                  amount: fallbackAbroadPrice.amount,
-                  maxAmount: fallbackAbroadPrice.maxAmount,
-                  range: fallbackAbroadPrice.range,
-                  isPrimary: false,
-                  market: 'United Kingdom',
-                  flagCode: 'gb',
-                  currencyCode: 'USD',
-                }
-              : card.locationPrices?.find((p) => !p.isPrimary && p.market !== 'India'));
-
-            const compMarketName = comparisonPrice?.market || targetMarket;
-            const compCountryObj = COMPARISON_COUNTRIES.find(c => c.market.toLowerCase() === compMarketName.toLowerCase());
-            const compFlagCode = compCountryObj?.code || comparisonPrice?.flagCode || (!isOtherSelected ? activeCountry?.code : undefined);
-
-            const compMinAmount = comparisonPrice?.amount || 0;
-            const indMinAmount = indiaPrice?.amount || 0;
-            const calculatedSavings =
-              indiaPrice && compMinAmount && compMinAmount > indMinAmount
-                ? Math.round(((compMinAmount - indMinAmount) / compMinAmount) * 100)
-                : (card.savingsPercent || 0);
-
-            const cleanRange = comparisonPrice?.range?.replace(/\s*USD$/i, '').trim();
-            const comparisonRangeText = !comparisonPrice || !compMinAmount
-              ? 'Quoted on review'
-              : cleanRange
-              ? cleanRange
-              : comparisonPrice.maxAmount && comparisonPrice.maxAmount > compMinAmount
-              ? `$${compMinAmount.toLocaleString()} – $${comparisonPrice.maxAmount.toLocaleString()}`
-              : `$${compMinAmount.toLocaleString()}`;
+            const {
+              indiaPrice,
+              compMarketName,
+              compFlagCode,
+              comparisonPriceText,
+              savingsPercent: calculatedSavings,
+            } = resolveCostComparison({
+              locationPrices: card.locationPrices,
+              selectedCountry: activeCountry,
+              otherComparisonCountry,
+              fallbackSavingsPercent: card.savingsPercent,
+            });
 
             return (
               <motion.div
@@ -333,7 +296,7 @@ export const TreatmentCostsSection: React.FC<TreatmentCostsSectionProps> = ({
                         <span className="font-medium text-gray-700">{compMarketName}</span>
                       </div>
                       <span className="font-semibold text-gray-600 shrink-0 text-right">
-                        {comparisonRangeText}
+                        {comparisonPriceText}
                       </span>
                     </div>
 
@@ -341,7 +304,7 @@ export const TreatmentCostsSection: React.FC<TreatmentCostsSectionProps> = ({
                     <div className="px-3.5 py-2.5 flex items-center justify-between text-sm text-gray-700">
                       <span className="font-medium text-gray-800">Verified Savings</span>
                       <span className="font-bold text-[#008329] shrink-0">
-                        {calculatedSavings > 0 ? `Save ~${calculatedSavings}%` : 'On review'}
+                        {calculatedSavings !== null ? `Save ~${calculatedSavings}%` : 'On review'}
                       </span>
                     </div>
                   </div>

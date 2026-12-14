@@ -1,23 +1,11 @@
 'use client';
 
 import { useCountry } from '@/components/providers/AppProviders';
-
-function resolveTargetMarket(
-  selectedCountry: { code?: string; market?: string; name?: string } | undefined,
-  otherComparisonCountry: string | undefined,
-) {
-  const isOtherSelected =
-    selectedCountry?.code === 'OT' ||
-    selectedCountry?.code === 'OTHER' ||
-    selectedCountry?.market?.toLowerCase() === 'other' ||
-    selectedCountry?.name?.toLowerCase() === 'other';
-
-  const targetMarket = isOtherSelected
-    ? otherComparisonCountry || 'Saudi Arabia'
-    : selectedCountry?.market || selectedCountry?.name || 'Saudi Arabia';
-
-  return { isOtherSelected, targetMarket };
-}
+import {
+  calculateSavingsPercent,
+  findMatchingCountryPrice,
+  resolveTargetMarket,
+} from '@/lib/website/pricing';
 
 export function TreatmentSavingsBadge({
   priceFrom,
@@ -33,26 +21,18 @@ export function TreatmentSavingsBadge({
   }>;
 }) {
   const { selectedCountry, otherComparisonCountry } = useCountry();
-  const { isOtherSelected, targetMarket } = resolveTargetMarket(
+  const { targetMarket, targetCode } = resolveTargetMarket(
     selectedCountry,
     otherComparisonCountry,
   );
 
-  const match = countryPrices.find(
-    (p) =>
-      p.market.toLowerCase() === targetMarket.toLowerCase() ||
-      (!isOtherSelected &&
-        selectedCountry?.code &&
-        p.countryCode.toLowerCase() === selectedCountry.code.toLowerCase()) ||
-      (p.market.toLowerCase() === 'uae' &&
-        (targetMarket.toLowerCase().includes('uae') ||
-          targetMarket.toLowerCase().includes('emirates'))),
-  );
+  const match = findMatchingCountryPrice(countryPrices, targetMarket, targetCode);
 
   let label: string | null = null;
   if (match) {
-    if (match.amount > priceFrom) {
-      label = `~${Math.round(((match.amount - priceFrom) / match.amount) * 100)}%`;
+    const pct = calculateSavingsPercent(priceFrom, match.amount);
+    if (pct !== null) {
+      label = `~${pct}%`;
     }
   } else if (fallbackSaving) {
     label = fallbackSaving;

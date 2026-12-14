@@ -179,15 +179,19 @@ export function toTreatmentCost(treatment: PublicTreatment): TreatmentCostData |
           flagCode: 'in',
           currencyCode: 'USD',
         };
-  const abroad: LocationPrice[] = main.countryPrices.map((country) => ({
-    amount: country.amount,
-    maxAmount: country.maxAmount ?? country.amount,
-    ...(country.label && { range: country.label }),
-    isPrimary: false,
-    market: country.market,
-    flagCode: country.countryCode,
-    currencyCode: country.currency,
-  }));
+  const abroad: LocationPrice[] = main.countryPrices.map((country) => {
+    const cleanLabel = country.label?.replace(/\s*USD$/i, '').trim();
+    const singleLabel =
+      cleanLabel && !/\d\s*[-–—]\s*\$?\d/.test(cleanLabel) ? cleanLabel : undefined;
+    return {
+      amount: country.amount,
+      ...(singleLabel && { range: singleLabel }),
+      isPrimary: false,
+      market: country.market,
+      flagCode: country.countryCode,
+      currencyCode: country.currency,
+    };
+  });
 
   return {
     slug: treatment.slug,
