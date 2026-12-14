@@ -521,7 +521,7 @@ export default function DestinationPage() {
               </span>
               <span className="inline-flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#8bd2ea]" />
-                No GP referral needed
+                No referral needed
               </span>
             </div>
           </div>

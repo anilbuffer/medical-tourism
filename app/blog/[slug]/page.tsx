@@ -490,7 +490,7 @@ export default async function BlogDetailPage({ params }: Props) {
                 </OpenConsultationButton>
 
                 <p className="mt-3.5 text-center text-xs text-white/70 font-medium">
-                  Confidential consultation · No GP referral needed
+                  Confidential consultation · No referral needed
                 </p>
               </div>
             </aside>

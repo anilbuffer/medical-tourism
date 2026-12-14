@@ -96,7 +96,7 @@ const INCLUDED_SERVICES = [
     imageAlt: 'Ongoing post-treatment follow-up and doctor reviews',
     description:
       'Structured follow-up reviews with your treating specialist and complete clinical documentation to share with your family doctor when you return home.',
-    pills: ['Specialist follow-up reviews', 'Digital medical records', 'Coordination with home GP'],
+    pills: ['Specialist follow-up reviews', 'Digital medical records', 'Coordination with family doctor'],
   },
 ];
 
@@ -394,7 +394,7 @@ export default function CareServicesPage() {
               </span>
               <span className="inline-flex items-center gap-2">
                 <CheckCircle2 className="w-4 h-4 text-[#8bd2ea]" />
-                No GP referral needed
+                No referral needed
               </span>
             </div>
           </div>

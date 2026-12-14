@@ -106,7 +106,7 @@ const FAQ_GROUPS: FAQGroup[] = [
       {
         question: 'Do I need a referral from my own doctor?',
         answer:
-          'No. It helps to share any letters or diagnostic reports you already have, but no GP referral is required.',
+          'No. It helps to share any letters or diagnostic reports you already have, but no referral is required.',
       },
     ],
   },
@@ -164,7 +164,7 @@ const FAQ_GROUPS: FAQGroup[] = [
       {
         question: 'Will I be on my own after I return home?',
         answer:
-          'No. Before you depart India, your coordinator books follow-up video calls with your specialist. You keep your coordinator as your direct contact for any concerns, and we share your complete medical records and discharge summary with your local GP or consultant.',
+          'No. Before you depart India, your coordinator books follow-up video calls with your specialist. You keep your coordinator as your direct contact for any concerns, and we share your complete medical records and discharge summary with your local family doctor or consultant.',
       },
       {
         question: 'What if I have a problem after I get home?',
@@ -370,7 +370,7 @@ export default function FaqsPage() {
                 </span>
                 <span className="inline-flex items-center gap-2">
                   <CheckCircle2 className="w-4 h-4 text-[#8bd2ea]" />
-                  No GP referral needed
+                  No referral needed
                 </span>
               </div>
             </div>

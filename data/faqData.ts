@@ -18,11 +18,6 @@ export const EXPERT_QA = {
       answer: "Once discharged from the hospital, you will be transferred to a comfortable accommodation. Your private room is designed for recovery, with anti-slip mats, grab bars, and thoughtful touches to ensure safety and ease as you recover post-surgery. Your Medicare Trip offers a personalised recovery plan, a peaceful recovery setting, dedicated coordination support, and scheduled consultations with experienced specialists to support your healing.",
     },
     {
-      id: "expert-3",
-      question: "What qualifications do Your Medicare Trip's mental health specialists have?",
-      answer: "Our partner team consists of highly qualified professionals with advanced degrees (Master's, MPhil, PhD) in clinical psychology, occupational therapy, and developmental sciences, with specialised training in learning disabilities across child, adolescent, and adult care.",
-    },
-    {
       id: "expert-4",
       question: "Will I be on my own after I return to my country after treatment?",
       answer: "Not at all. Our team stays connected with you, coordinating follow-up care and working closely with your urologist to monitor your recovery. You'll have continuous support and guidance every step of the way, even after you're back home.",

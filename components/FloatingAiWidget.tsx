@@ -91,7 +91,7 @@ export const FloatingAiWidget: React.FC = () => {
             Chat with our care team
           </b>
           <small className="text-[11.5px] text-[#6b7a80] leading-snug">
-            Real people on WhatsApp · replies in ~5 min
+            Real people on WhatsApp · typically replies in &lt;15 mins
           </small>
         </span>
       </div>

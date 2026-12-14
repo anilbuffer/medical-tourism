@@ -737,7 +737,7 @@ export default async function DoctorDetailPage({ params }: DoctorPageProps) {
             </span>
             <span className="inline-flex items-center gap-2">
               <CheckCircle2 className="w-4 h-4 text-[#008329]" />
-              <span>No GP referral needed</span>
+              <span>No referral needed</span>
             </span>
           </div>
         </div>

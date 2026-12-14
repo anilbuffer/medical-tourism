@@ -51,7 +51,7 @@ export const ContactSection: React.FC = () => {
           </div>
           <div className="flex items-center gap-2">
             <CheckCircle2 className="w-4 h-4 text-emerald-600" />
-            <span>No GP Referral Required</span>
+            <span>No Referral Required</span>
           </div>
         </div>
 
