@@ -14,22 +14,24 @@ import {
 } from 'lucide-react';
 
 export const metadata = {
-  title: 'Partner Hospitals in Mohali & Chandigarh | Your Medicare Trip',
+  title: 'Partner Hospitals & Clinics in Mohali & Chandigarh | Your Medicare Trip',
   description:
-    'The partner hospitals in the Chandigarh tricity where we arrange treatment for international patients: Max, Fortis, ACE Heart Institute, Livasa, Landmark, Sohana and Sangam Netralaya.',
+    'Partner hospitals and specialist clinics in the Chandigarh tricity (Mohali and Chandigarh) where we arrange treatment for international patients, with individual accreditation listed per centre.',
   alternates: { canonical: 'https://www.yourmedicaretrip.com/hospitals' },
   openGraph: {
-    title: 'Partner Hospitals in Mohali & Chandigarh | Your Medicare Trip',
-    description: 'The partner hospitals in the Chandigarh tricity where we arrange treatment for international patients: Max, Fortis, ACE Heart Institute, Livasa, Landmark, Sohana and Sangam Netralaya.',
+    title: 'Partner Hospitals & Clinics in Mohali & Chandigarh | Your Medicare Trip',
+    description:
+      'Partner hospitals and specialist clinics in the Chandigarh tricity (Mohali and Chandigarh) where we arrange treatment for international patients, with individual accreditation listed per centre.',
     url: 'https://www.yourmedicaretrip.com/hospitals',
     type: 'website',
-    images: [{ url: '/images/hospitals/fortis-mohali.jpg', width: 1200, height: 630, alt: 'Partner Hospitals India' }],
+    images: [{ url: '/images/hero/hospitals-hero.jpg', width: 1200, height: 630, alt: 'Partner Hospitals & Clinics India' }],
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Partner Hospitals in Mohali & Chandigarh | Your Medicare Trip',
-    description: 'JCI & NABH accredited hospital partners: Max, Fortis, ACE Heart Institute, Livasa, Landmark, Sohana and Sangam Netralaya — Mohali, India.',
-    images: ['/images/hospitals/fortis-mohali.jpg'],
+    title: 'Partner Hospitals & Clinics in Mohali & Chandigarh | Your Medicare Trip',
+    description:
+      'Partner hospitals and specialist clinics in Mohali and Chandigarh, with individual accreditation details listed per centre.',
+    images: ['/images/hero/hospitals-hero.jpg'],
   },
 };
 
@@ -38,7 +40,7 @@ const CRITERIA_CARDS = [
     icon: ShieldCheck,
     title: 'Recognised standards',
     description:
-      'We work with hospitals that hold national accreditation. Certificates are shared with your treatment plan.',
+      'We vet every partner hospital and specialist clinic, list each facility’s accreditation status (such as NABH) individually, and share certificates where applicable.',
     chipBg: 'bg-[#dcf1f8] text-[#0b383e]',
   },
   {
@@ -75,13 +77,13 @@ export default async function HospitalListingPage() {
         breadcrumbs={[{ label: 'Hospitals' }]}
         title={
           <>
-            Partner hospitals,{' '}
+            Partner hospitals &amp; clinics,{' '}
             <span className="px-2.5 py-0.5 rounded-lg inline-block bg-[rgba(139,210,234,0.28)]">
               in the Chandigarh tricity
             </span>
           </>
         }
-        lede="Established hospitals in Mohali, all around half an hour from Chandigarh International Airport. Your doctor recommends where your treatment happens, based on your case."
+        lede="Established hospitals and specialist clinics across Mohali and Chandigarh, around half an hour from Chandigarh International Airport. Your doctor recommends where your treatment happens, based on your case."
       />
 
       <div className="relative z-10 max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8 py-16 sm:py-20 space-y-20 sm:space-y-28">

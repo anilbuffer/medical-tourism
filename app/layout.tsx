@@ -26,7 +26,7 @@ export const metadata: Metadata = {
   metadataBase: new URL("https://www.yourmedicaretrip.com"),
   title: "Your Medicare Trip | World-Class Medical Care Abroad",
   description:
-    "Top specialist doctors and accredited world-class hospital partners in India, up to 70% lower costs, dedicated care coordination, optional hill recovery, and follow-up care with Your Medicare Trip.",
+    "Top specialist doctors and vetted hospital and clinic partners in India, up to 70% lower costs, dedicated care coordination, optional hill recovery, and follow-up care with Your Medicare Trip.",
   // No layout-level canonical — each page sets its own via alternates.canonical
   openGraph: {
     type: "website",
@@ -35,7 +35,7 @@ export const metadata: Metadata = {
     siteName: "Your Medicare Trip",
     title: "Your Medicare Trip | World-Class Medical Care Abroad",
     description:
-      "Top specialist doctors and accredited world-class hospital partners in India, up to 70% lower costs, dedicated care coordination, optional hill recovery, and follow-up care with Your Medicare Trip.",
+      "Top specialist doctors and vetted hospital and clinic partners in India, up to 70% lower costs, dedicated care coordination, optional hill recovery, and follow-up care with Your Medicare Trip.",
     images: [
       {
         url: "/images/hero/airport.jpg",
@@ -49,7 +49,7 @@ export const metadata: Metadata = {
     card: "summary_large_image",
     title: "Your Medicare Trip | World-Class Medical Care Abroad",
     description:
-      "Top specialist doctors and accredited world-class hospital partners in India, up to 70% lower costs, dedicated care coordination, optional hill recovery, and follow-up care with Your Medicare Trip.",
+      "Top specialist doctors and vetted hospital and clinic partners in India, up to 70% lower costs, dedicated care coordination, optional hill recovery, and follow-up care with Your Medicare Trip.",
     images: ["/images/hero/airport.jpg"],
   },
   icons: {

@@ -13,7 +13,7 @@ const schema = {
   },
   image: 'https://www.yourmedicaretrip.com/images/hero/airport.jpg',
   description:
-    'Medical travel facilitation service connecting international patients with JCI- and NABH-accredited hospital partners in Mohali, India. Services include surgery coordination, specialist consultations, optional hill recovery stays, and post-discharge follow-up.',
+    'Medical travel facilitation service connecting international patients with partner hospitals and specialist clinics in the Chandigarh tricity (Mohali and Chandigarh), India. Services include surgery coordination, specialist consultations, optional hill recovery stays, and post-discharge follow-up.',
   email: 'care@yourmedicaretrip.com',
   address: {
     '@type': 'PostalAddress',

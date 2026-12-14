@@ -68,8 +68,8 @@ const INCLUDED_SERVICES = [
     imageSrc: '/images/services/doctor-on-call.jpg',
     imageAlt: 'Senior specialist doctor consultation',
     description:
-      'Consultations and surgical care led by accredited senior surgeons and department heads at premier partner hospitals, with comprehensive evaluation of your medical case.',
-    pills: ['Senior specialist oversight', 'Comprehensive medical review', 'Accredited hospital partners'],
+      'Consultations and surgical care led by experienced senior surgeons and department heads at vetted partner hospitals and clinics, with comprehensive evaluation of your medical case.',
+    pills: ['Senior specialist oversight', 'Comprehensive medical review', 'Vetted hospital & clinic partners'],
   },
   {
     title: 'Chauffeur Transfers',

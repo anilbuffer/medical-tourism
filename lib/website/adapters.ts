@@ -217,6 +217,9 @@ export function toHospitalCardItem(card: PublicHospitalCard): Hospital {
     focus: card.focus ?? '',
     img: card.imageUrl ?? FALLBACK_HOSPITAL_IMAGE,
     ...(card.badge && { badge: card.badge }),
+    ...(card.accreditations !== undefined && {
+      accreditations: card.accreditations,
+    }),
     specialties: card.specialties.map((specialty) => specialty.slug),
     treatments: [],
     about: '',
@@ -226,6 +229,7 @@ export function toHospitalCardItem(card: PublicHospitalCard): Hospital {
 export function toHospitalItem(hospital: PublicHospital): Hospital {
   return {
     ...toHospitalCardItem(hospital),
+    accreditations: hospital.accreditations,
     treatments: hospital.treatments.map((treatment) => treatment.slug),
     about: hospital.about ?? '',
   };

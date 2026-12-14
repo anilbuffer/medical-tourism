@@ -150,7 +150,7 @@ export default function PrivacyPolicyPage() {
                   4. Who we share it with
                 </h2>
                 <p>
-                  We share your data only as strictly necessary to deliver your care: with partner doctors and accredited hospitals, with vetted travel and accommodation providers (contact and travel details only), and with secure service providers who host our clinical systems under strict data protection contracts. <strong className="font-semibold text-high">We never sell your data.</strong> We may disclose information where required by judicial or regulatory authorities under applicable law.
+                  We share your data only as strictly necessary to deliver your care: with partner doctors, hospitals, and specialist clinics, with vetted travel and accommodation providers (contact and travel details only), and with secure service providers who host our clinical systems under strict data protection contracts. <strong className="font-semibold text-high">We never sell your data.</strong> We may disclose information where required by judicial or regulatory authorities under applicable law.
                 </p>
               </section>
 

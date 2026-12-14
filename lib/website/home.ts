@@ -1,6 +1,11 @@
 import { cache } from 'react';
 import type { LocationPrice } from '@/types';
-import { getHospitalCards, getSpecialties, getTreatmentCards, getTreatmentCosts } from './data';
+import {
+  getHospitalCards,
+  getSpecialties,
+  getTreatmentCards,
+  getTreatmentCosts,
+} from './data';
 
 /**
  * The home page's "starting prices" and "partner hospitals" sections, from
@@ -36,6 +41,8 @@ export interface HomeHospitalCard {
   location: string;
   description: string;
   badge: string | null;
+  accreditations?: string[];
+  specialties: string[];
   href: string;
   image: { src: string };
 }
@@ -76,7 +83,7 @@ const SPECIALTY_VISUALS: Record<string, SpecialtyVisualConfig> = {
     categoryLabel: 'SURGICAL',
     title: 'Orthopaedics & Joint Care',
     tagline:
-      'Robotic total & partial knee replacement and hip resurfacing by accredited hospital chiefs.',
+      'Total and partial knee replacement, hip replacement, and spine surgery planned with senior orthopaedic surgeons.',
     image: '/images/home/specialities/orthopaedics.jpg',
     icon: 'bone',
   },
@@ -85,7 +92,7 @@ const SPECIALTY_VISUALS: Record<string, SpecialtyVisualConfig> = {
     categoryLabel: 'AESTHETIC',
     title: 'Cosmetic Surgery',
     tagline:
-      'Board-certified plastic surgeons providing natural aesthetic refinements in private accredited suites.',
+      'Experienced plastic surgeons providing rhinoplasty, body contouring, and hair restoration with structured post-op care.',
     image: '/images/home/specialities/cosmetic-surgery.jpg',
     icon: 'sparkles',
   },
@@ -94,7 +101,7 @@ const SPECIALTY_VISUALS: Record<string, SpecialtyVisualConfig> = {
     categoryLabel: 'DENTISTRY',
     title: 'Dental Implants & Smile Design',
     tagline:
-      'Full-mouth rehabilitation with Swiss/German titanium implants and digital CAD/CAM crowns.',
+      'Dental implants, full-mouth rehabilitation, and cosmetic dentistry at specialist dental centres.',
     image: '/images/home/specialities/dental.jpg',
     icon: 'smile',
   },
@@ -103,7 +110,7 @@ const SPECIALTY_VISUALS: Record<string, SpecialtyVisualConfig> = {
     categoryLabel: 'VISION',
     title: 'Eye Care & Refractive Surgery',
     tagline:
-      'Femtosecond bladeless LASIK, robotic cataract microsurgery and multifocal toric lens implants.',
+      'Cataract microsurgery, LASIK refractive procedures, cornea transplant, and vitrectomy by specialist eye surgeons.',
     image: '/images/home/specialities/eye-care.jpg',
     icon: 'eye',
   },
@@ -121,7 +128,7 @@ const SPECIALTY_VISUALS: Record<string, SpecialtyVisualConfig> = {
     categoryLabel: 'CARDIAC',
     title: 'Cardiology & Cardiac Surgery',
     tagline:
-      'Advanced catheter-based interventions, beating-heart CABG, and robotic cardiac surgery by pioneering hospital chiefs.',
+      'Catheter-based angioplasty, coronary bypass (CABG), valve procedures, and pacemaker implantation with senior cardiac specialists.',
     image: '/images/home/specialities/cardiology.jpg',
     icon: 'heart',
   },
@@ -165,7 +172,7 @@ export const getHomeSpecialtyPillars = cache(async (): Promise<HomeSpecialtyPill
       shortTitle: spec.name,
       tagline:
         visual?.tagline ??
-        `${spec.name} procedures arranged at accredited partner hospitals in India.`,
+        `${spec.name} procedures arranged with vetted specialists and partner centres in India.`,
       tags: spec.treatments.slice(0, 4),
       startingPrice: minPrice !== null ? `$${minPrice.toLocaleString('en-US')} USD` : 'N/A',
       savingsBadge: maxSavings !== null ? `Save up to ${maxSavings}%` : 'Quoted on review',
@@ -243,6 +250,10 @@ export const getHomeHospitals = cache(async (): Promise<HomeHospitalCard[]> => {
       location: hospital.city,
       description: hospital.focus,
       badge: hospital.badge ?? null,
+      ...(hospital.accreditations !== undefined && {
+        accreditations: hospital.accreditations,
+      }),
+      specialties: hospital.specialties,
       href: `/hospitals/${hospital.slug}`,
       image: { src: hospital.img },
     };

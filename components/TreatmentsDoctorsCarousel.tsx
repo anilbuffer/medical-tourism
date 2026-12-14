@@ -175,7 +175,7 @@ export const TreatmentsDoctorsCarousel: React.FC<TreatmentsDoctorsCarouselProps>
           <p className="mt-2 text-sm sm:text-base text-gray-600 max-w-2xl font-normal leading-relaxed">
             {activeHospital
               ? `Showing specialists practicing at ${activeHospital.name}. Consult on video directly before you travel.`
-              : 'Consult on video directly with accredited surgeons who evaluate your case and plan treatment before you travel.'}
+              : 'Consult on video directly with experienced specialists who evaluate your case and plan treatment before you travel.'}
           </p>
         </div>
 

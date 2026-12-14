@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { motion, useInView } from 'framer-motion';
 import { ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 import { HOSPITALS_SECTION } from '@/data/hospitalsData';
+import { getHospitalDisplayMeta } from '@/lib/website/hospitalDisplay';
 import type { HomeHospitalCard } from '@/lib/website/home';
 
 interface HospitalsSectionProps {
@@ -215,6 +216,13 @@ export const HospitalsSection: React.FC<HospitalsSectionProps> = ({ onOpenConsul
   };
 
   const activeHospital = filteredCards[activeIndex] || filteredCards[0];
+  const activeHospitalMeta = activeHospital
+    ? getHospitalDisplayMeta(activeHospital)
+    : null;
+  const activeControllerSubtitle =
+    activeHospital?.location ||
+    activeHospitalMeta?.primaryBadge ||
+    '';
 
   return (
     <section ref={sectionRef} id="hospitals" className="py-20 lg:py-28 bg-surface-base overflow-hidden">
@@ -243,7 +251,7 @@ export const HospitalsSection: React.FC<HospitalsSectionProps> = ({ onOpenConsul
               </span>
             </h2>
             <p className="mt-3 text-sm sm:text-base leading-6 text-medium font-normal max-w-xl">
-              {HOSPITALS_SECTION.subtitle} JCI & NABH accredited premier institutions featuring robotic surgical suites and dedicated international patient care.
+              {HOSPITALS_SECTION.subtitle} Established hospitals and specialist clinics offering international patient support, with accreditation listed per centre.
             </p>
           </div>
 
@@ -306,6 +314,8 @@ export const HospitalsSection: React.FC<HospitalsSectionProps> = ({ onOpenConsul
 
             const isActive = offset === 0;
             const style = getCardStyle(offset);
+            const { hasAccreditationBadge, primaryBadge } =
+              getHospitalDisplayMeta(hospital);
 
             // Real-time tracking during mouse drag (rounded to nearest integer pixel to prevent subpixel antialiasing blur)
             const animatedX = Math.round(style.x + (isMouseDown ? dragDeltaX * 0.25 : 0));
@@ -368,10 +378,12 @@ export const HospitalsSection: React.FC<HospitalsSectionProps> = ({ onOpenConsul
 
                   {/* Top Bar: Badge & Counter (Active Card Only) */}
                   <div className="relative z-10 p-4 sm:p-5 flex items-center justify-between w-full pointer-events-none transition-opacity duration-300">
-                    {isActive && hospital.badge ? (
+                    {isActive && primaryBadge ? (
                       <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full text-[11px] font-semibold tracking-wide bg-black/60 text-white border border-white/20 shadow-md">
-                        <span className="w-1.5 h-1.5 rounded-full bg-[#8bd2ea] animate-pulse" />
-                        {hospital.badge}
+                        {hasAccreditationBadge && (
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#8bd2ea] animate-pulse" />
+                        )}
+                        {primaryBadge}
                       </span>
                     ) : <span />}
 
@@ -489,7 +501,7 @@ export const HospitalsSection: React.FC<HospitalsSectionProps> = ({ onOpenConsul
                     {activeHospital.name}
                   </h4>
                   <p className="text-[10px] sm:text-xs text-white/60 truncate leading-tight">
-                    {activeHospital.location || activeHospital.badge}
+                    {activeControllerSubtitle}
                   </p>
                 </div>
               </div>

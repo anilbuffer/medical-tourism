@@ -5,7 +5,7 @@ export const EXPERT_QA = {
     {
       id: "expert-0",
       question: "Is the medical care provided through Your Medicare Trip safe?",
-      answer: "Your Medicare Trip works exclusively with India's top specialists who have been vetted and are at approved hospitals accredited by JCI (Joint Commission International) and NABH (National Accreditation Board for Hospitals, India). These are the most respected accreditations in global healthcare, recognised for setting rigorous standards in patient safety and quality of care. Many of our Indian doctors have trained in the UK and bring extensive NHS experience.",
+      answer: "Your Medicare Trip works with vetted specialists at established hospitals and specialist clinics in the Chandigarh tricity, including NABH-accredited hospitals. Every case is reviewed by a senior doctor before a plan is sent, and facility accreditation details and doctor qualifications are shared with your treatment plan. Every operation carries some risk; your specialist explains the risks during your consultation before you commit.",
     },
     {
       id: "expert-1",

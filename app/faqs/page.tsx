@@ -63,7 +63,7 @@ const FAQ_GROUPS: FAQGroup[] = [
       {
         question: 'Is the medical care provided through Your Medicare Trip safe?',
         answer:
-          'We work with established, accredited hospitals in Mohali and with experienced specialists, and a senior doctor reviews every case before a plan is sent. Every operation carries some risk; your specialist will explain the risks of your treatment during the consultation, and you will have their answers in writing.',
+          'We work with established hospitals and specialist clinics in the Chandigarh tricity (including NABH-accredited hospitals) and with experienced specialists, and a senior doctor reviews every case before a plan is sent. Every operation carries some risk; your specialist will explain the risks of your treatment during the consultation, and you will have their answers in writing.',
       },
       {
         question: 'Who actually treats me?',
@@ -73,7 +73,7 @@ const FAQ_GROUPS: FAQGroup[] = [
       {
         question: "Can I see the hospital's accreditation and the doctor's qualifications?",
         answer:
-          "Yes. They are shared with your treatment plan, and you can ask for them at any stage.",
+          "Yes. Facility accreditation details (where applicable) and your doctor's qualifications are shared with your treatment plan, and you can ask for them at any stage.",
       },
     ],
   },

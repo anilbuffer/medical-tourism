@@ -23,12 +23,12 @@ import Image from 'next/image';
 export const metadata = {
   title: 'Medical Treatments in India | Your Medicare Trip',
   description:
-    'Orthopaedics, cardiac sciences, fertility, eye care, dental and cosmetic surgery at accredited hospitals in Mohali and Chandigarh, planned with your specialist before travel.',
+    'Orthopaedics, cardiac sciences, fertility, eye care, dental and cosmetic surgery at partner hospitals and specialist clinics in Mohali and Chandigarh, planned with your specialist before travel.',
   alternates: { canonical: 'https://www.yourmedicaretrip.com/treatments' },
   openGraph: {
     title: 'Medical Treatments in India | Your Medicare Trip',
     description:
-      'Orthopaedics, cardiac sciences, fertility, eye care, dental and cosmetic surgery at accredited hospitals in Mohali and Chandigarh, planned with your specialist before travel.',
+      'Orthopaedics, cardiac sciences, fertility, eye care, dental and cosmetic surgery at partner hospitals and specialist clinics in Mohali and Chandigarh, planned with your specialist before travel.',
     url: 'https://www.yourmedicaretrip.com/treatments',
     type: 'website',
     images: [{ url: '/images/treatments/cat-medical.jpg', width: 1200, height: 630, alt: 'Medical Treatments in India' }],
@@ -37,7 +37,7 @@ export const metadata = {
     card: 'summary_large_image',
     title: 'Medical Treatments in India | Your Medicare Trip',
     description:
-      'Orthopaedics, cardiac sciences, fertility, eye care, dental and cosmetic surgery at accredited hospitals in Mohali and Chandigarh, planned with your specialist before travel.',
+      'Orthopaedics, cardiac sciences, fertility, eye care, dental and cosmetic surgery at partner hospitals and specialist clinics in Mohali and Chandigarh, planned with your specialist before travel.',
     images: ['/images/treatments/cat-medical.jpg'],
   },
 };

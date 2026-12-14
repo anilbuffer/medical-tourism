@@ -233,6 +233,7 @@ export interface Hospital {
   focus: string;
   img: string;
   badge?: string;
+  accreditations?: string[];
   specialties: string[];
   treatments: string[];
   about: string;

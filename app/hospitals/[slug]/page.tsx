@@ -7,6 +7,7 @@ import { VideoConsultationCard } from '@/components/VideoConsultationCard';
 import { WhatsAppCard } from '@/components/WhatsAppCard';
 import type { Doctor, HospitalTreatment } from '@/types';
 import { getHospitalCards, getHospitalPage } from '@/lib/website/data';
+import { getHospitalDisplayMeta } from '@/lib/website/hospitalDisplay';
 import { absoluteImageUrl } from '@/lib/website/urls';
 import { 
   ArrowRight, 
@@ -151,7 +152,12 @@ export default async function HospitalDetailPage({ params }: HospitalPageProps) 
   if (!page) {
     notFound();
   }
-  const { hospital } = page;
+  const { hospital, accreditations } = page;
+  const { accreditationSummary, facilityTag, isClinic } = getHospitalDisplayMeta({
+    badge: hospital.badge,
+    accreditations,
+    specialties: hospital.specialties,
+  });
 
   // Get treatments for this hospital
   const treatments: HospitalTreatment[] = page.treatments.map((t) => ({
@@ -170,7 +176,7 @@ export default async function HospitalDetailPage({ params }: HospitalPageProps) 
 
   const hospitalJsonLd = {
     '@context': 'https://schema.org',
-    '@type': 'Hospital',
+    '@type': isClinic ? 'MedicalClinic' : 'Hospital',
     name: hospital.name,
     description: hospital.about || hospital.focus,
     url: `https://www.yourmedicaretrip.com/hospitals/${hospital.slug}`,
@@ -192,12 +198,11 @@ export default async function HospitalDetailPage({ params }: HospitalPageProps) 
         s
       ),
     }),
-    // badge holds the accreditation string (e.g. "JCI & NABH Accredited")
-    ...(hospital.badge && {
-      hasCredential: {
+    ...(accreditations.length > 0 && {
+      hasCredential: accreditations.map((name) => ({
         '@type': 'EducationalOccupationalCredential',
-        name: hospital.badge,
-      },
+        name,
+      })),
     }),
     isPartOf: {
       '@type': 'MedicalOrganization',
@@ -210,12 +215,14 @@ export default async function HospitalDetailPage({ params }: HospitalPageProps) 
     <main className="min-h-screen bg-[#fafcfb] pb-24">
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(hospitalJsonLd) }}
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify(hospitalJsonLd).replace(/</g, '\\u003c'),
+        }}
       />
       {/* Signature Hospital Hero */}
       <PageHero
         bgImage={hospital.img}
-        eyebrow="Partner hospital"
+        eyebrow={facilityTag || (isClinic ? 'Partner dental clinic' : 'Partner hospital')}
         breadcrumbs={[
           { label: 'Hospitals', href: '/hospitals' },
           { label: hospital.short },
@@ -224,6 +231,7 @@ export default async function HospitalDetailPage({ params }: HospitalPageProps) 
         lede={hospital.focus}
         facts={[
           hospital.city,
+          ...(accreditationSummary ? [accreditationSummary] : []),
           'About 30 min from the airport',
           'International patient support',
         ]}
@@ -251,7 +259,7 @@ export default async function HospitalDetailPage({ params }: HospitalPageProps) 
                 className="text-[24px] sm:text-[28px] font-bold tracking-tight mb-4"
                 style={{ color: 'var(--color-primary)' }}
               >
-                About the hospital
+                {isClinic ? 'About the clinic' : 'About the hospital'}
               </h2>
               <p className="text-[16px] text-medium leading-[28px] font-normal">
                 {hospital.about}
@@ -397,12 +405,14 @@ export default async function HospitalDetailPage({ params }: HospitalPageProps) 
               </ul>
 
               {/* Accreditation Callout */}
-              <div className="mt-8 p-4 rounded-xl bg-[#eef6f5] border border-[#d6e9e4] text-[#0b383e] flex items-start gap-3">
-                <ShieldCheck className="w-5 h-5 text-[#008329] shrink-0 mt-0.5" />
-                <p className="text-[16px] leading-relaxed">
-                  <strong className="font-bold">Accreditation:</strong> Current accreditation certificates for this hospital are shared with your treatment plan.
-                </p>
-              </div>
+              {accreditations.length > 0 && (
+                <div className="mt-8 p-4 rounded-xl bg-[#eef6f5] border border-[#d6e9e4] text-[#0b383e] flex items-start gap-3">
+                  <ShieldCheck className="w-5 h-5 text-[#008329] shrink-0 mt-0.5" />
+                  <p className="text-[16px] leading-relaxed">
+                    <strong className="font-bold">Accreditation:</strong> {accreditations.join(', ')}. Current accreditation certificates for this {isClinic ? 'clinic' : 'hospital'} are shared with your treatment plan.
+                  </p>
+                </div>
+              )}
             </section>
 
           </div>
@@ -424,6 +434,12 @@ export default async function HospitalDetailPage({ params }: HospitalPageProps) 
                   <dt className="text-gray-500 font-medium">Location</dt>
                   <dd className="font-bold text-[#0b383e] text-right">{hospital.city}</dd>
                 </div>
+                {accreditations.length > 0 && (
+                  <div className="flex justify-between items-start gap-2 py-1.5 border-b border-[#f5f8f7]">
+                    <dt className="text-gray-500 font-medium">Accreditation</dt>
+                    <dd className="font-bold text-[#0b383e] text-right">{accreditations.join(', ')}</dd>
+                  </div>
+                )}
                 <div className="flex justify-between items-start gap-2 py-1.5 border-b border-[#f5f8f7]">
                   <dt className="text-gray-500 font-medium">Focus</dt>
                   <dd className="font-bold text-[#0b383e] text-right max-w-[200px]">{hospital.focus}</dd>
@@ -445,7 +461,7 @@ export default async function HospitalDetailPage({ params }: HospitalPageProps) 
               style={{ backgroundColor: 'var(--color-primary)' }}
             >
               <h3 className="text-[19px] font-bold mb-2">
-                Is this the right hospital for me?
+                {isClinic ? 'Is this the right clinic for me?' : 'Is this the right hospital for me?'}
               </h3>
               <p className="text-sm text-white/80 leading-relaxed mb-6 font-normal">
                 Send your reports and we&apos;ll tell you which hospital and specialist fit your case.
@@ -464,7 +480,7 @@ export default async function HospitalDetailPage({ params }: HospitalPageProps) 
                 className="text-[19px] font-bold tracking-tight mb-4 pb-3 border-b border-[#f0f4f3]"
                 style={{ color: 'var(--color-primary)' }}
               >
-                Other partner hospitals
+                Other partner hospitals &amp; clinics
               </h3>
 
               <ul className="space-y-3">

@@ -48,6 +48,7 @@ export interface PublicHospitalCard extends PublicHospitalRef {
   location: string;
   focus: string | null;
   badge: string | null;
+  accreditations?: string[];
   imageUrl: string | null;
   specialties: PublicSpecialtyRef[];
 }
