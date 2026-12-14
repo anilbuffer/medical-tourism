@@ -1,12 +1,13 @@
 /**
  * Central WhatsApp configuration and link helpers
  */
-import { CONTACT_NUMBER } from './contactNumber';
+import { CONTACT_PHONE_WHATSAPP } from './contactNumber';
 
-// Placeholder WhatsApp phone number (international format without '+', spaces, or special characters)
+// WhatsApp phone number (international format without '+', spaces, or special characters)
 export const WHATSAPP_PHONE =
-  (typeof process !== 'undefined' && process.env?.NEXT_PUBLIC_WHATSAPP_PHONE) ||
-  CONTACT_NUMBER;
+  (typeof process !== 'undefined' &&
+    process.env?.NEXT_PUBLIC_WHATSAPP_PHONE?.replace(/\D/g, '')) ||
+  CONTACT_PHONE_WHATSAPP;
 
 // Default pre-filled message for WhatsApp inquiries
 export const DEFAULT_WHATSAPP_MESSAGE =

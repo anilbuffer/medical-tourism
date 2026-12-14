@@ -15,6 +15,7 @@ import {
 import { useChat } from '@/components/providers/ChatProvider';
 import { useConsultation } from '@/components/providers/AppProviders';
 import { VALIDATION_LIMITS } from '@/lib/validation';
+import { WHATSAPP_URL } from '@/constants/whatsapp';
 
 export const AiChatDrawer: React.FC = () => {
   const {
@@ -171,7 +172,9 @@ export const AiChatDrawer: React.FC = () => {
             {/* Top Action Strip */}
             <div className="grid grid-cols-2 gap-2 p-2.5 bg-[#f3f8fc] border-b border-[#e6ecea] flex-none">
               <a
-                href="#"
+                href={WHATSAPP_URL}
+                target="_blank"
+                rel="noopener noreferrer"
                 className="flex items-center justify-center gap-1.5 py-2 px-2.5 rounded-lg bg-[#25D366] text-white text-xs font-bold hover:brightness-105 transition-all shadow-sm"
               >
                 <MessageCircle className="w-4 h-4" />
