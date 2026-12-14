@@ -60,7 +60,6 @@ export const DEFAULT_MENU_GROUPS: NavGroup[] = [
     title: 'Help & Support',
     links: [
       { label: 'Frequently Asked Questions', href: '/faqs' },
-      { label: 'Patient guides', href: '/guides' },
       { label: 'Contact Us', href: '#', isConsultation: true },
       { label: 'Why Choose Us', href: '/why-choose-us' },
       {

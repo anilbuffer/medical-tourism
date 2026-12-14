@@ -6,6 +6,7 @@ import { PageHero } from '@/components/PageHero';
 import { CtaBand } from '@/components/CtaBand';
 import { OpenConsultationButton } from '@/components/OpenConsultationButton';
 import { TreatmentSelectionSync } from '@/components/TreatmentSelectionSync';
+import { BLOGS } from '@/data/blogsData';
 import { getWhatsAppUrl } from '@/constants/whatsapp';
 import { TreatmentsDoctorsCarousel } from '@/components/TreatmentsDoctorsCarousel';
 import { TreatmentDoctorsSection } from '@/components/TreatmentDoctorsSection';
@@ -405,17 +406,18 @@ export default async function TreatmentDetailPage({ params }: Props) {
               </div>
 
               {/* Full Guide Link */}
-              {treatment.guide && (
-                <p className="text-base pt-2">
-                  <Link
-                    href={`/guides/${treatment.guide}`}
-                    className="inline-flex items-center gap-2 font-bold text-[#0b383e] hover:text-[#008329] underline underline-offset-4 transition-colors group"
-                  >
-                    <span>Read our full guide to {treatment.name.toLowerCase()} in India</span>
-                    <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform inline" />
-                  </Link>
-                </p>
-              )}
+              {treatment.guide &&
+                BLOGS.some((post) => post.slug === treatment.guide) && (
+                  <p className="text-base pt-2">
+                    <Link
+                      href={`/blog/${treatment.guide}`}
+                      className="inline-flex items-center gap-2 font-bold text-[#0b383e] hover:text-[#008329] underline underline-offset-4 transition-colors group"
+                    >
+                      <span>Read our full guide to {treatment.name.toLowerCase()} in India</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform inline" />
+                    </Link>
+                  </p>
+                )}
 
             </div>
 

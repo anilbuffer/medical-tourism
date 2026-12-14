@@ -17,7 +17,6 @@ import {
 } from '@/components/feedback/PageSkeletons';
 import { SectionErrorBoundary } from '@/components/feedback/SectionErrorBoundary';
 import { StoriesSection } from '@/components/StoriesSection';
-import { PatientGuidesSection } from '@/components/PatientGuidesSection';
 import { BlogsSection } from '@/components/BlogsSection';
 import { FaqSection } from '@/components/FaqSection';
 import { ContactSection } from '@/components/ContactSection';
@@ -133,9 +132,6 @@ export default function HomePage() {
 
       {/* Patient Video Journeys & Testimonials */}
       <StoriesSection />
-
-      {/* Patient Guides & Travel Advice */}
-      <PatientGuidesSection />
 
       {/* Latest Blog Posts Carousel */}
       <BlogsSection />

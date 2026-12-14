@@ -325,7 +325,7 @@ export default function AftercarePage() {
 
           <div>
             <Link
-              href="/guides/recovering-after-surgery-abroad"
+              href="/blog/recovering-after-surgery-abroad"
               className="inline-flex items-center gap-2 text-[16px] font-bold text-[#095458] hover:text-[#0b383e] hover:underline transition-colors"
             >
               <span>Read the guide: recovering after surgery abroad</span>

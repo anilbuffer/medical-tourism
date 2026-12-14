@@ -73,37 +73,6 @@ export interface ServicePillar {
 }
 
 /* ------------------------------------------------------------------ */
-/* Patient Guides Types                                               */
-/* ------------------------------------------------------------------ */
-
-export type PatientGuideCategory = 'recovery' | 'medical' | 'checkup';
-
-export interface PatientGuide {
-  slug: string;
-  title: string;
-  excerpt: string;
-  category: PatientGuideCategory | string;
-  categoryLabel: string;
-  readMins: number;
-  image: string;
-}
-
-export interface GuideSection {
-  title: string;
-  content: string;
-}
-
-export interface GuideItem {
-  slug: string;
-  title: string;
-  cat: string;
-  mins: number;
-  img: string;
-  desc: string;
-  sections: GuideSection[];
-}
-
-/* ------------------------------------------------------------------ */
 /* Country & Market Types                                             */
 /* ------------------------------------------------------------------ */
 

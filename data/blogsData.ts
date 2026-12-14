@@ -1037,4 +1037,450 @@ export const BLOGS: BlogPost[] = [
       },
     ],
   },
+  {
+    slug: 'recovering-after-surgery-abroad',
+    title: 'Recovering after surgery abroad: planning the journey home',
+    excerpt:
+      'How long to stay, flying safely after an operation, what records to bring home, and how to arrange follow-up with your own doctor.',
+    category: 'Recovery',
+    lastReviewed: 'November 2026',
+    reviewedBy: 'Your Medicare Trip',
+    publishedAt: '2026-11-01',
+    readMins: 7,
+    coverImage: '/images/guides/recovering-after-surgery-abroad.jpeg',
+    coverImageAlt: 'Recovering after surgery abroad: planning the journey home',
+    seo: {
+      metaTitle: 'Recovering after surgery abroad: planning the journey home | Your Medicare Trip',
+      metaDescription:
+        'How long to stay, flying safely after an operation, what records to bring home, and how to arrange follow-up with your own doctor.',
+      focusKeyword: 'recovering after surgery abroad',
+      secondaryKeywords: [
+        'flying after surgery abroad',
+        'post-surgery recovery in india',
+        'follow-up care after surgery abroad',
+      ],
+    },
+    intro: [],
+    sections: [
+      {
+        id: 'the-trip-isnt-over-at-discharge',
+        heading: "The trip isn't over at discharge",
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Most people planning treatment abroad think hard about the hospital and the surgeon, and much less about the two or three weeks that follow. Yet that period, and the journey home, is where good planning makes the biggest difference to how recovery goes.',
+          },
+          {
+            type: 'paragraph',
+            text: "This guide covers the practical decisions: how long to stay, how to fly safely, what to take home with you, and how to make sure someone is looking after you once you're back.",
+          },
+        ],
+      },
+      {
+        id: 'how-long-should-you-stay',
+        heading: 'How long should you stay?',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: "Your surgeon will give you a recommended length of stay before you book, and it's worth taking their figure seriously rather than trimming it to save a few nights. As a rough guide:",
+          },
+          {
+            type: 'table',
+            headers: ['Treatment', 'Typical time in India'],
+            rows: [
+              ['Cataract or LASIK', 'About 1 week'],
+              ['Cosmetic surgery', '1–3 weeks, depending on the procedure'],
+              ['Spine surgery', '2–4 weeks'],
+              ['Knee or hip replacement', '3–4 weeks'],
+              ['IVF (fresh cycle)', 'About 3 weeks'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'These are typical ranges, not rules. Your own timeline depends on your health, the exact procedure and how your recovery goes. Book flights you can change.',
+          },
+        ],
+      },
+      {
+        id: 'flying-after-surgery',
+        heading: 'Flying after surgery',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: "Long flights after an operation carry a higher risk of blood clots (deep vein thrombosis), and some procedures have specific restrictions. Before you fly, your specialist should examine you and confirm you're fit to travel. Ask them about:",
+          },
+          {
+            type: 'list',
+            items: [
+              'Blood clot prevention: compression stockings, blood-thinning medication, and moving around during the flight.',
+              "Seating: extra legroom or an aisle seat after joint surgery; assistance at airports if you're using a walking aid.",
+              'Carrying medication: keep it in your hand luggage with the prescription.',
+              'Airline rules: some airlines ask for a medical certificate after recent surgery. Check with your airline in advance.',
+            ],
+          },
+          {
+            type: 'callout',
+            text: 'If you notice calf pain or swelling, sudden breathlessness or chest pain during or after the flight, seek emergency medical help straight away.',
+          },
+        ],
+      },
+      {
+        id: 'the-records-you-need-to-bring-home',
+        heading: 'The records you need to bring home',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Your doctor at home can only help if they know exactly what was done. Before you leave, make sure you have, in English and ideally both on paper and digitally:',
+          },
+          {
+            type: 'list',
+            items: [
+              'A discharge summary describing the diagnosis, procedure and any complications',
+              'The operation note',
+              'Implant details (make, model and batch) for any joint replacement or other implant',
+              'Copies of scans and X-rays, including the post-operative ones',
+              'Your medication list with doses and how long to take each one',
+              'Wound care and exercise instructions',
+              "Your specialist's contact details and the dates of your follow-up reviews",
+            ],
+          },
+        ],
+      },
+      {
+        id: 'arranging-follow-up-before-you-leave',
+        heading: 'Arranging follow-up before you leave',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'The best time to arrange follow-up is before you fly, not after a problem appears. We recommend:',
+          },
+          {
+            type: 'list',
+            ordered: true,
+            items: [
+              'Booking video reviews with your specialist at the intervals they suggest.',
+              'Telling your doctor at home about your treatment and sharing your records.',
+              "Arranging physiotherapy at home in advance if you've had joint or spine surgery, so there's no gap.",
+              'Knowing who to call: one named contact for questions, and clear guidance on what counts as an emergency.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'warning-signs-after-surgery',
+        heading: 'Warning signs after surgery',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Your specialist will give you a list specific to your operation. In general, contact a doctor promptly if you have:',
+          },
+          {
+            type: 'list',
+            items: [
+              'A fever, or a wound that becomes red, hot, swollen or starts to leak',
+              "Pain that's getting worse rather than better",
+              'Calf pain or swelling, chest pain or breathlessness (seek emergency help)',
+              "Anything that doesn't feel right to you",
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: "With Your Medicare Trip, your coordinator schedules your follow-up calls before you leave India and remains your contact once you're home. See how our aftercare works.",
+            links: [
+              {
+                label: 'See how our aftercare works',
+                href: '/aftercare',
+              },
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'knee-replacement-india',
+    title: 'Knee replacement in India: costs, recovery and what to expect',
+    excerpt:
+      'What knee replacement in India costs, how the trip is planned, the types of surgery, and a realistic recovery timeline.',
+    category: 'Medical Treatments',
+    lastReviewed: 'November 2026',
+    reviewedBy: 'Your Medicare Trip',
+    publishedAt: '2026-11-01',
+    readMins: 9,
+    coverImage: '/images/guides/knee-replacement-india.jpeg',
+    coverImageAlt: 'Knee replacement in India: costs, recovery and what to expect',
+    seo: {
+      metaTitle: 'Knee replacement in India: costs, recovery and what to expect | Your Medicare Trip',
+      metaDescription:
+        'What knee replacement in India costs, how the trip is planned, the types of surgery, and a realistic recovery timeline.',
+      focusKeyword: 'knee replacement in india',
+      secondaryKeywords: [
+        'knee replacement cost in india',
+        'knee replacement recovery timeline',
+        'total knee replacement india',
+      ],
+    },
+    intro: [],
+    sections: [
+      {
+        id: 'why-people-travel-for-knee-replacement',
+        heading: 'Why people travel for knee replacement',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Knee replacement is one of the most common planned operations in the world, and one of the most common reasons people travel to India for treatment. The reasons are usually some combination of cost, waiting times at home, and access to experienced orthopaedic surgeons.',
+          },
+          {
+            type: 'paragraph',
+            text: "It's also well suited to travel because it's planned: X-rays can be reviewed in advance, the operation scheduled to suit you, and the recovery mapped out before you book a flight.",
+          },
+        ],
+      },
+      {
+        id: 'what-it-costs',
+        heading: 'What it costs',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'With Your Medicare Trip, knee replacement starts from $3,999, with packages up to around $12,999 depending on the type of surgery, the implant, the hospital and whether one or both knees are operated on.',
+          },
+          {
+            type: 'paragraph',
+            text: "When comparing prices, check what's actually included. A useful quote lists:",
+          },
+          {
+            type: 'list',
+            items: [
+              "Surgeon's and anaesthetist's fees",
+              'The implant, by type',
+              'Number of nights in hospital and room type',
+              'Pre-operative tests',
+              'Physiotherapy in hospital and afterwards',
+              'Accommodation after discharge, transfers and support',
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Flights, visas and extra nights are usually separate. Ask for everything in writing before you travel. See our knee replacement page.',
+            links: [
+              {
+                label: 'See our knee replacement page',
+                href: '/treatments/knee-replacement',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'types-of-knee-replacement',
+        heading: 'Types of knee replacement',
+        blocks: [
+          {
+            type: 'subheading',
+            text: 'Total knee replacement',
+          },
+          {
+            type: 'paragraph',
+            text: "The whole joint surface is replaced. It's the standard operation for advanced arthritis affecting the whole knee.",
+          },
+          {
+            type: 'subheading',
+            text: 'Partial (unicompartmental) replacement',
+          },
+          {
+            type: 'paragraph',
+            text: 'Only the damaged side of the knee is replaced. It suits some patients whose arthritis is limited to one compartment, and recovery can be quicker, but not everyone is a candidate.',
+          },
+          {
+            type: 'subheading',
+            text: 'Robotic-assisted surgery',
+          },
+          {
+            type: 'paragraph',
+            text: 'A robotic system helps the surgeon plan and make the bone cuts. Ask your surgeon how it would change your operation and whether it suits your case.',
+          },
+          {
+            type: 'subheading',
+            text: 'Both knees',
+          },
+          {
+            type: 'paragraph',
+            text: 'Some patients have both knees replaced in one admission or a few days apart. Your surgeon decides based on your overall health.',
+          },
+        ],
+      },
+      {
+        id: 'planning-the-trip',
+        heading: 'Planning the trip',
+        blocks: [
+          {
+            type: 'list',
+            ordered: true,
+            items: [
+              'Send your X-rays (standing views of both knees are most useful) and a summary of your health and medication.',
+              'Video consultation with the orthopaedic surgeon to agree the operation and implant.',
+              'Written quote with the length of stay and staged payments.',
+              'Visa and travel: an e-Medical Visa for you and an attendant visa for a family member.',
+              'Pre-surgery preparation: your surgeon may ask you to adjust some medicines before travel. Follow their advice exactly.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'recovery-timeline',
+        heading: 'Recovery timeline',
+        blocks: [
+          {
+            type: 'table',
+            headers: ['When', 'What usually happens'],
+            rows: [
+              ['Day of surgery / day 1', 'Standing with support, guided by a physiotherapist'],
+              ['Days 3–5', 'Discharge from hospital to your recovery accommodation'],
+              ['Weeks 1–3', 'Guided mobility exercises, wound checks, stitches or clips removed'],
+              ['Week 3–4', 'Fit-to-fly review and journey home'],
+              ['Weeks 6–12', 'Walking without aids for most people; driving when your surgeon agrees'],
+              ['Months 3–12', 'Continued improvement in strength and movement'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Everyone recovers at a different pace. Keeping up your exercises at home matters as much as the operation itself.',
+          },
+        ],
+      },
+      {
+        id: 'questions-to-ask-your-surgeon',
+        heading: 'Questions to ask your surgeon',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Am I a candidate for a partial replacement, or do I need a total?',
+              'Which implant do you recommend and why?',
+              'How many of these operations do you perform each year?',
+              'How long should I stay before flying, and how do I reduce clot risk on the flight?',
+              "What follow-up will I have once I'm home?",
+            ],
+          },
+        ],
+      },
+    ],
+  },
+  {
+    slug: 'health-checkup-trip-india',
+    title: 'Planning a full health check-up around your trip to India',
+    excerpt:
+      "Choosing the right check-up, preparing for the day, and making sure your results are useful once you're home.",
+    category: 'Check-ups & Diagnostics',
+    lastReviewed: 'November 2026',
+    reviewedBy: 'Your Medicare Trip',
+    publishedAt: '2026-11-01',
+    readMins: 6,
+    coverImage: '/images/guides/health-checkup-trip-india.jpeg',
+    coverImageAlt: 'Planning a full health check-up around your trip to India',
+    seo: {
+      metaTitle: 'Planning a full health check-up around your trip to India | Your Medicare Trip',
+      metaDescription:
+        "Choosing the right check-up, preparing for the day, and making sure your results are useful once you're home.",
+      focusKeyword: 'full health check-up in india',
+      secondaryKeywords: [
+        'health check-up packages india',
+        'executive health check india',
+        'diagnostics trip india',
+      ],
+    },
+    intro: [],
+    sections: [
+      {
+        id: 'why-combine-a-check-up-with-a-trip',
+        heading: 'Why combine a check-up with a trip',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Many people travelling to India, for treatment, family visits or business, use the trip to have a thorough health check-up. Comprehensive tests can be done in a day, results come back quickly, and a physician goes through them with you before you leave.',
+          },
+        ],
+      },
+      {
+        id: 'choosing-the-right-package',
+        heading: 'Choosing the right package',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'Packages differ mainly by age and focus. A sensible starting point:',
+          },
+          {
+            type: 'table',
+            headers: ['If you are', 'Consider'],
+            rows: [
+              ['Under 40, no concerns', 'Essential Health Check'],
+              ['Over 40, or want a full picture', 'Comprehensive Executive Check'],
+              ['Family history of heart disease, diabetes or high blood pressure', 'Heart Health Assessment'],
+              ['A woman wanting age-appropriate screening', "Women's Health Check"],
+              ['60 or over', 'Senior Health Check'],
+            ],
+          },
+          {
+            type: 'paragraph',
+            text: 'Treat these as starting points. Share your history and a doctor will tailor the list of tests. See the check-up packages.',
+            links: [
+              {
+                label: 'See the check-up packages',
+                href: '/treatments',
+              },
+            ],
+          },
+        ],
+      },
+      {
+        id: 'preparing-for-the-day',
+        heading: 'Preparing for the day',
+        blocks: [
+          {
+            type: 'list',
+            items: [
+              'Fast overnight, usually 10–12 hours, if blood sugar and cholesterol tests are included. Water is normally fine.',
+              'Bring your medication list, and ask whether to take your usual morning doses.',
+              'Bring previous results so the doctor can compare.',
+              'Wear comfortable clothes and shoes you can walk in for a treadmill test.',
+              'Plan for jet lag: if you can, schedule the check-up a day or two after you arrive rather than straight off the plane.',
+            ],
+          },
+        ],
+      },
+      {
+        id: 'on-the-day',
+        heading: 'On the day',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: "Blood tests come first, while you're fasting, followed by breakfast and then scans, ECG and other tests. Most check-ups finish within a day. Your coordinator stays with you, handles registration and keeps things moving.",
+          },
+        ],
+      },
+      {
+        id: 'making-the-results-useful-at-home',
+        heading: 'Making the results useful at home',
+        blocks: [
+          {
+            type: 'paragraph',
+            text: 'A check-up is only worthwhile if someone acts on it. Before you leave:',
+          },
+          {
+            type: 'list',
+            items: [
+              'Have a physician go through every result with you',
+              'Get all reports and images in English, on paper and digitally',
+              'If something needs follow-up, ask whether it should be seen in India before you fly or by your own doctor at home',
+              'Share the results with your doctor at home',
+            ],
+          },
+          {
+            type: 'callout',
+            text: 'Screening tests can occasionally produce findings that turn out to be harmless but need further tests to rule things out. Your physician will explain any result that needs attention.',
+          },
+        ],
+      },
+    ],
+  },
 ];

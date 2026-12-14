@@ -26,7 +26,6 @@ export const Footer: React.FC = () => {
     { label: 'Aftercare', href: '/aftercare' },
     { label: 'Destination & Stay', href: '/destination' },
     { label: 'Testimonials', href: '/#stories' },
-    { label: 'Patient Guides', href: '/guides' },
     { label: 'Blogs', href: '/blog' },
     { label: 'FAQs', href: '/faqs' },
     { label: 'About Us', href: '/about' },
