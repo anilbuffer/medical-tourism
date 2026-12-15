@@ -107,7 +107,6 @@ const SERVICE_CARDS: ServiceCardData[] = [
 export const CareServicesSection: React.FC = () => {
   const [prevBtnDisabled, setPrevBtnDisabled] = useState(true);
   const [nextBtnDisabled, setNextBtnDisabled] = useState(false);
-  const [selectedIndex, setSelectedIndex] = useState(0);
 
   // Initialize Embla Carousel with responsive alignments & Autoplay matching project conventions
   const [emblaRef, emblaApi] = useEmblaCarousel(
@@ -128,7 +127,6 @@ export const CareServicesSection: React.FC = () => {
 
   const onSelect = useCallback((api: UseEmblaCarouselType[1]) => {
     if (!api) return;
-    setSelectedIndex(api.selectedScrollSnap());
     setPrevBtnDisabled(!api.canScrollPrev());
     setNextBtnDisabled(!api.canScrollNext());
   }, []);
@@ -366,24 +364,6 @@ export const CareServicesSection: React.FC = () => {
             })}
           </div>
         </div>
-
-        {/* Carousel Pagination Dots */}
-        <div className="flex justify-center items-center gap-1.5 mt-4 sm:mt-6">
-          {SERVICE_CARDS.map((_, idx) => (
-            <button
-              key={idx}
-              type="button"
-              onClick={() => emblaApi?.scrollTo(idx)}
-              aria-label={`Go to slide ${idx + 1}`}
-              className={`h-1.5 rounded-full transition-all duration-300 cursor-pointer ${
-                selectedIndex === idx 
-                  ? 'w-6 bg-emerald-500' 
-                  : 'w-1.5 bg-slate-300 hover:bg-slate-400'
-              }`}
-            />
-          ))}
-        </div>
-
       </div>
 
     </section>
