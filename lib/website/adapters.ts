@@ -70,22 +70,18 @@ function initialsOf(name: string): string {
 /* Prices                                                             */
 /* ------------------------------------------------------------------ */
 
-const usd = (amount: number) => `$${amount.toLocaleString('en-US')}`;
-
 /** The page fields for a price; on review has no amounts. */
 function priceFields(price: PublicPrice | null) {
   if (!price || price.mode === 'on_review' || price.from === null) {
     return {
       priceFrom: null,
-      priceTo: null,
       priceMode: price ? ('review' as const) : undefined,
       saving: price?.savingsPercent ? `~${price.savingsPercent}%` : null,
     };
   }
   return {
     priceFrom: price.from,
-    priceTo: price.mode === 'range' ? price.to : null,
-    priceMode: price.mode === 'range' ? ('range' as const) : ('starting' as const),
+    priceMode: 'starting' as const,
     saving: price.savingsPercent ? `~${price.savingsPercent}%` : null,
   };
 }
@@ -165,15 +161,12 @@ export function toTreatmentCost(treatment: PublicTreatment): TreatmentCostData |
   if (!main) return null;
   const { price } = main;
   const from = price.mode === 'on_review' ? null : price.from;
-  const to = price.mode === 'range' ? price.to : null;
 
   const india: LocationPrice | null =
     from === null
       ? null
       : {
           amount: from,
-          ...(to !== null && { maxAmount: to }),
-          range: to !== null ? `${usd(from)} – ${usd(to)}` : `From ${usd(from)}`,
           isPrimary: true,
           market: 'India',
           flagCode: 'in',
@@ -197,8 +190,6 @@ export function toTreatmentCost(treatment: PublicTreatment): TreatmentCostData |
     slug: treatment.slug,
     title: treatment.name,
     priceFrom: from ?? 0,
-    priceTo: to ?? from ?? 0,
-    priceRange: india?.range ?? 'Quoted after review',
     savingsPercent: price.savingsPercent ?? 0,
     locationPrices: india ? [india, ...abroad] : abroad,
   };

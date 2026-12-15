@@ -11,8 +11,6 @@ export type TreatmentCategory =
 
 export interface LocationPrice {
   amount: number;
-  /** Used for India's price range (`priceMode: 'range'`). */
-  maxAmount?: number;
   range?: string;
   isPrimary: boolean;
   market: string;
@@ -216,8 +214,6 @@ export interface TreatmentCostData {
   slug: string;
   title: string;
   priceFrom: number;
-  priceTo: number;
-  priceRange: string;
   savingsPercent: number;
   locationPrices: LocationPrice[];
 }
@@ -243,8 +239,7 @@ export interface TreatmentItem {
   spec: string;
   specName: string;
   priceFrom: number | null;
-  priceTo?: number | null;
-  priceMode?: 'starting' | 'range' | 'review';
+  priceMode?: 'starting' | 'review';
   saving?: string | null;
   countryPrices?: Array<{
     market: string;

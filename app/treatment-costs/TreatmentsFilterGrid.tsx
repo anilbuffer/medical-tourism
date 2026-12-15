@@ -156,7 +156,8 @@ export const TreatmentsFilterGrid: React.FC<TreatmentsFilterGridProps> = ({
           const costData = costs[t.slug];
           const locPrices = costData?.locationPrices;
           const {
-            indiaPrice,
+            indiaPriceLabel,
+            indiaPriceText,
             compMarketName,
             compFlagCode,
             comparisonPriceText,
@@ -167,18 +168,6 @@ export const TreatmentsFilterGrid: React.FC<TreatmentsFilterGridProps> = ({
             otherComparisonCountry,
             fallbackSavingsPercent: costData?.savingsPercent,
           });
-          const indMinAmount = indiaPrice?.amount ?? costData?.priceFrom ?? t.priceFrom ?? 0;
-
-          // "Range" only for a real range: a "from" price reads "Starting from
-          // $X", and a price given after review has no India row at all.
-          const indiaTop = indiaPrice?.maxAmount;
-          const isIndiaRange = indiaTop !== undefined && indiaTop > indMinAmount;
-          const priceLabel = !indiaPrice ? 'Price' : isIndiaRange ? 'Range' : 'Starting from';
-          const indiaRangeText = !indiaPrice
-            ? 'After review'
-            : isIndiaRange
-            ? costData?.priceRange || indiaPrice.range || `$${indMinAmount.toLocaleString()} – $${indiaTop.toLocaleString()}`
-            : `$${indMinAmount.toLocaleString()}`;
 
           return (
             <article
@@ -199,7 +188,7 @@ export const TreatmentsFilterGrid: React.FC<TreatmentsFilterGridProps> = ({
                   {t.name}
                 </h3>
 
-                {/* Full-width Range Box */}
+                {/* Full-width Starting Price Box */}
                 <div className="relative mb-5 w-full">
                   <div 
                     className="h-13 w-full px-4 sm:px-5 rounded-xl shadow-[0_2px_8px_rgba(0,0,0,0.06)] flex items-center justify-between transition-transform group-hover:scale-[1.01]"
@@ -209,10 +198,10 @@ export const TreatmentsFilterGrid: React.FC<TreatmentsFilterGridProps> = ({
                     }}
                   >
                     <span className="text-sm sm:text-base font-semibold opacity-90">
-                      {priceLabel}
+                      {indiaPriceLabel}
                     </span>
                     <span className="text-xl sm:text-2xl font-bold tracking-tight">
-                      {indiaRangeText}
+                      {indiaPriceText}
                     </span>
                   </div>
                 </div>

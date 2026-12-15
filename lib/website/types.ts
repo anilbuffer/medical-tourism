@@ -3,7 +3,7 @@
  * Mirrors the backend's Public* entities; only what a visitor may see.
  */
 
-export type PublicPriceMode = 'starting' | 'range' | 'on_review';
+export type PublicPriceMode = 'starting' | 'on_review';
 
 export interface PublicSpecialtyRef {
   slug: string;
@@ -24,7 +24,6 @@ export interface PublicSpecialty extends PublicSpecialtyRef {
 export interface PublicPrice {
   mode: PublicPriceMode;
   from: number | null;
-  to: number | null;
   currency: string;
   savingsPercent: number | null;
 }

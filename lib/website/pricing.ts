@@ -61,8 +61,8 @@ export function findMatchingCountryPrice<
 }
 
 /**
- * Computes percentage saved using India's minimum price (`priceFrom`) and
- * the comparison country's single price.
+ * Computes percentage saved using India's single starting price (`priceFrom`)
+ * and the comparison country's single price.
  */
 export function calculateSavingsPercent(
   indiaMinPrice: number | null | undefined,
@@ -98,6 +98,8 @@ export function formatSingleCountryPrice(
 
 export interface CostComparisonView {
   indiaPrice: LocationPrice | undefined;
+  indiaPriceLabel: string;
+  indiaPriceText: string;
   compMarketName: string;
   compFlagCode: string | undefined;
   comparisonPriceText: string;
@@ -105,8 +107,8 @@ export interface CostComparisonView {
 }
 
 /**
- * Resolves the India min price, matched comparison country single price,
- * and calculated savings percentage for cost cards.
+ * Resolves India's single starting price, matched comparison country single
+ * price, and calculated savings percentage for cost cards.
  */
 export function resolveCostComparison({
   locationPrices = [],
@@ -148,6 +150,11 @@ export function resolveCostComparison({
 
   return {
     indiaPrice,
+    indiaPriceLabel: indiaPrice ? 'Starting from' : 'Price',
+    indiaPriceText:
+      indiaPrice && Number.isFinite(indiaPrice.amount) && indiaPrice.amount > 0
+        ? `$${indiaPrice.amount.toLocaleString('en-US')}`
+        : 'After review',
     compMarketName,
     compFlagCode,
     comparisonPriceText: formatSingleCountryPrice(comparisonPrice),

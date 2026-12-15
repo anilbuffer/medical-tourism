@@ -222,7 +222,8 @@ export const TreatmentCostsSection: React.FC<TreatmentCostsSectionProps> = ({
           {filteredCards.map((card, index) => {
             const theme = CARD_THEMES[index % CARD_THEMES.length];
             const {
-              indiaPrice,
+              indiaPriceLabel,
+              indiaPriceText,
               compMarketName,
               compFlagCode,
               comparisonPriceText,
@@ -256,7 +257,7 @@ export const TreatmentCostsSection: React.FC<TreatmentCostsSectionProps> = ({
                     {card.title}
                   </h3>
 
-                  {/* Full-width Starting Price / Range Box */}
+                  {/* Full-width Starting Price Box */}
                   <div className="relative mb-5 w-full">
                     <motion.div 
                       initial={{ opacity: 0, y: 10 }}
@@ -269,20 +270,10 @@ export const TreatmentCostsSection: React.FC<TreatmentCostsSectionProps> = ({
                       }}
                     >
                       <span className="text-sm sm:text-base font-semibold opacity-90">
-                        {!indiaPrice
-                          ? 'Price'
-                          : card.priceRange || indiaPrice.range
-                          ? 'Range'
-                          : 'Starting from'}
+                        {indiaPriceLabel}
                       </span>
                       <span className="text-xl sm:text-2xl font-bold tracking-tight">
-                        {!indiaPrice
-                          ? 'After review'
-                          : card.priceRange 
-                          ? card.priceRange 
-                          : indiaPrice.range
-                          ? indiaPrice.range
-                          : `$${indiaPrice.amount.toLocaleString()}`}
+                        {indiaPriceText}
                       </span>
                     </motion.div>
                   </div>

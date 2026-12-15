@@ -19,8 +19,6 @@ export interface HomeTreatmentCard {
   /** The specialty's slug, for the filter chips. */
   category: string;
   href: string;
-  /** "$1,500 – $7,000" for a range; null for a "from" price. */
-  priceRange: string | null;
   savingsPercent: number;
   /** India first, then the same treatment abroad. */
   locationPrices: LocationPrice[];
@@ -209,19 +207,14 @@ export const getHomeTreatmentPrices = cache(
       const india = cost?.locationPrices.find((price) => price.isPrimary);
       // "Price after review" has nothing to compare: not a price card.
       if (!cost || !india) return [];
-      const isRange = india.maxAmount !== undefined;
       return [
         {
           id: `card-${treatment.slug}`,
           title: treatment.name,
           category: treatment.spec,
           href: `/treatments/${treatment.slug}`,
-          priceRange: isRange ? cost.priceRange : null,
           savingsPercent: cost.savingsPercent,
-          // A "from" price shows as "Starting from $X", not as a range.
-          locationPrices: cost.locationPrices.map((price) =>
-            price.isPrimary && !isRange ? { ...price, range: undefined } : price,
-          ),
+          locationPrices: cost.locationPrices,
         },
       ];
     });

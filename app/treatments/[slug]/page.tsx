@@ -448,15 +448,11 @@ export default async function TreatmentDetailPage({ params }: Props) {
                         {treatment.addon ? 'Add-on from' : 'Starting from'}
                       </span>
                       <span className="text-[26px] font-black text-[#0b383e]">
-                        ${treatment.priceFrom.toLocaleString()}
+                        ${treatment.priceFrom.toLocaleString('en-US')}
                       </span>
                     </div>
                     <div className="flex items-center justify-between text-xs text-gray-600 pt-2 font-normal">
-                      <span>
-                        {treatment.priceTo
-                          ? `Up to $${treatment.priceTo.toLocaleString()}`
-                          : 'USD'}
-                      </span>
+                      <span>USD</span>
                       <TreatmentSavingsBadge
                         priceFrom={treatment.priceFrom}
                         fallbackSaving={treatment.saving}
