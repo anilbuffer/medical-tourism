@@ -680,21 +680,23 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
           initial={{ opacity: 0 }}
           animate={{ opacity: 1 }}
           exit={{ opacity: 0 }}
-          className="fixed inset-0 z-[1000] flex items-center justify-center p-3 sm:p-6 bg-black/60 backdrop-blur-sm overflow-y-auto"
+          className="fixed inset-0 z-[1000] flex items-center justify-center p-2.5 sm:p-4 bg-black/60 backdrop-blur-sm overflow-y-auto"
         >
           <motion.div
             initial={{ opacity: 0, scale: 0.94, y: 16 }}
             animate={{ opacity: 1, scale: 1, y: 0 }}
             exit={{ opacity: 0, scale: 0.94, y: 16 }}
             transition={{ type: 'spring', damping: 26, stiffness: 320 }}
-            className="relative w-full max-w-2xl rounded-3xl bg-white shadow-2xl border border-[#e1e6e5] overflow-hidden my-auto max-h-[92vh] flex flex-col"
+            className={`relative w-full ${
+              step === 3 ? 'max-w-2xl' : 'max-w-4xl'
+            } rounded-3xl bg-white shadow-2xl border border-[#e1e6e5] overflow-hidden my-auto max-h-[94vh] flex flex-col`}
             onClick={(e) => e.stopPropagation()}
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
           >
             {/* Top Progress Bar & Close Button */}
-            <div className="pt-5 px-6 pb-2 flex-none">
+            <div className="pt-4 px-5 sm:px-6 pb-1.5 flex-none">
               <div className="flex items-center justify-between gap-4">
                 {/* 2-Segment Progress Bar */}
                 <div className="flex-1 flex items-center gap-2">
@@ -723,7 +725,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
             </div>
 
             {/* Modal Scrollable Content */}
-            <div className="p-6 pt-3 overflow-y-auto flex-1">
+            <div className="px-5 sm:px-6 pt-1.5 pb-4 overflow-y-auto flex-1">
               {/* ------------------------------------------------------------ */}
               {/* PART 1 (Image 1)                                             */}
               {/* ------------------------------------------------------------ */}
@@ -731,16 +733,16 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                 <div>
                   <h2
                     id={titleId}
-                    className="text-2xl sm:text-[26px] font-black text-[#0b383e] tracking-tight leading-snug mb-1"
+                    className="text-xl sm:text-[22px] font-black text-[#0b383e] tracking-tight leading-snug mb-0.5"
                   >
                     Get a Free Treatment Opinion
                   </h2>
-                  <p className="text-xs sm:text-sm text-gray-600 leading-relaxed mb-6">
+                  <p className="text-xs sm:text-[13px] text-gray-600 leading-relaxed mb-3">
                     Tell us about your treatment needs — our care team will reach out within 24 hours.
                   </p>
 
                   {apiError && (
-                    <div className="mb-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs flex items-center gap-2">
+                    <div className="mb-3 p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs flex items-center gap-2">
                       <AlertCircle className="w-4 h-4 flex-none text-red-600" />
                       <span>{apiError}</span>
                     </div>
@@ -752,51 +754,91 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                       e.preventDefault();
                       handleContinue();
                     }}
-                    className="space-y-4"
+                    className="space-y-2"
                   >
-                    {/* Full Name */}
-                    <div>
-                      <label
-                        htmlFor={`${titleId}-fullName`}
-                        className="block text-xs font-bold text-gray-800 mb-1.5"
-                      >
-                        Full name <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        id={`${titleId}-fullName`}
-                        type="text"
-                        autoComplete="name"
-                        maxLength={VALIDATION_LIMITS.NAME_MAX}
-                        placeholder="Enter full name"
-                        aria-invalid={!!errors.fullName}
-                        aria-describedby={
-                          errors.fullName ? `${titleId}-fullName-error` : undefined
-                        }
-                        {...register('fullName')}
-                        className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 ${
-                          errors.fullName
-                            ? 'border-red-500 focus:ring-2 focus:ring-red-200'
-                            : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
-                        }`}
-                      />
-                      {errors.fullName && (
-                        <p
-                          id={`${titleId}-fullName-error`}
-                          role="alert"
-                          className="mt-1 text-xs text-red-600 font-medium"
+                    {/* Full Name & Email (2 Columns) */}
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                      {/* Full Name */}
+                      <div>
+                        <label
+                          htmlFor={`${titleId}-fullName`}
+                          className="block text-xs font-bold text-gray-800 mb-1"
                         >
-                          {errors.fullName.message}
-                        </p>
-                      )}
+                          Full name <span className="text-red-500">*</span>
+                        </label>
+                        <input
+                          id={`${titleId}-fullName`}
+                          type="text"
+                          autoComplete="name"
+                          maxLength={VALIDATION_LIMITS.NAME_MAX}
+                          placeholder="Enter full name"
+                          aria-invalid={!!errors.fullName}
+                          aria-describedby={
+                            errors.fullName ? `${titleId}-fullName-error` : undefined
+                          }
+                          {...register('fullName')}
+                          className={`w-full px-3.5 py-2 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 ${
+                            errors.fullName
+                              ? 'border-red-500 focus:ring-2 focus:ring-red-200'
+                              : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
+                          }`}
+                        />
+                        {errors.fullName && (
+                          <p
+                            id={`${titleId}-fullName-error`}
+                            role="alert"
+                            className="mt-1 text-xs text-red-600 font-medium"
+                          >
+                            {errors.fullName.message}
+                          </p>
+                        )}
+                      </div>
+
+                      {/* Email */}
+                      <div>
+                        <label
+                          htmlFor={`${titleId}-email`}
+                          className="block text-xs font-bold text-gray-800 mb-1"
+                        >
+                          Email <span className="text-red-500">*</span>
+                        </label>
+                        <input
+                          id={`${titleId}-email`}
+                          type="email"
+                          inputMode="email"
+                          autoComplete="email"
+                          maxLength={VALIDATION_LIMITS.EMAIL_MAX}
+                          placeholder="Enter email address"
+                          aria-invalid={!!errors.email}
+                          aria-describedby={
+                            errors.email ? `${titleId}-email-error` : undefined
+                          }
+                          {...register('email')}
+                          className={`w-full px-3.5 py-2 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 ${
+                            errors.email
+                              ? 'border-red-500 focus:ring-2 focus:ring-red-200'
+                              : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
+                          }`}
+                        />
+                        {errors.email && (
+                          <p
+                            id={`${titleId}-email-error`}
+                            role="alert"
+                            className="mt-1 text-xs text-red-600 font-medium"
+                          >
+                            {errors.email.message}
+                          </p>
+                        )}
+                      </div>
                     </div>
 
                     {/* Country & Phone (2 Columns) */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                       {/* Country */}
                       <div>
                         <label
                           htmlFor={`${titleId}-country`}
-                          className="block text-xs font-bold text-gray-800 mb-1.5"
+                          className="block text-xs font-bold text-gray-800 mb-1"
                         >
                           Country <span className="text-red-500">*</span>
                         </label>
@@ -815,7 +857,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                               }
                             },
                           })}
-                          className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white ${
+                          className={`w-full px-3.5 py-2 rounded-xl border text-sm transition-all outline-none bg-white ${
                             errors.country
                               ? 'border-red-500 focus:ring-2 focus:ring-red-200'
                               : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
@@ -843,7 +885,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                       <div>
                         <label
                           htmlFor={`${titleId}-phone`}
-                          className="block text-xs font-bold text-gray-800 mb-1.5"
+                          className="block text-xs font-bold text-gray-800 mb-1"
                         >
                           Phone / WhatsApp <span className="text-red-500">*</span>
                         </label>
@@ -874,7 +916,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                                       sanitizeCustomCountryCode(e.target.value, field.value ?? '')
                                     )
                                   }
-                                  className={`w-24 shrink-0 px-3 py-3 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 ${
+                                  className={`w-24 shrink-0 px-3 py-2 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 ${
                                     errors.phoneCustomCountryCode
                                       ? 'border-red-500 focus:ring-2 focus:ring-red-200'
                                       : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
@@ -888,7 +930,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                               aria-label="Country code"
                               disabled
                               value={derivedPhoneCode}
-                              className={`w-[84px] shrink-0 appearance-none px-3 py-3 rounded-xl border border-gray-200 text-sm text-center transition-all outline-none bg-gray-50 cursor-not-allowed ${
+                              className={`w-[84px] shrink-0 appearance-none px-3 py-2 rounded-xl border border-gray-200 text-sm text-center transition-all outline-none bg-gray-50 cursor-not-allowed ${
                                 isNoCountrySelected ? 'text-gray-400' : 'text-gray-800'
                               }`}
                             >
@@ -943,7 +985,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                                     });
                                   }
                                 }}
-                                className={`flex-1 min-w-0 px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 ${
+                                className={`flex-1 min-w-0 px-3.5 py-2 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 ${
                                   errors.phone
                                     ? 'border-red-500 focus:ring-2 focus:ring-red-200'
                                     : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
@@ -969,7 +1011,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                       <div>
                         <label
                           htmlFor={`${titleId}-countryOther`}
-                          className="block text-xs font-bold text-gray-800 mb-1.5"
+                          className="block text-xs font-bold text-gray-800 mb-1"
                         >
                           Enter your country name <span className="text-red-500">*</span>
                         </label>
@@ -986,7 +1028,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                               : undefined
                           }
                           {...register('countryOther')}
-                          className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 ${
+                          className={`w-full px-3.5 py-2 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 ${
                             errors.countryOther
                               ? 'border-red-500 focus:ring-2 focus:ring-red-200'
                               : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
@@ -1004,291 +1046,264 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                       </div>
                     )}
 
-                    {/* Email */}
-                    <div>
-                      <label
-                        htmlFor={`${titleId}-email`}
-                        className="block text-xs font-bold text-gray-800 mb-1.5"
-                      >
-                        Email <span className="text-red-500">*</span>
-                      </label>
-                      <input
-                        id={`${titleId}-email`}
-                        type="email"
-                        inputMode="email"
-                        autoComplete="email"
-                        maxLength={VALIDATION_LIMITS.EMAIL_MAX}
-                        placeholder="Enter email address"
-                        aria-invalid={!!errors.email}
-                        aria-describedby={
-                          errors.email ? `${titleId}-email-error` : undefined
-                        }
-                        {...register('email')}
-                        className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 ${
-                          errors.email
-                            ? 'border-red-500 focus:ring-2 focus:ring-red-200'
-                            : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
-                        }`}
-                      />
-                      {errors.email && (
-                        <p
-                          id={`${titleId}-email-error`}
-                          role="alert"
-                          className="mt-1 text-xs text-red-600 font-medium"
+                    {/* Specialty & Package (2 Columns when catalog is available) */}
+                    <div className={`grid grid-cols-1 ${hasCatalog ? 'sm:grid-cols-2' : ''} gap-3`}>
+                      {/* Specialty (from the catalog in context) */}
+                      <div>
+                        <div className="flex items-center justify-between mb-1">
+                          <label
+                            htmlFor={`${titleId}-treatment`}
+                            className="block text-xs font-bold text-gray-800"
+                          >
+                            Specialty <span className="text-red-500">*</span>
+                          </label>
+                          {catalog.isLoading && (
+                            <span className="inline-flex items-center gap-1 text-[11px] text-gray-500">
+                              <Loader2 className="w-3 h-3 animate-spin text-[#0b383e]" />
+                              Loading...
+                            </span>
+                          )}
+                        </div>
+                        <select
+                          id={`${titleId}-treatment`}
+                          disabled={catalog.isLoading}
+                          aria-invalid={!!errors.treatmentCategory}
+                          aria-describedby={
+                            errors.treatmentCategory
+                              ? `${titleId}-treatment-error`
+                              : undefined
+                          }
+                          {...register('treatmentCategory', {
+                            onChange: () => {
+                              pickedTreatmentRef.current = true;
+                              // Another specialty's packages do not apply.
+                              setValue('packageKey', '');
+                              clearErrors('packageKey');
+                            },
+                          })}
+                          className={`w-full px-3.5 py-2 rounded-xl border text-sm transition-all outline-none bg-white ${
+                            errors.treatmentCategory
+                              ? 'border-red-500 focus:ring-2 focus:ring-red-200'
+                              : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
+                          }`}
                         >
-                          {errors.email.message}
-                        </p>
-                      )}
-                    </div>
-
-                    {/* Specialty (from the catalog in context) */}
-                    <div>
-                      <div className="flex items-center justify-between mb-1.5">
-                        <label
-                          htmlFor={`${titleId}-treatment`}
-                          className="block text-xs font-bold text-gray-800"
-                        >
-                          Specialty <span className="text-red-500">*</span>
-                        </label>
-                        {catalog.isLoading && (
-                          <span className="inline-flex items-center gap-1 text-[11px] text-gray-500">
-                            <Loader2 className="w-3 h-3 animate-spin text-[#0b383e]" />
-                            Loading...
-                          </span>
+                          <option value="Select">
+                            {catalog.isLoading ? 'Loading specialties...' : 'Select'}
+                          </option>
+                          {catalog.specialties.map((specialty) => (
+                            <option key={specialty.id} value={specialty.id}>
+                              {specialty.name}
+                            </option>
+                          ))}
+                        </select>
+                        {errors.treatmentCategory && (
+                          <p
+                            id={`${titleId}-treatment-error`}
+                            role="alert"
+                            className="mt-1 text-xs text-red-600 font-medium"
+                          >
+                            {errors.treatmentCategory.message}
+                          </p>
+                        )}
+                        {catalog.isError && !hasCatalog && (
+                          <div className="mt-1.5 flex items-center justify-between text-[11px] text-red-700 bg-red-50 p-2 rounded-lg border border-red-200">
+                            <span>Unable to load specialties. Please retry.</span>
+                            {catalog.refetch && (
+                              <button
+                                type="button"
+                                onClick={() => catalog.refetch?.()}
+                                className="font-bold underline ml-2 hover:text-red-900 cursor-pointer"
+                              >
+                                Retry
+                              </button>
+                            )}
+                          </div>
                         )}
                       </div>
-                      <select
-                        id={`${titleId}-treatment`}
-                        disabled={catalog.isLoading}
-                        aria-invalid={!!errors.treatmentCategory}
-                        aria-describedby={
-                          errors.treatmentCategory
-                            ? `${titleId}-treatment-error`
-                            : undefined
-                        }
-                        {...register('treatmentCategory', {
-                          onChange: () => {
-                            pickedTreatmentRef.current = true;
-                            // Another specialty's packages do not apply.
-                            setValue('packageKey', '');
-                            clearErrors('packageKey');
-                          },
-                        })}
-                        className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white ${
-                          errors.treatmentCategory
-                            ? 'border-red-500 focus:ring-2 focus:ring-red-200'
-                            : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
-                        }`}
-                      >
-                        <option value="Select">
-                          {catalog.isLoading ? 'Loading specialties...' : 'Select'}
-                        </option>
-                        {catalog.specialties.map((specialty) => (
-                          <option key={specialty.id} value={specialty.id}>
-                            {specialty.name}
-                          </option>
-                        ))}
-                      </select>
-                      {errors.treatmentCategory && (
-                        <p
-                          id={`${titleId}-treatment-error`}
-                          role="alert"
-                          className="mt-1 text-xs text-red-600 font-medium"
-                        >
-                          {errors.treatmentCategory.message}
-                        </p>
-                      )}
-                      {catalog.isError && !hasCatalog && (
-                        <div className="mt-1.5 flex items-center justify-between text-[11px] text-red-700 bg-red-50 p-2 rounded-lg border border-red-200">
-                          <span>Unable to load specialties. Please retry.</span>
-                          {catalog.refetch && (
-                            <button
-                              type="button"
-                              onClick={() => catalog.refetch?.()}
-                              className="font-bold underline ml-2 hover:text-red-900 cursor-pointer"
+
+                      {/* Package: the chosen specialty's, from the catalog */}
+                      {hasCatalog && (
+                        <div>
+                          <label
+                            htmlFor={`${titleId}-package`}
+                            className="block text-xs font-bold text-gray-800 mb-1"
+                          >
+                            Package <span className="font-normal text-gray-500">(optional)</span>
+                          </label>
+                          <select
+                            id={`${titleId}-package`}
+                            disabled={specialtyPackages.length === 0}
+                            aria-invalid={!!errors.packageKey}
+                            aria-describedby={
+                              errors.packageKey ? `${titleId}-package-error` : undefined
+                            }
+                            {...register('packageKey', {
+                              onChange: () => {
+                                pickedTreatmentRef.current = true;
+                              },
+                            })}
+                            className={`w-full px-3.5 py-2 rounded-xl border text-sm transition-all outline-none bg-white disabled:bg-gray-50 disabled:text-gray-400 ${
+                              errors.packageKey
+                                ? 'border-red-500 focus:ring-2 focus:ring-red-200'
+                                : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
+                            }`}
+                          >
+                            {/* The default: no package. A real choice, so it can be picked back. */}
+                            <option value="">
+                              {chosenSpecialty === 'Select'
+                                ? 'Select a specialty first'
+                                : specialtyPackages.length === 0
+                                  ? 'No packages for this specialty'
+                                  : 'Optional'}
+                            </option>
+                            {specialtyPackages.map((pkg) => (
+                              <option key={pkg.id} value={pkg.id}>
+                                {pkg.name}
+                              </option>
+                            ))}
+                          </select>
+                          {errors.packageKey && (
+                            <p
+                              id={`${titleId}-package-error`}
+                              role="alert"
+                              className="mt-1 text-xs text-red-600 font-medium"
                             >
-                              Retry
-                            </button>
+                              {errors.packageKey.message}
+                            </p>
                           )}
                         </div>
                       )}
                     </div>
 
-                    {/* Package: the chosen specialty's, from the catalog */}
-                    {hasCatalog && (
+                    {/* Where did you hear about Your Medicare Trip? + Conditional Other (2 Columns when Other) */}
+                    <div
+                      className={`grid grid-cols-1 ${
+                        selectedReferralKey === 'other' ? 'sm:grid-cols-2' : ''
+                      } gap-3`}
+                    >
+                      {/* Where did you hear about Your Medicare Trip? (Loaded dynamically from API) */}
                       <div>
-                        <label
-                          htmlFor={`${titleId}-package`}
-                          className="block text-xs font-bold text-gray-800 mb-1.5"
-                        >
-                          Package <span className="font-normal text-gray-500">(optional)</span>
-                        </label>
+                        <div className="flex items-center justify-between mb-1">
+                          <label
+                            htmlFor={`${titleId}-referral`}
+                            className="block text-xs font-bold text-gray-800"
+                          >
+                            Where did you hear about Your Medicare Trip?{' '}
+                            <span className="text-red-500">*</span>
+                          </label>
+                          {isLoadingReferralSources && (
+                            <span className="inline-flex items-center gap-1 text-[11px] text-gray-500">
+                              <Loader2 className="w-3 h-3 animate-spin text-[#0b383e]" />
+                              Loading...
+                            </span>
+                          )}
+                        </div>
                         <select
-                          id={`${titleId}-package`}
-                          disabled={specialtyPackages.length === 0}
-                          aria-invalid={!!errors.packageKey}
+                          id={`${titleId}-referral`}
+                          aria-invalid={!!errors.referralSourceKey}
                           aria-describedby={
-                            errors.packageKey ? `${titleId}-package-error` : undefined
+                            errors.referralSourceKey
+                              ? `${titleId}-referral-error`
+                              : undefined
                           }
-                          {...register('packageKey', {
-                            onChange: () => {
-                              pickedTreatmentRef.current = true;
-                            },
-                          })}
-                          className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white disabled:bg-gray-50 disabled:text-gray-400 ${
-                            errors.packageKey
+                          {...register('referralSourceKey')}
+                          disabled={isLoadingReferralSources}
+                          className={`w-full px-3.5 py-2 rounded-xl border text-sm transition-all outline-none bg-white ${
+                            errors.referralSourceKey
                               ? 'border-red-500 focus:ring-2 focus:ring-red-200'
                               : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
                           }`}
                         >
-                          {/* The default: no package. A real choice, so it can be picked back. */}
-                          <option value="">
-                            {chosenSpecialty === 'Select'
-                              ? 'Select a specialty first'
-                              : specialtyPackages.length === 0
-                                ? 'No packages for this specialty'
-                                : 'Optional'}
+                          <option value="Select">
+                            {isLoadingReferralSources
+                              ? 'Loading options...'
+                              : 'Select an option'}
                           </option>
-                          {specialtyPackages.map((pkg) => (
-                            <option key={pkg.id} value={pkg.id}>
-                              {pkg.name}
-                            </option>
-                          ))}
+                          {referralSources.map((source, index) => {
+                            const optionValue = source.partnerId
+                              ? `partner:${source.partnerId}`
+                              : source.value;
+                            return (
+                              <option
+                                key={`${optionValue}-${index}`}
+                                value={optionValue}
+                              >
+                                {source.label}
+                              </option>
+                            );
+                          })}
                         </select>
-                        {errors.packageKey && (
+                        {errors.referralSourceKey && (
                           <p
-                            id={`${titleId}-package-error`}
+                            id={`${titleId}-referral-error`}
                             role="alert"
                             className="mt-1 text-xs text-red-600 font-medium"
                           >
-                            {errors.packageKey.message}
+                            {errors.referralSourceKey.message}
                           </p>
                         )}
-                      </div>
-                    )}
-
-                    {/* Where did you hear about Your Medicare Trip? (Loaded dynamically from API) */}
-                    <div>
-                      <div className="flex items-center justify-between mb-1.5">
-                        <label
-                          htmlFor={`${titleId}-referral`}
-                          className="block text-xs font-bold text-gray-800"
-                        >
-                          Where did you hear about Your Medicare Trip?{' '}
-                          <span className="text-red-500">*</span>
-                        </label>
-                        {isLoadingReferralSources && (
-                          <span className="inline-flex items-center gap-1 text-[11px] text-gray-500">
-                            <Loader2 className="w-3 h-3 animate-spin text-[#0b383e]" />
-                            Loading...
-                          </span>
+                        {isReferralSourcesError && (
+                          <div className="mt-1.5 flex items-center justify-between text-[11px] text-red-700 bg-red-50 p-2 rounded-lg border border-red-200">
+                            <span>
+                              {axios.isAxiosError(referralSourcesQueryError)
+                                ? referralSourcesQueryError.response?.data?.message ||
+                                  referralSourcesQueryError.message
+                                : 'Unable to load referral sources. Please retry.'}
+                            </span>
+                            <button
+                              type="button"
+                              onClick={() => refetchReferralSources()}
+                              className="font-bold underline ml-2 hover:text-red-900 cursor-pointer"
+                            >
+                              Retry
+                            </button>
+                          </div>
                         )}
                       </div>
-                      <select
-                        id={`${titleId}-referral`}
-                        aria-invalid={!!errors.referralSourceKey}
-                        aria-describedby={
-                          errors.referralSourceKey
-                            ? `${titleId}-referral-error`
-                            : undefined
-                        }
-                        {...register('referralSourceKey')}
-                        disabled={isLoadingReferralSources}
-                        className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white ${
-                          errors.referralSourceKey
-                            ? 'border-red-500 focus:ring-2 focus:ring-red-200'
-                            : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
-                        }`}
-                      >
-                        <option value="Select">
-                          {isLoadingReferralSources
-                            ? 'Loading options...'
-                            : 'Select an option'}
-                        </option>
-                        {referralSources.map((source, index) => {
-                          const optionValue = source.partnerId
-                            ? `partner:${source.partnerId}`
-                            : source.value;
-                          return (
-                            <option
-                              key={`${optionValue}-${index}`}
-                              value={optionValue}
-                            >
-                              {source.label}
-                            </option>
-                          );
-                        })}
-                      </select>
-                      {errors.referralSourceKey && (
-                        <p
-                          id={`${titleId}-referral-error`}
-                          role="alert"
-                          className="mt-1 text-xs text-red-600 font-medium"
-                        >
-                          {errors.referralSourceKey.message}
-                        </p>
-                      )}
-                      {isReferralSourcesError && (
-                        <div className="mt-1.5 flex items-center justify-between text-[11px] text-red-700 bg-red-50 p-2 rounded-lg border border-red-200">
-                          <span>
-                            {axios.isAxiosError(referralSourcesQueryError)
-                              ? referralSourcesQueryError.response?.data?.message ||
-                                referralSourcesQueryError.message
-                              : 'Unable to load referral sources. Please retry.'}
-                          </span>
-                          <button
-                            type="button"
-                            onClick={() => refetchReferralSources()}
-                            className="font-bold underline ml-2 hover:text-red-900 cursor-pointer"
+
+                      {/* Conditional Other input */}
+                      {selectedReferralKey === 'other' && (
+                        <div>
+                          <label
+                            htmlFor={`${titleId}-referralOther`}
+                            className="block text-xs font-bold text-gray-800 mb-1"
                           >
-                            Retry
-                          </button>
+                            Please specify <span className="text-red-500">*</span>
+                          </label>
+                          <input
+                            id={`${titleId}-referralOther`}
+                            type="text"
+                            maxLength={VALIDATION_LIMITS.SHORT_TEXT_MAX}
+                            placeholder="Please tell us where you heard about us"
+                            aria-invalid={!!errors.referralSourceOther}
+                            aria-describedby={
+                              errors.referralSourceOther
+                                ? `${titleId}-referralOther-error`
+                                : undefined
+                            }
+                            {...register('referralSourceOther')}
+                            className={`w-full px-3.5 py-2 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 ${
+                              errors.referralSourceOther
+                                ? 'border-red-500 focus:ring-2 focus:ring-red-200'
+                                : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
+                            }`}
+                          />
+                          {errors.referralSourceOther && (
+                            <p
+                              id={`${titleId}-referralOther-error`}
+                              role="alert"
+                              className="mt-1 text-xs text-red-600 font-medium"
+                            >
+                              {errors.referralSourceOther.message}
+                            </p>
+                          )}
                         </div>
                       )}
                     </div>
 
-                    {/* Conditional Other input */}
-                    {selectedReferralKey === 'other' && (
-                      <div>
-                        <label
-                          htmlFor={`${titleId}-referralOther`}
-                          className="block text-xs font-bold text-gray-800 mb-1.5"
-                        >
-                          Please specify <span className="text-red-500">*</span>
-                        </label>
-                        <input
-                          id={`${titleId}-referralOther`}
-                          type="text"
-                          maxLength={VALIDATION_LIMITS.SHORT_TEXT_MAX}
-                          placeholder="Please tell us where you heard about us"
-                          aria-invalid={!!errors.referralSourceOther}
-                          aria-describedby={
-                            errors.referralSourceOther
-                              ? `${titleId}-referralOther-error`
-                              : undefined
-                          }
-                          {...register('referralSourceOther')}
-                          className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 ${
-                            errors.referralSourceOther
-                              ? 'border-red-500 focus:ring-2 focus:ring-red-200'
-                              : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
-                          }`}
-                        />
-                        {errors.referralSourceOther && (
-                          <p
-                            id={`${titleId}-referralOther-error`}
-                            role="alert"
-                            className="mt-1 text-xs text-red-600 font-medium"
-                          >
-                            {errors.referralSourceOther.message}
-                          </p>
-                        )}
-                      </div>
-                    )}
-
                     {/* Tell us more (optional) */}
                     <div>
-                      <div className="flex items-center justify-between mb-1.5">
+                      <div className="flex items-center justify-between mb-1">
                         <label
                           htmlFor={`${titleId}-tellUsMore`}
                           className="block text-xs font-bold text-gray-800"
@@ -1301,7 +1316,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                       </div>
                       <textarea
                         id={`${titleId}-tellUsMore`}
-                        rows={3}
+                        rows={2}
                         maxLength={VALIDATION_LIMITS.LONG_TEXT_MAX}
                         placeholder="Enter any details about your condition or requirements"
                         aria-invalid={!!errors.tellUsMore}
@@ -1309,7 +1324,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                           errors.tellUsMore ? `${titleId}-tellUsMore-error` : undefined
                         }
                         {...register('tellUsMore')}
-                        className={`w-full px-4 py-3 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 resize-none ${
+                        className={`w-full px-3.5 py-2 rounded-xl border text-sm transition-all outline-none bg-white placeholder:text-gray-400 resize-none ${
                           errors.tellUsMore
                             ? 'border-red-500 focus:ring-2 focus:ring-red-200'
                             : 'border-gray-200 focus:border-[#0b383e] focus:ring-2 focus:ring-[#0b383e]/10'
@@ -1378,10 +1393,10 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                     </div>
 
                     {/* Continue Button */}
-                    <div className="pt-2">
+                    <div className="pt-1">
                       <button
                         type="submit"
-                        className="w-full py-3.5 px-6 rounded-xl bg-[#0b383e] hover:bg-[#095458] text-white font-extrabold tracking-wider text-xs uppercase shadow-md hover:shadow-lg transition-all cursor-pointer"
+                        className="w-full py-3 px-6 rounded-xl bg-[#0b383e] hover:bg-[#095458] text-white font-extrabold tracking-wider text-xs uppercase shadow-md hover:shadow-lg transition-all cursor-pointer"
                       >
                         CONTINUE
                       </button>
@@ -1397,22 +1412,22 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                 <div>
                   <h2
                     id={titleId}
-                    className="text-2xl sm:text-[25px] font-black text-[#0b383e] tracking-tight leading-snug mb-5"
+                    className="text-xl sm:text-[22px] font-black text-[#0b383e] tracking-tight leading-snug mb-3"
                   >
                     Thank you. A few more questions for the hospital:
                   </h2>
 
                   {apiError && (
-                    <div className="mb-4 p-3.5 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs flex items-center gap-2">
+                    <div className="mb-3 p-3 rounded-xl bg-red-50 border border-red-200 text-red-800 text-xs flex items-center gap-2">
                       <AlertCircle className="w-4 h-4 flex-none text-red-600" />
                       <span>{apiError}</span>
                     </div>
                   )}
 
-                  <form noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-5">
+                  <form noValidate onSubmit={handleSubmit(onSubmit)} className="space-y-3">
                     {/* Patient Date of Birth (MM-DD-YYYY in UI -> YYYY-MM-DD in DB) */}
-                    <div>
-                      <div className="flex items-center justify-between mb-1.5">
+                    <div className="sm:w-[calc(50%-0.25rem)]">
+                      <div className="flex items-center justify-between mb-1">
                         <label
                           htmlFor={`${titleId}-patientDob`}
                           className="block text-xs font-bold text-gray-800"
@@ -1451,7 +1466,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
                     {/* Question 1: Doctor Budget Preference */}
                     <div>
-                      <label className="block text-xs font-bold text-gray-800 mb-2">
+                      <label className="block text-xs font-bold text-gray-800 mb-1.5">
                         1. What kind of doctors shall we recommend you?{' '}
                         <span className="text-red-500">*</span>
                       </label>
@@ -1459,21 +1474,21 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                         name="doctorBudgetPreference"
                         control={control}
                         render={({ field }) => (
-                          <div className="space-y-2">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             {DOCTOR_BUDGET_OPTIONS.map((opt) => {
                               const isChecked = field.value === opt;
                               return (
                                 <label
                                   key={opt}
                                   onClick={() => field.onChange(opt)}
-                                  className={`flex items-start gap-3 p-3.5 rounded-xl border text-xs sm:text-sm cursor-pointer transition-all ${
+                                  className={`flex items-center gap-2.5 px-3.5 py-2 rounded-xl border text-xs sm:text-[13px] cursor-pointer transition-all ${
                                     isChecked
                                       ? 'border-[#0b383e] bg-[#0b383e]/5 ring-1 ring-[#0b383e]'
                                       : 'border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50/60'
                                   }`}
                                 >
                                   <div
-                                    className={`w-4 h-4 rounded-full border flex items-center justify-center flex-none mt-0.5 ${
+                                    className={`w-4 h-4 rounded-full border flex items-center justify-center flex-none ${
                                       isChecked
                                         ? 'border-[#0b383e]'
                                         : 'border-gray-300'
@@ -1501,7 +1516,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
                     {/* Question 2: Treatment Timeline */}
                     <div>
-                      <label className="block text-xs font-bold text-gray-800 mb-2">
+                      <label className="block text-xs font-bold text-gray-800 mb-1.5">
                         2. How soon do you plan for this treatment?{' '}
                         <span className="text-red-500">*</span>
                       </label>
@@ -1509,21 +1524,21 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                         name="treatmentTimeline"
                         control={control}
                         render={({ field }) => (
-                          <div className="space-y-2">
+                          <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
                             {TIMELINE_OPTIONS.map((opt) => {
                               const isChecked = field.value === opt;
                               return (
                                 <label
                                   key={opt}
                                   onClick={() => field.onChange(opt)}
-                                  className={`flex items-start gap-3 p-3.5 rounded-xl border text-xs sm:text-sm cursor-pointer transition-all ${
+                                  className={`flex items-center gap-2.5 px-3.5 py-2 rounded-xl border text-xs sm:text-[13px] cursor-pointer transition-all ${
                                     isChecked
                                       ? 'border-[#0b383e] bg-[#0b383e]/5 ring-1 ring-[#0b383e]'
                                       : 'border-gray-200 bg-white hover:border-gray-300 hover:bg-gray-50/60'
                                   }`}
                                 >
                                   <div
-                                    className={`w-4 h-4 rounded-full border flex items-center justify-center flex-none mt-0.5 ${
+                                    className={`w-4 h-4 rounded-full border flex items-center justify-center flex-none ${
                                       isChecked
                                         ? 'border-[#0b383e]'
                                         : 'border-gray-300'
@@ -1550,21 +1565,21 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                     </div>
 
                     {/* Back & Submit Buttons */}
-                    <div className="pt-2 flex items-center gap-3">
+                    <div className="pt-1 flex items-center gap-3">
                       <button
                         type="button"
                         onClick={() => {
                           setApiError(null);
                           setStep(1);
                         }}
-                        className="px-6 py-3.5 rounded-xl border border-gray-300 hover:bg-gray-100 text-gray-700 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
+                        className="px-6 py-3 rounded-xl border border-gray-300 hover:bg-gray-100 text-gray-700 font-bold text-xs uppercase tracking-wider transition-colors cursor-pointer"
                       >
                         Back
                       </button>
                       <button
                         type="submit"
                         disabled={isSubmitting}
-                        className="flex-1 py-3.5 px-6 rounded-xl bg-[#0b383e] hover:bg-[#095458] text-white font-extrabold text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
+                        className="flex-1 py-3 px-6 rounded-xl border border-transparent bg-[#0b383e] hover:bg-[#095458] text-white font-extrabold text-xs uppercase tracking-wider shadow-md hover:shadow-lg transition-all cursor-pointer flex items-center justify-center gap-2 disabled:opacity-70 disabled:cursor-not-allowed"
                       >
                         {isSubmitting ? (
                           <>
