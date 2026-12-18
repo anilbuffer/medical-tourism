@@ -1,7 +1,6 @@
 'use client';
 
 import React, { useEffect, useState, useId, useCallback, useRef } from 'react';
-import Link from 'next/link';
 import { motion, AnimatePresence } from 'framer-motion';
 import { X, Check, Loader2, AlertCircle } from 'lucide-react';
 import { useForm, Controller } from 'react-hook-form';
@@ -43,6 +42,8 @@ import {
   validateConditionalOtherField,
 } from '@/lib/validation';
 import { DobPicker } from '@/components/ui/DobPicker';
+import { PrivacyPolicyModal } from '@/components/PrivacyPolicyModal';
+import { TermsOfUseModal } from '@/components/TermsOfUseModal';
 
 const PHONE_CODE_OPTIONS = COUNTRIES.filter((c) => c.code !== 'OT').map((c) => ({
   code: c.code,
@@ -301,6 +302,13 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   preselectedSpecialty,
 }) => {
   const titleId = useId();
+  const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
+  const [isTermsOpen, setIsTermsOpen] = useState(false);
+  const isLegalModalOpenRef = useRef(false);
+
+  useEffect(() => {
+    isLegalModalOpenRef.current = isPrivacyOpen || isTermsOpen;
+  }, [isPrivacyOpen, isTermsOpen]);
 
   const [step, setStep] = useState<1 | 2 | 3>(1);
   const [apiError, setApiError] = useState<string | null>(null);
@@ -486,6 +494,8 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
 
   // Handle Close
   const handleClose = useCallback(() => {
+    setIsPrivacyOpen(false);
+    setIsTermsOpen(false);
     onClose();
   }, [onClose]);
 
@@ -496,7 +506,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
       document.body.style.overflow = 'hidden';
 
       const onKeyDown = (e: KeyboardEvent) => {
-        if (e.key === 'Escape') {
+        if (e.key === 'Escape' && !isLegalModalOpenRef.current) {
           handleClose();
         }
       };
@@ -674,7 +684,8 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
   };
 
   return (
-    <AnimatePresence>
+    <>
+      <AnimatePresence>
       {isOpen && (
         <motion.div
           initial={{ opacity: 0 }}
@@ -1357,27 +1368,29 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                         />
                         <span className="text-xs text-gray-600 leading-tight">
                           I agree to the{' '}
-                          <Link
-                            href="/privacy-policy"
+                          <button
+                            type="button"
                             onClick={(e) => {
+                              e.preventDefault();
                               e.stopPropagation();
-                              handleClose();
+                              setIsPrivacyOpen(true);
                             }}
-                            className="underline hover:text-[#0b383e] transition-colors"
+                            className="inline p-0 m-0 bg-transparent border-0 text-xs font-normal leading-tight text-inherit underline hover:text-[#0b383e] transition-colors cursor-pointer"
                           >
                             privacy policy
-                          </Link>{' '}
+                          </button>{' '}
                           and{' '}
-                          <Link
-                            href="/terms-of-use"
+                          <button
+                            type="button"
                             onClick={(e) => {
+                              e.preventDefault();
                               e.stopPropagation();
-                              handleClose();
+                              setIsTermsOpen(true);
                             }}
-                            className="underline hover:text-[#0b383e] transition-colors"
+                            className="inline p-0 m-0 bg-transparent border-0 text-xs font-normal leading-tight text-inherit underline hover:text-[#0b383e] transition-colors cursor-pointer"
                           >
                             terms of use
-                          </Link>{' '}
+                          </button>{' '}
                           to contacted about my enquiry.
                         </span>
                       </label>
@@ -1683,5 +1696,15 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
         </motion.div>
       )}
     </AnimatePresence>
+
+    <PrivacyPolicyModal
+      isOpen={isPrivacyOpen}
+      onClose={() => setIsPrivacyOpen(false)}
+    />
+    <TermsOfUseModal
+      isOpen={isTermsOpen}
+      onClose={() => setIsTermsOpen(false)}
+    />
+  </>
   );
 };

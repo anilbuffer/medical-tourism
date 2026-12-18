@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { PageHero } from '@/components/PageHero';
 import { OpenConsultationButton } from '@/components/OpenConsultationButton';
+import { PrivacyPolicyLink } from '@/components/PrivacyPolicyLink';
 import { VideoConsultationCard } from '@/components/VideoConsultationCard';
 import { WhatsAppCard } from '@/components/WhatsAppCard';
 import { WHATSAPP_URL } from '@/constants/whatsapp';
@@ -189,9 +190,7 @@ const FAQ_GROUPS: FAQGroup[] = [
         answer: (
           <span>
             We collect only what is strictly necessary to plan your care, share it solely with the registered doctors and hospitals directly involved in your treatment, and protect it under India&apos;s Digital Personal Data Protection Act, 2023. See our{' '}
-            <Link href="/privacy-policy" className="text-[#095458] underline font-semibold hover:text-[#0b383e]">
-              Privacy Policy
-            </Link>
+            <PrivacyPolicyLink />
             .
           </span>
         ),
