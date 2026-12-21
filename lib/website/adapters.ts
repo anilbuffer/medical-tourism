@@ -1,5 +1,6 @@
 import type {
   Doctor,
+  EntityVideo,
   Hospital,
   LocationPrice,
   SpecialtyItem,
@@ -16,6 +17,7 @@ import type {
   PublicSpecialtyRef,
   PublicTreatment,
   PublicTreatmentCard,
+  PublicVideo,
 } from './types';
 
 /**
@@ -223,6 +225,7 @@ export function toHospitalItem(hospital: PublicHospital): Hospital {
     accreditations: hospital.accreditations,
     treatments: hospital.treatments.map((treatment) => treatment.slug),
     about: hospital.about ?? '',
+    videos: toEntityVideos(hospital.videos),
   };
 }
 
@@ -270,5 +273,24 @@ export function toDoctorItem(doctor: PublicDoctor): Doctor {
     procedures: doctor.procedures,
     registration: doctor.registration,
     gender: doctor.gender,
+    videos: toEntityVideos(doctor.videos),
   };
+}
+
+function derivePoster(videoUrl: string): string | null {
+  const match = videoUrl
+    .trim()
+    .match(/^(https:\/\/res\.cloudinary\.com\/[^/]+\/video\/upload\/)(.+)\.[^./?]+$/i);
+  return match ? `${match[1]}so_1,f_jpg/${match[2]}.jpg` : null;
+}
+
+function toEntityVideos(videos?: PublicVideo[]): EntityVideo[] {
+  return (videos ?? []).map((video) => ({
+    id: video.id,
+    title: video.title,
+    videoUrl: video.videoUrl,
+    posterUrl: video.posterUrl ?? derivePoster(video.videoUrl),
+    tag: video.tag,
+    duration: video.duration,
+  }));
 }

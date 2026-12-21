@@ -111,11 +111,21 @@ export interface PublicTreatment extends PublicTreatmentCard {
   doctors: PublicDoctorCard[];
 }
 
+export interface PublicVideo {
+  id: string;
+  title: string;
+  videoUrl: string;
+  posterUrl: string | null;
+  tag: string | null;
+  duration: string | null;
+}
+
 export interface PublicHospital extends PublicHospitalCard {
   about: string | null;
   accreditations: string[];
   treatments: PublicTreatmentCard[];
   doctors: PublicDoctorCard[];
+  videos?: PublicVideo[];
 }
 
 export interface PublicDoctor extends PublicDoctorCard {
@@ -132,6 +142,7 @@ export interface PublicDoctor extends PublicDoctorCard {
   memberships: string[];
   publications: string[];
   treatments: PublicTreatmentRef[];
+  videos?: PublicVideo[];
 }
 
 export interface PublicSitemapEntry {

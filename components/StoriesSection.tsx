@@ -7,6 +7,7 @@ import { Play, ChevronLeft, ChevronRight, X, CheckCircle2 } from 'lucide-react';
 import useEmblaCarousel, { UseEmblaCarouselType } from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import { STORIES_SECTION } from '@/data/storiesData';
+import { getYouTubeEmbedUrl, isDirectVideoUrl } from '@/lib/website/video';
 import { CountryFlag } from './CountryFlag';
 
 interface StoriesSectionProps {
@@ -94,23 +95,6 @@ export const StoriesSection: React.FC<StoriesSectionProps> = () => {
       emblaApi.plugins()?.autoplay?.reset();
     }
   }, [emblaApi]);
-
-  const isDirectVideo = (url: string) => {
-    return url.endsWith('.mp4') || url.endsWith('.webm') || url.includes('/testimonials/videos/');
-  };
-
-  const getYouTubeEmbedUrl = (url: string) => {
-    if (!url) return '';
-    if (url.includes('watch?v=')) {
-      const id = url.split('watch?v=')[1]?.split('&')[0];
-      return `https://www.youtube.com/embed/${id}?autoplay=1`;
-    }
-    if (url.includes('youtu.be/')) {
-      const id = url.split('youtu.be/')[1]?.split('?')[0];
-      return `https://www.youtube.com/embed/${id}?autoplay=1`;
-    }
-    return url;
-  };
 
   return (
     <section id="stories" className="py-20 lg:py-28 bg-surface-dim overflow-hidden">
@@ -270,7 +254,7 @@ export const StoriesSection: React.FC<StoriesSectionProps> = () => {
               exit={{ opacity: 0, scale: 0.92, y: 20 }}
               transition={{ type: 'spring', damping: 25, stiffness: 300 }}
               className={`relative w-full ${
-                isDirectVideo(activeVideo.url) ? 'max-w-md sm:max-w-lg' : 'max-w-4xl'
+                isDirectVideoUrl(activeVideo.url) ? 'max-w-md sm:max-w-lg' : 'max-w-4xl'
               } bg-black rounded-3xl overflow-hidden shadow-2xl border border-white/20`}
               onClick={e => e.stopPropagation()}
             >
@@ -286,7 +270,7 @@ export const StoriesSection: React.FC<StoriesSectionProps> = () => {
                 </button>
               </div>
 
-              {isDirectVideo(activeVideo.url) ? (
+              {isDirectVideoUrl(activeVideo.url) ? (
                 <div className="relative w-full bg-black flex items-center justify-center p-0">
                   <video
                     src={activeVideo.url}

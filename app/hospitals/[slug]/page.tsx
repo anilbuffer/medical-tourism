@@ -3,6 +3,7 @@ import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { PageHero } from '@/components/PageHero';
 import { OpenConsultationButton } from '@/components/OpenConsultationButton';
+import { EntityVideosSection } from '@/components/EntityVideosSection';
 import { VideoConsultationCard } from '@/components/VideoConsultationCard';
 import { WhatsAppCard } from '@/components/WhatsAppCard';
 import type { Doctor, HospitalTreatment } from '@/types';
@@ -377,7 +378,16 @@ export default async function HospitalDetailPage({ params }: HospitalPageProps) 
               </section>
             )}
 
-            {/* 4. What We Handle For You */}
+            {/* 4. Videos */}
+            {(hospital.videos?.length ?? 0) > 0 && (
+              <EntityVideosSection
+                videos={hospital.videos!}
+                title={`Inside ${hospital.short || hospital.name}`}
+                subtitle={`Watch patient stories and walkthroughs from ${hospital.name}.`}
+              />
+            )}
+
+            {/* 5. What We Handle For You */}
             <section className="bg-white border border-[#e6ecea] rounded-[24px] sm:rounded-[28px] p-6 sm:p-8 shadow-[0_1px_3px_rgba(11,56,62,0.04)]">
               <h2
                 className="text-[24px] sm:text-[28px] font-bold tracking-tight mb-4"

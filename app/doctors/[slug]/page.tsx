@@ -2,6 +2,7 @@ import Link from 'next/link';
 import Image from 'next/image';
 import { notFound } from 'next/navigation';
 import { OpenConsultationButton } from '@/components/OpenConsultationButton';
+import { EntityVideosSection } from '@/components/EntityVideosSection';
 import { VideoConsultationCard } from '@/components/VideoConsultationCard';
 import { WhatsAppCard } from '@/components/WhatsAppCard';
 import type { DoctorTreatment } from '@/types';
@@ -581,7 +582,18 @@ export default async function DoctorDetailPage({ params }: DoctorPageProps) {
                 </div>
               )}
 
-              {/* 11. How a consultation works */}
+              {/* 11. Doctor & Procedure Videos (Conditional) */}
+              {(doctor.videos?.length ?? 0) > 0 && (
+                <div className="border-b border-[#eef2f1] pb-10">
+                  <EntityVideosSection
+                    videos={doctor.videos!}
+                    title={`Videos with ${doctor.shortName || doctor.name}`}
+                    subtitle={`Hear directly from ${doctor.name} and explore procedures performed.`}
+                  />
+                </div>
+              )}
+
+              {/* 12. How a consultation works */}
               <div>
                 <h2 className="text-[24px] sm:text-[28px] font-bold tracking-tight text-[#0b383e] flex items-center gap-2.5 mb-5">
                   <Clock className="w-6 h-6 text-[#095458]" />

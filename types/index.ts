@@ -123,6 +123,15 @@ export interface DoctorTreatment {
   priceNote?: string;
 }
 
+export interface EntityVideo {
+  id: string;
+  title: string;
+  videoUrl: string;
+  posterUrl: string | null;
+  tag: string | null;
+  duration: string | null;
+}
+
 export interface Doctor {
   slug: string;
   name: string;
@@ -153,6 +162,7 @@ export interface Doctor {
   procedures?: string[];
   registration?: string | null;
   gender?: string | null;
+  videos?: EntityVideo[];
 }
 
 export interface DoctorMember {
@@ -204,6 +214,7 @@ export interface Hospital {
   specialties: string[];
   treatments: string[];
   about: string;
+  videos?: EntityVideo[];
 }
 
 /* ------------------------------------------------------------------ */
