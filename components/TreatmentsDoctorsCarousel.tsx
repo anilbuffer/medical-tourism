@@ -6,6 +6,7 @@ import Image from 'next/image';
 import { ChevronLeft, ChevronRight, Stethoscope, ArrowRight, User, Building2 } from 'lucide-react';
 import useEmblaCarousel, { UseEmblaCarouselType } from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
+import { useViewportAutoplay } from '@/hooks/useViewportAutoplay';
 import type { Doctor, Hospital, SpecialtyItem } from '@/types';
 
 interface TreatmentsDoctorsCarouselProps {
@@ -90,11 +91,14 @@ export const TreatmentsDoctorsCarousel: React.FC<TreatmentsDoctorsCarouselProps>
     [
       Autoplay({
         delay: 4500,
+        playOnInit: false,
         stopOnInteraction: false,
         stopOnMouseEnter: true,
       }),
     ]
   );
+
+  const { sectionRef } = useViewportAutoplay<HTMLDivElement>({ emblaApi });
 
   const onSelect = useCallback((api: UseEmblaCarouselType[1]) => {
     if (!api) return;
@@ -148,7 +152,7 @@ export const TreatmentsDoctorsCarousel: React.FC<TreatmentsDoctorsCarouselProps>
   const activeHospitalLabel = activeHospital ? activeHospital.short || activeHospital.name : null;
 
   return (
-    <div className="w-full">
+    <div ref={sectionRef} className="w-full">
       {/* Header and Controls */}
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-6 mb-8 sm:mb-10">
         <div>

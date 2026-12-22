@@ -8,6 +8,7 @@ import { ChevronLeft, ChevronRight, Stethoscope, Sparkles, User, HeartPulse, Smi
 import useEmblaCarousel, { UseEmblaCarouselType } from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import { DOCTORS_SECTION } from '@/data/doctorsData';
+import { useViewportAutoplay } from '@/hooks/useViewportAutoplay';
 import type { Doctor, Hospital, SpecialtyItem } from '@/types';
 
 function matchesDoctorCategory(member: Doctor, category: string): boolean {
@@ -53,11 +54,14 @@ export const DoctorsSection: React.FC<DoctorsSectionProps> = ({
     [
       Autoplay({
         delay: 4000,
+        playOnInit: false,
         stopOnInteraction: false,
         stopOnMouseEnter: true,
       }),
     ]
   );
+
+  const { sectionRef } = useViewportAutoplay({ emblaApi });
 
   const hospitalLabels = useMemo(() => {
     const map: Record<string, string> = {};
@@ -170,7 +174,7 @@ export const DoctorsSection: React.FC<DoctorsSectionProps> = ({
   };
 
   return (
-    <section id="doctors" className="py-20 lg:py-28 bg-surface-base overflow-hidden border-t border-gray-100">
+    <section ref={sectionRef} id="doctors" className="py-20 lg:py-28 bg-surface-base overflow-hidden border-t border-gray-100">
       
       {/* Top Header Container */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 sm:mb-10">

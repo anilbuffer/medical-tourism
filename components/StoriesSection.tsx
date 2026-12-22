@@ -7,6 +7,7 @@ import { Play, ChevronLeft, ChevronRight, X, CheckCircle2 } from 'lucide-react';
 import useEmblaCarousel, { UseEmblaCarouselType } from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import { STORIES_SECTION } from '@/data/storiesData';
+import { useViewportAutoplay } from '@/hooks/useViewportAutoplay';
 import { getYouTubeEmbedUrl, isDirectVideoUrl } from '@/lib/website/video';
 import { CountryFlag } from './CountryFlag';
 
@@ -30,11 +31,17 @@ export const StoriesSection: React.FC<StoriesSectionProps> = () => {
     [
       Autoplay({
         delay: 4500,
+        playOnInit: false,
         stopOnInteraction: false,
         stopOnMouseEnter: true,
       }),
     ]
   );
+
+  const { sectionRef } = useViewportAutoplay({
+    emblaApi,
+    paused: Boolean(activeVideo),
+  });
 
   const displayCards = STORIES_SECTION.cards;
 
@@ -65,16 +72,6 @@ export const StoriesSection: React.FC<StoriesSectionProps> = () => {
     };
   }, [emblaApi, onSelect, displayCards]);
 
-  useEffect(() => {
-    const autoplay = emblaApi?.plugins()?.autoplay;
-    if (!autoplay) return;
-    if (activeVideo) {
-      autoplay.stop();
-    } else {
-      autoplay.reset();
-    }
-  }, [activeVideo, emblaApi]);
-
   // Scroll Previous: only goes backward when possible, CANNOT go to last item from start
   const scrollPrev = useCallback(() => {
     if (emblaApi && emblaApi.canScrollPrev()) {
@@ -97,7 +94,7 @@ export const StoriesSection: React.FC<StoriesSectionProps> = () => {
   }, [emblaApi]);
 
   return (
-    <section id="stories" className="py-20 lg:py-28 bg-surface-dim overflow-hidden">
+    <section ref={sectionRef} id="stories" className="py-20 lg:py-28 bg-surface-dim overflow-hidden">
       
       {/* Top Header Container */}
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mb-8 sm:mb-10">

@@ -6,6 +6,7 @@ import { motion, AnimatePresence } from 'framer-motion';
 import useEmblaCarousel, { type UseEmblaCarouselType } from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import { ChevronLeft, ChevronRight, Play, Video, X } from 'lucide-react';
+import { useViewportAutoplay } from '@/hooks/useViewportAutoplay';
 import { getYouTubeEmbedUrl, isDirectVideoUrl } from '@/lib/website/video';
 import type { EntityVideo } from '@/types';
 
@@ -34,11 +35,17 @@ export const EntityVideosSection: React.FC<EntityVideosSectionProps> = ({
     [
       Autoplay({
         delay: 4500,
+        playOnInit: false,
         stopOnInteraction: false,
         stopOnMouseEnter: true,
       }),
     ],
   );
+
+  const { sectionRef } = useViewportAutoplay({
+    emblaApi,
+    paused: Boolean(activeVideo),
+  });
 
   const onSelect = useCallback((api: UseEmblaCarouselType[1]) => {
     if (!api) return;
@@ -62,16 +69,6 @@ export const EntityVideosSection: React.FC<EntityVideosSectionProps> = ({
       emblaApi.off('resize', onSelect);
     };
   }, [emblaApi, onSelect, videos]);
-
-  useEffect(() => {
-    const autoplay = emblaApi?.plugins()?.autoplay;
-    if (!autoplay) return;
-    if (activeVideo) {
-      autoplay.stop();
-    } else {
-      autoplay.reset();
-    }
-  }, [activeVideo, emblaApi]);
 
   useEffect(() => {
     if (!activeVideo) return;
@@ -104,7 +101,7 @@ export const EntityVideosSection: React.FC<EntityVideosSectionProps> = ({
   const showArrows = !prevBtnDisabled || !nextBtnDisabled;
 
   return (
-    <section>
+    <section ref={sectionRef}>
       <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-6">
         <div>
           <h2
