@@ -613,7 +613,7 @@ export default async function DoctorDetailPage({ params }: DoctorPageProps) {
                     },
                     {
                       step: '03',
-                      title: '30-Min Video Consultation',
+                      title: '30-Min Video Consultation (Optional)',
                       desc: 'Discuss surgical techniques, expected recovery, hospital options, and ask all your questions.'
                     },
                     {

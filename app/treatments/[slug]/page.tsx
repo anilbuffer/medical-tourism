@@ -199,7 +199,7 @@ export default async function TreatmentDetailPage({ params }: Props) {
               specialty={treatment.spec}
               className="inline-flex items-center gap-2 px-6 py-3.5 rounded-full font-bold text-sm bg-white/10 text-white hover:bg-white/20 transition-colors border border-white/20 cursor-pointer"
             >
-              <span>Free video consultation</span>
+              <span>Free video consultation (Optional)</span>
             </OpenConsultationButton>
           </div>
         }

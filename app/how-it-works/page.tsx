@@ -44,7 +44,7 @@ const STEPS = [
   },
   {
     step: '02',
-    title: 'Doctor review & free video consultation',
+    title: 'Doctor review & free video consultation (Optional)',
     description:
       'Your case is reviewed by a doctor, then you meet the specialist and your coordinator on a 30-minute video call. Bring your questions and your family.',
     meta: 'Within 2–3 days',
