@@ -7,6 +7,7 @@ import useEmblaCarousel, { type UseEmblaCarouselType } from 'embla-carousel-reac
 import Autoplay from 'embla-carousel-autoplay';
 import { ChevronLeft, ChevronRight, Play, Video, X } from 'lucide-react';
 import { useViewportAutoplay } from '@/hooks/useViewportAutoplay';
+import { useHorizontalWheel } from '@/hooks/useHorizontalWheel';
 import { getYouTubeEmbedUrl, isDirectVideoUrl } from '@/lib/website/video';
 import type { EntityVideo } from '@/types';
 
@@ -96,6 +97,14 @@ export const EntityVideosSection: React.FC<EntityVideosSectionProps> = ({
     emblaApi.plugins()?.autoplay?.reset();
   }, [emblaApi]);
 
+  useHorizontalWheel({
+    target: emblaApi?.rootNode() ?? null,
+    canScroll: () => Boolean(emblaApi && emblaApi.scrollSnapList().length > 1),
+    enabled: !activeVideo,
+    onPrev: scrollPrev,
+    onNext: scrollNext,
+  });
+
   if (videos.length === 0) return null;
 
   const showArrows = !prevBtnDisabled || !nextBtnDisabled;
@@ -149,7 +158,7 @@ export const EntityVideosSection: React.FC<EntityVideosSectionProps> = ({
       </div>
 
       <div
-        className="overflow-hidden w-full cursor-grab active:cursor-grabbing py-1"
+        className="overflow-hidden overscroll-x-contain w-full cursor-grab active:cursor-grabbing py-1"
         ref={emblaRef}
       >
         <div className="flex -ml-5 touch-pan-y">

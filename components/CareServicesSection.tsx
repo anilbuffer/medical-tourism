@@ -16,6 +16,7 @@ import {
 import useEmblaCarousel, { UseEmblaCarouselType } from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import { useViewportAutoplay } from '@/hooks/useViewportAutoplay';
+import { useHorizontalWheel } from '@/hooks/useHorizontalWheel';
 
 interface ServiceCardData {
   id: string;
@@ -150,12 +151,25 @@ export const CareServicesSection: React.FC = () => {
   }, [emblaApi, onSelect]);
 
   const scrollPrev = useCallback(() => {
-    if (emblaApi) emblaApi.scrollPrev();
+    if (emblaApi && emblaApi.canScrollPrev()) {
+      emblaApi.scrollPrev();
+      emblaApi.plugins()?.autoplay?.stop();
+    }
   }, [emblaApi]);
 
   const scrollNext = useCallback(() => {
-    if (emblaApi) emblaApi.scrollNext();
+    if (emblaApi && emblaApi.canScrollNext()) {
+      emblaApi.scrollNext();
+      emblaApi.plugins()?.autoplay?.stop();
+    }
   }, [emblaApi]);
+
+  useHorizontalWheel({
+    target: emblaApi?.rootNode() ?? null,
+    canScroll: () => Boolean(emblaApi && emblaApi.scrollSnapList().length > 1),
+    onPrev: scrollPrev,
+    onNext: scrollNext,
+  });
 
   return (
     <section 
@@ -256,7 +270,7 @@ export const CareServicesSection: React.FC = () => {
 
         {/* Embla Viewport (Matching DoctorsSection / HospitalsSection pattern) */}
         <div 
-          className="overflow-hidden w-full cursor-grab active:cursor-grabbing px-4 sm:px-6 lg:px-8 xl:px-[calc((100vw-86rem)/2+2rem)] pt-4 pb-4"
+          className="overflow-hidden overscroll-x-contain w-full cursor-grab active:cursor-grabbing px-4 sm:px-6 lg:px-8 xl:px-[calc((100vw-86rem)/2+2rem)] pt-4 pb-4"
           ref={emblaRef}
         >
           {/* Embla Container */}

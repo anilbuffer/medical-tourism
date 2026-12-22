@@ -8,6 +8,7 @@ import useEmblaCarousel, { UseEmblaCarouselType } from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import { BLOGS } from '@/data/blogsData';
 import { useViewportAutoplay } from '@/hooks/useViewportAutoplay';
+import { useHorizontalWheel } from '@/hooks/useHorizontalWheel';
 import { BlogCard } from './BlogCard';
 
 const MAX_CAROUSEL_BLOGS = 10;
@@ -96,6 +97,13 @@ export const BlogsSection: React.FC = () => {
       emblaApi.plugins()?.autoplay?.reset();
     }
   }, [emblaApi]);
+
+  useHorizontalWheel({
+    target: emblaApi?.rootNode() ?? null,
+    canScroll: () => Boolean(emblaApi && emblaApi.scrollSnapList().length > 1),
+    onPrev: scrollPrev,
+    onNext: scrollNext,
+  });
 
   if (latestBlogs.length === 0) {
     return null;
@@ -201,7 +209,7 @@ export const BlogsSection: React.FC = () => {
         className="w-full relative"
       >
         <div
-          className="overflow-hidden w-full cursor-grab active:cursor-grabbing px-4 sm:px-6 lg:px-8 xl:px-[calc((100vw-80rem)/2+2rem)] py-3"
+          className="overflow-hidden overscroll-x-contain w-full cursor-grab active:cursor-grabbing px-4 sm:px-6 lg:px-8 xl:px-[calc((100vw-80rem)/2+2rem)] py-3"
           ref={emblaRef}
         >
           <div className="flex -ml-6 touch-pan-y items-stretch">

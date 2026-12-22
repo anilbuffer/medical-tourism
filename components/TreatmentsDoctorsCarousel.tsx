@@ -7,6 +7,7 @@ import { ChevronLeft, ChevronRight, Stethoscope, ArrowRight, User, Building2 } f
 import useEmblaCarousel, { UseEmblaCarouselType } from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import { useViewportAutoplay } from '@/hooks/useViewportAutoplay';
+import { useHorizontalWheel } from '@/hooks/useHorizontalWheel';
 import type { Doctor, Hospital, SpecialtyItem } from '@/types';
 
 interface TreatmentsDoctorsCarouselProps {
@@ -143,6 +144,13 @@ export const TreatmentsDoctorsCarousel: React.FC<TreatmentsDoctorsCarouselProps>
     }
   }, [emblaApi]);
 
+  useHorizontalWheel({
+    target: emblaApi?.rootNode() ?? null,
+    canScroll: () => Boolean(emblaApi && emblaApi.scrollSnapList().length > 1),
+    onPrev: scrollPrev,
+    onNext: scrollNext,
+  });
+
   if (filteredDoctors.length === 0 && !activeHospital) {
     return null;
   }
@@ -236,7 +244,7 @@ export const TreatmentsDoctorsCarousel: React.FC<TreatmentsDoctorsCarouselProps>
         </div>
       ) : (
       /* Embla Slider Viewport */
-      <div className="overflow-hidden w-full -mx-4 px-4 sm:mx-0 sm:px-0 py-2" ref={emblaRef}>
+      <div className="overflow-hidden overscroll-x-contain w-full -mx-4 px-4 sm:mx-0 sm:px-0 py-2" ref={emblaRef}>
         <div className="flex -ml-5 sm:-ml-6 touch-pan-y items-stretch">
           {filteredDoctors.map((doc: Doctor) => (
             <div
