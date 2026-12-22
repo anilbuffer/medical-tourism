@@ -8,6 +8,7 @@ import useEmblaCarousel, { UseEmblaCarouselType } from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import { STORIES_SECTION } from '@/data/storiesData';
 import { useViewportAutoplay } from '@/hooks/useViewportAutoplay';
+import { useHorizontalWheel } from '@/hooks/useHorizontalWheel';
 import { getYouTubeEmbedUrl, isDirectVideoUrl } from '@/lib/website/video';
 import { CountryFlag } from './CountryFlag';
 
@@ -93,6 +94,14 @@ export const StoriesSection: React.FC<StoriesSectionProps> = () => {
     }
   }, [emblaApi]);
 
+  useHorizontalWheel({
+    target: emblaApi?.rootNode() ?? null,
+    canScroll: () => Boolean(emblaApi && emblaApi.scrollSnapList().length > 1),
+    enabled: !activeVideo,
+    onPrev: scrollPrev,
+    onNext: scrollNext,
+  });
+
   return (
     <section ref={sectionRef} id="stories" className="py-20 lg:py-28 bg-surface-dim overflow-hidden">
       
@@ -174,7 +183,7 @@ export const StoriesSection: React.FC<StoriesSectionProps> = () => {
         className="w-full relative"
       >
         <div 
-          className="overflow-hidden w-full cursor-grab active:cursor-grabbing px-4 sm:px-6 lg:px-8 xl:px-[calc((100vw-80rem)/2+2rem)] py-3" 
+          className="overflow-hidden overscroll-x-contain w-full cursor-grab active:cursor-grabbing px-4 sm:px-6 lg:px-8 xl:px-[calc((100vw-80rem)/2+2rem)] py-3" 
           ref={emblaRef}
         >
           <div className="flex -ml-6 touch-pan-y">

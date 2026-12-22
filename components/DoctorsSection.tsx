@@ -9,6 +9,7 @@ import useEmblaCarousel, { UseEmblaCarouselType } from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import { DOCTORS_SECTION } from '@/data/doctorsData';
 import { useViewportAutoplay } from '@/hooks/useViewportAutoplay';
+import { useHorizontalWheel } from '@/hooks/useHorizontalWheel';
 import type { Doctor, Hospital, SpecialtyItem } from '@/types';
 
 function matchesDoctorCategory(member: Doctor, category: string): boolean {
@@ -149,6 +150,13 @@ export const DoctorsSection: React.FC<DoctorsSectionProps> = ({
       emblaApi.plugins()?.autoplay?.reset();
     }
   }, [emblaApi]);
+
+  useHorizontalWheel({
+    target: emblaApi?.rootNode() ?? null,
+    canScroll: () => Boolean(emblaApi && emblaApi.scrollSnapList().length > 1),
+    onPrev: scrollPrev,
+    onNext: scrollNext,
+  });
 
   const getCategoryIcon = (cat: string) => {
     switch (cat) {
@@ -302,7 +310,7 @@ export const DoctorsSection: React.FC<DoctorsSectionProps> = ({
         className="w-full relative"
       >
         <div 
-          className="overflow-hidden w-full cursor-grab active:cursor-grabbing px-4 sm:px-6 lg:px-8 xl:px-[calc((100vw-80rem)/2+2rem)] py-3" 
+          className="overflow-hidden overscroll-x-contain w-full cursor-grab active:cursor-grabbing px-4 sm:px-6 lg:px-8 xl:px-[calc((100vw-80rem)/2+2rem)] py-3" 
           ref={emblaRef}
         >
           <div className="flex -ml-6 touch-pan-y items-stretch">

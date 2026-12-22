@@ -6,6 +6,7 @@ import Link from 'next/link';
 import { motion, useInView } from 'framer-motion';
 import { ChevronLeft, ChevronRight, MapPin } from 'lucide-react';
 import { HOSPITALS_SECTION } from '@/data/hospitalsData';
+import { useHorizontalWheel } from '@/hooks/useHorizontalWheel';
 import { getHospitalDisplayMeta } from '@/lib/website/hospitalDisplay';
 import type { HomeHospitalCard } from '@/lib/website/home';
 
@@ -43,6 +44,7 @@ export const HospitalsSection: React.FC<HospitalsSectionProps> = ({ onOpenConsul
   const hasDraggedRef = useRef<boolean>(false);
 
   const touchStartXRef = useRef<number | null>(null);
+  const stageRef = useRef<HTMLDivElement>(null);
 
   const locationTabs = useMemo(() => {
     const tabs: { id: string; label: string }[] = [{ id: 'all', label: 'All' }];
@@ -97,6 +99,13 @@ export const HospitalsSection: React.FC<HospitalsSectionProps> = ({ onOpenConsul
   const scrollPrev = useCallback(() => {
     goToIndex((prev) => (prev - 1 + total) % total);
   }, [goToIndex, total]);
+
+  useHorizontalWheel({
+    targetRef: stageRef,
+    canScroll: total > 1,
+    onPrev: scrollPrev,
+    onNext: scrollNext,
+  });
 
   // Pause autoplay and reset drag state when tab is hidden or minimized
   useEffect(() => {
@@ -299,7 +308,8 @@ export const HospitalsSection: React.FC<HospitalsSectionProps> = ({ onOpenConsul
         onMouseLeave={onMouseLeaveStage}
       >
         <div 
-          className={`relative w-full h-[500px] sm:h-[540px] md:h-[580px] flex items-center justify-center overflow-hidden transition-cursor ${
+          ref={stageRef}
+          className={`relative w-full h-[500px] sm:h-[540px] md:h-[580px] flex items-center justify-center overflow-hidden overscroll-x-contain transition-cursor ${
             isMouseDown ? 'cursor-grabbing' : 'cursor-grab'
           }`}
           style={{ perspective: '1600px' }}
