@@ -230,6 +230,18 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({ code = '', market = ''
     );
   }
 
+  if (c === 'GN' || m === 'guinea') {
+    return (
+      <FlagFrame title="Guinea" className={className}>
+        <svg viewBox="0 0 900 600" className="w-full h-full block">
+          <rect width="300" height="600" fill="#CE1126" />
+          <rect x="300" width="300" height="600" fill="#FCD116" />
+          <rect x="600" width="300" height="600" fill="#009460" />
+        </svg>
+      </FlagFrame>
+    );
+  }
+
   return (
     <FlagFrame title="Global" className={`bg-sky-700 text-white ${className}`}>
       <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 stroke-current fill-none" strokeWidth="2">

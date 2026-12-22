@@ -3,6 +3,17 @@ export const STORIES_SECTION = {
   headingLine2: "Told by our patients.",
   cards: [
     {
+      id: "livasa-video-gn-10",
+      treatment: "Cardiology — Angiography & Stent Angioplasty",
+      originCountry: "Guinea",
+      originFlagCode: "gn",
+      poster: {
+        src: "/testimonials/posters/v-10.jpg",
+      },
+      videoUrl: "/testimonials/videos/v-10.mp4",
+      videoDuration: "0:57",
+    },
+    {
       id: "icube-video-uk-02",
       treatment: "Dental Tourism & Implants",
       originCountry: "UK",
