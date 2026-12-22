@@ -3,6 +3,17 @@ export const STORIES_SECTION = {
   headingLine2: "Told by our patients.",
   cards: [
     {
+      id: "livasa-video-in-11",
+      treatment: "Neurosurgery — Spine Surgery (Sciatica)",
+      originCountry: "India",
+      originFlagCode: "in",
+      poster: {
+        src: "/testimonials/posters/v-11.jpg",
+      },
+      videoUrl: "/testimonials/videos/v-11.mp4",
+      videoDuration: "1:33",
+    },
+    {
       id: "livasa-video-gn-10",
       treatment: "Cardiology — Angiography & Stent Angioplasty",
       originCountry: "Guinea",
