@@ -7,6 +7,7 @@ import { ChevronLeft, ChevronRight, BookOpen } from 'lucide-react';
 import useEmblaCarousel, { UseEmblaCarouselType } from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
 import { BLOGS } from '@/data/blogsData';
+import { useViewportAutoplay } from '@/hooks/useViewportAutoplay';
 import { BlogCard } from './BlogCard';
 
 const MAX_CAROUSEL_BLOGS = 10;
@@ -25,11 +26,14 @@ export const BlogsSection: React.FC = () => {
     [
       Autoplay({
         delay: 4000,
+        playOnInit: false,
         stopOnInteraction: false,
         stopOnMouseEnter: true,
       }),
     ]
   );
+
+  const { sectionRef } = useViewportAutoplay({ emblaApi });
 
   const latestBlogs = useMemo(() => {
     return [...BLOGS]
@@ -99,6 +103,7 @@ export const BlogsSection: React.FC = () => {
 
   return (
     <section
+      ref={sectionRef}
       id="blogs"
       className="py-20 lg:py-28 bg-surface-base overflow-hidden border-t border-b border-gray-100"
     >

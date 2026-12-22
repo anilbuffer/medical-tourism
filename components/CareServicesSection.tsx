@@ -15,6 +15,7 @@ import {
 } from 'lucide-react';
 import useEmblaCarousel, { UseEmblaCarouselType } from 'embla-carousel-react';
 import Autoplay from 'embla-carousel-autoplay';
+import { useViewportAutoplay } from '@/hooks/useViewportAutoplay';
 
 interface ServiceCardData {
   id: string;
@@ -119,11 +120,14 @@ export const CareServicesSection: React.FC = () => {
     [
       Autoplay({
         delay: 5000,
+        playOnInit: false,
         stopOnInteraction: true,
         stopOnMouseEnter: true,
       }),
     ]
   );
+
+  const { sectionRef } = useViewportAutoplay({ emblaApi });
 
   const onSelect = useCallback((api: UseEmblaCarouselType[1]) => {
     if (!api) return;
@@ -155,6 +159,7 @@ export const CareServicesSection: React.FC = () => {
 
   return (
     <section 
+      ref={sectionRef}
       id="care-services" 
       className="relative py-20 sm:py-24 lg:py-28 bg-[#fafcfb] overflow-hidden select-none"
     >
