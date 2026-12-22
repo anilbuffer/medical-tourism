@@ -95,8 +95,10 @@ export function AppProviders({ children }: { children: ReactNode }) {
       })
   );
 
-  const [selectedCountry, setSelectedCountry] = useState<CountryOption>(COUNTRIES[0]);
-  const [otherComparisonCountry, setOtherComparisonCountry] = useState<string>('Saudi Arabia');
+  const [selectedCountry, setSelectedCountry] = useState<CountryOption>(
+    () => COUNTRIES.find((c) => c.code === 'US') ?? COUNTRIES[0]
+  );
+  const [otherComparisonCountry, setOtherComparisonCountry] = useState<string>('USA');
   const [selectedSpecialty, setSelectedSpecialtyState] = useState<string>('');
   const [selectedSpecialtySlug, setSelectedSpecialtySlug] = useState<string>('');
   const [selectedPackageId, setSelectedPackageId] = useState<string | null>(null);
