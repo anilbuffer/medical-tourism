@@ -1,6 +1,8 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { HeroSection } from '@/components/HeroSection';
+import { PatientJourneySection } from '@/components/PatientJourneySection';
+import { PackageIncludedSection } from '@/components/PackageIncludedSection';
 import { CareServicesSection } from '@/components/CareServicesSection';
 import { WhyTmtcSection } from '@/components/WhyTmtcSection';
 import {
@@ -70,7 +72,13 @@ export default function HomePage() {
   return (
     <main className="min-h-screen bg-surface-base text-high flex flex-col font-sans transition-colors duration-300">
       {/* Hero Section */}
-      <HeroSection />
+      <HeroSection nextSectionId="patient-journey" />
+
+      {/* Patient Journey Scrolly Section */}
+      <PatientJourneySection />
+
+      {/* What's Included Package Comparison */}
+      <PackageIncludedSection />
 
       {/* Clinical Specialties Accordion (Streamed + isolated error boundary) */}
       <SectionErrorBoundary

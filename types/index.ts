@@ -428,3 +428,81 @@ export interface BlogPost {
   faqs?: BlogFaqItem[];
   references?: Array<string | BlogReference>;
 }
+
+/* ------------------------------------------------------------------ */
+/* Patient Journey & Package Included Types                           */
+/* ------------------------------------------------------------------ */
+
+export interface JourneyStop {
+  id: string;
+  label: string;
+  at: number;
+  photo: string;
+  alt: string;
+  pos: string;
+  crop: string;
+  you: string;
+  we: string[];
+}
+
+export interface PatientJourneyData {
+  headingBefore: string;
+  headingAccent: string;
+  subline: string;
+  whatYouDoLabel: string;
+  whatWeDoLabel: string;
+  coordinator: {
+    photo: string;
+    alt: string;
+    pos: string;
+    awayLabel: string;
+    withYouLabel: string;
+    summaryText: string;
+  };
+  controls: {
+    previousAriaLabel: string;
+    nextPrefix: string;
+    seeWholeTripLabel: string;
+    againLabel: string;
+    ctaLabel: string;
+    ctaHref: string;
+  };
+  hints: {
+    finished: string;
+    stopPrefix: string;
+    ofConnector: string;
+    incompleteSuffix: string;
+  };
+  stops: JourneyStop[];
+}
+
+export type IncludedItemIcon = 'document' | 'plane' | 'car' | 'bed' | 'user' | 'video';
+
+export interface PackageIncludedItem {
+  id: string;
+  label: string;
+  icon: IncludedItemIcon;
+}
+
+export interface PackageIncludedData {
+  headingBefore: string;
+  headingAccent: string;
+  cta: {
+    label: string;
+    href: string;
+  };
+  hospitalCovers: {
+    heading: string;
+    title: string;
+  };
+  packageAdds: {
+    heading: string;
+    items: PackageIncludedItem[];
+  };
+  footnote: {
+    packageNote: string;
+    notIncludedLabel: string;
+    notIncludedItems: string;
+    writtenGuarantee: string;
+  };
+}
