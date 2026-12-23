@@ -173,7 +173,7 @@ export default async function ProcedureDetailPage({ params }: Props) {
           price: treatment.priceFrom,
           availability: 'https://schema.org/InStock',
           description:
-            'Estimated starting cost — includes procedure, hospital stay, and care coordination.',
+            'Estimated starting cost, including procedure, hospital stay, and care coordination.',
           seller: {
             '@type': 'MedicalOrganization',
             '@id': 'https://www.yourmedicaretrip.com/#organization',

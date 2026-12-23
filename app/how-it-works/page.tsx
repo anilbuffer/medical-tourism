@@ -47,7 +47,7 @@ const STEPS = [
     title: 'Doctor review & free video consultation (Optional)',
     description:
       'Your case is reviewed by a doctor, then you meet the specialist and your coordinator on a 30-minute video call. Bring your questions and your family.',
-    meta: 'Within 2–3 days',
+    meta: 'Within 2 to 3 days',
   },
   {
     step: '03',
@@ -61,7 +61,7 @@ const STEPS = [
     title: 'Visa, travel & arrival',
     description:
       "We send the hospital's visa letter, help with your e-Medical Visa and attendant visas, book transfers and meet you at the airport.",
-    meta: '2–4 weeks before travel',
+    meta: '2 to 4 weeks before travel',
   },
   {
     step: '05',

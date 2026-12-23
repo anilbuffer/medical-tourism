@@ -48,7 +48,7 @@ export const SpecialtiesSection: React.FC<SpecialtiesSectionProps> = ({
   pillars,
   defaultOpen,
   title,
-  subtitle = 'World-class surgical care across high-demand procedures — reviewed by senior surgeons before you fly.',
+  subtitle = 'World-class surgical care across high-demand procedures, reviewed by senior surgeons before you fly.',
 }) => {
   const { selectedSpecialty, setSelectedSpecialty } = useSpecialty();
   const [activeKey, setActiveKey] = useState<string>(defaultOpen ?? pillars[0]?.key ?? '');

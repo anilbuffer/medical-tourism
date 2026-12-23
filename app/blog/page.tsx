@@ -19,7 +19,7 @@ export const metadata: Metadata = {
         url: '/images/hero/airport.jpg',
         width: 1200,
         height: 630,
-        alt: 'Blogs - Your Medicare Trip',
+        alt: 'Blogs | Your Medicare Trip',
       },
     ],
   },

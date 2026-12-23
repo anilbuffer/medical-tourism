@@ -268,15 +268,15 @@ function findCatalogSpecialty(
 
 const DOCTOR_BUDGET_OPTIONS = [
   'I am looking for the cheapest option, I have a very strict budget.',
-  'I am somewhat flexible with my budget. I am looking for value for money — good doctor and decent price.',
+  'I am somewhat flexible with my budget. I am looking for value for money, with a good doctor and decent price.',
   'I want the best doctor available. I want 5-star services for myself.',
   'Other',
 ];
 
 const TIMELINE_OPTIONS = [
-  'I am not sure yet. Maybe after 3–4 months.',
+  'I am not sure yet. Maybe after 3 to 4 months.',
   'I already have my dates ready. I am just looking for the right doctor/price from your side.',
-  'Once you help me find the right doctor/price, I can travel in the next 30–45 days.',
+  'Once you help me find the right doctor/price, I can travel in the next 30 to 45 days.',
   'Other',
 ];
 
@@ -749,7 +749,7 @@ export const ConsultationModal: React.FC<ConsultationModalProps> = ({
                     Get a Free Treatment Opinion
                   </h2>
                   <p className="text-xs sm:text-[13px] text-gray-600 leading-relaxed mb-3">
-                    Tell us about your treatment needs — our care team will reach out within 24 hours.
+                    Tell us about your treatment needs, and our care team will reach out within 24 hours.
                   </p>
 
                   {apiError && (

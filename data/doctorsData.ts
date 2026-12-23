@@ -18,7 +18,7 @@ export const FOUNDING_CLINICAL_PARTNER = {
   credentials: 'MBBS, MS',
   honors: 'Gold Medallist & State Awardee',
   imageSrc: '/images/doctors/dr-jaswant-singh.jpg',
-  imageAlt: 'Dr. Jaswant Singh - Founding Clinical Partner',
+  imageAlt: 'Dr. Jaswant Singh, Founding Clinical Partner',
   profileHref: '/doctors/dr-jaswant-singh',
   yearsExperience: '25+ Years',
   surgeriesCompleted: '5,000+',
