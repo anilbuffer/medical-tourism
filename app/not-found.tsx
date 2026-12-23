@@ -4,7 +4,7 @@ import { Compass, Home, Stethoscope, MessageSquare } from 'lucide-react';
 import { WHATSAPP_URL } from '@/constants/whatsapp';
 
 export const metadata: Metadata = {
-  title: '404 - Page Not Found | Your Medicare Trip',
+  title: '404: Page Not Found | Your Medicare Trip',
   description: 'The page you are looking for does not exist or has been moved.',
   robots: {
     index: false,

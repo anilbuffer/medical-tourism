@@ -1,7 +1,6 @@
 import { Suspense } from 'react';
 import Link from 'next/link';
-import Image from 'next/image';
-import { notFound, redirect } from 'next/navigation';
+import { notFound, permanentRedirect } from 'next/navigation';
 import { PageHero } from '@/components/PageHero';
 import { CtaBand } from '@/components/CtaBand';
 import { OpenConsultationButton } from '@/components/OpenConsultationButton';
@@ -21,18 +20,25 @@ import {
   getTreatmentCards,
   getTreatmentPage,
 } from '@/lib/website/data';
-import { absoluteImageUrl } from '@/lib/website/urls';
-import { 
-  ArrowRight, 
-  Check, 
-  X
-} from 'lucide-react';
+import {
+  SITE_URL,
+  absoluteImageUrl,
+  absoluteUrl,
+  procedurePath,
+  specialtyPath,
+} from '@/lib/website/urls';
+import { ArrowRight, Check, X } from 'lucide-react';
 
 interface Props {
   params: Promise<{
     slug: string;
   }>;
 }
+
+const SLUG_REDIRECTS: Record<string, string> = {
+  'spine-surgery': procedurePath('minimal-invasive-spine-surgery'),
+  'cosmetic-surgery': procedurePath('rhinoplasty'),
+};
 
 // Treatments come from the admin portal via the API: the known ones are
 // built ahead, and one added later is rendered on its first visit.
@@ -67,7 +73,7 @@ export async function generateMetadata({ params }: Props) {
   const description =
     treatment.seoDescription ||
     `${treatment.summary} Starting prices, what's included, and how long to plan in India.`;
-  const canonicalUrl = `https://www.yourmedicaretrip.com/treatments/${treatment.slug}`;
+  const canonicalUrl = absoluteUrl(procedurePath(treatment.slug));
   const imageUrl = absoluteImageUrl(treatment.img);
 
   return {
@@ -97,15 +103,10 @@ export async function generateMetadata({ params }: Props) {
   };
 }
 
-const SLUG_REDIRECTS: Record<string, string> = {
-  'spine-surgery': '/treatments/minimal-invasive-spine-surgery',
-  'cosmetic-surgery': '/treatments/rhinoplasty',
-};
-
-export default async function TreatmentDetailPage({ params }: Props) {
+export default async function ProcedureDetailPage({ params }: Props) {
   const { slug } = await params;
   if (SLUG_REDIRECTS[slug]) {
-    redirect(SLUG_REDIRECTS[slug]);
+    permanentRedirect(SLUG_REDIRECTS[slug]);
   }
   const [page, doctors, allHospitals, specialties] = await Promise.all([
     getTreatmentPage(slug),
@@ -119,38 +120,72 @@ export default async function TreatmentDetailPage({ params }: Props) {
   }
 
   const { treatment, hospitals } = page;
-
+  const canonicalUrl = absoluteUrl(procedurePath(treatment.slug));
+  const specialtyUrl = specialtyPath(treatment.spec);
   const isSurgical = ['orthopaedics', 'cosmetic', 'cardiac', 'fertility'].includes(treatment.spec);
 
-  const treatmentJsonLd = {
-    '@context': 'https://schema.org',
-    '@type': 'MedicalProcedure',
-    name: treatment.name,
-    description: treatment.summary || treatment.intro,
-    url: `https://www.yourmedicaretrip.com/treatments/${treatment.slug}`,
-    // procedureType only set for genuinely surgical specialties
-    ...(isSurgical && {
-      procedureType: { '@type': 'MedicalProcedureType', name: 'Surgical Procedure' },
-    }),
-    bodyLocation: treatment.specName,
-    ...(treatment.priceFrom && {
-      offers: {
-        '@type': 'Offer',
-        priceCurrency: 'USD',
-        price: treatment.priceFrom,
-        availability: 'https://schema.org/InStock',
-        description: 'Estimated starting cost — includes procedure, hospital stay, and care coordination.',
-        seller: {
-          '@type': 'MedicalOrganization',
-          '@id': 'https://www.yourmedicaretrip.com/#organization',
-          name: 'Your Medicare Trip',
+  const structuredData = [
+    {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: [
+        {
+          '@type': 'ListItem',
+          position: 1,
+          name: 'Home',
+          item: SITE_URL,
         },
-      },
-    }),
-  };
+        {
+          '@type': 'ListItem',
+          position: 2,
+          name: 'Treatments',
+          item: `${SITE_URL}/treatments`,
+        },
+        {
+          '@type': 'ListItem',
+          position: 3,
+          name: treatment.specName,
+          item: absoluteUrl(specialtyUrl),
+        },
+        {
+          '@type': 'ListItem',
+          position: 4,
+          name: treatment.name,
+          item: canonicalUrl,
+        },
+      ],
+    },
+    {
+      '@context': 'https://schema.org',
+      '@type': 'MedicalProcedure',
+      name: treatment.name,
+      description: treatment.summary || treatment.intro,
+      url: canonicalUrl,
+      // procedureType only set for genuinely surgical specialties
+      ...(isSurgical && {
+        procedureType: { '@type': 'MedicalProcedureType', name: 'Surgical Procedure' },
+      }),
+      bodyLocation: treatment.specName,
+      ...(treatment.priceFrom && {
+        offers: {
+          '@type': 'Offer',
+          priceCurrency: 'USD',
+          price: treatment.priceFrom,
+          availability: 'https://schema.org/InStock',
+          description:
+            'Estimated starting cost, including procedure, hospital stay, and care coordination.',
+          seller: {
+            '@type': 'MedicalOrganization',
+            '@id': 'https://www.yourmedicaretrip.com/#organization',
+            name: 'Your Medicare Trip',
+          },
+        },
+      }),
+    },
+  ];
 
   const whatsappUrl = getWhatsAppUrl(
-    `Hello! I would like to chat about ${treatment.name} treatment.`
+    `Hello! I would like to chat about ${treatment.name} treatment.`,
   );
 
   return (
@@ -162,14 +197,14 @@ export default async function TreatmentDetailPage({ params }: Props) {
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(treatmentJsonLd) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(structuredData) }}
       />
       {/* 1. Page Hero */}
       <PageHero
         bgImage={treatment.img}
         breadcrumbs={[
           { label: 'Treatments', href: '/treatments' },
-          { label: 'Medical treatments', href: '/treatments/medical-treatments' },
+          { label: treatment.specName, href: specialtyUrl },
           { label: treatment.name },
         ]}
         eyebrow={treatment.specName}
@@ -209,10 +244,8 @@ export default async function TreatmentDetailPage({ params }: Props) {
       <section className="py-16 sm:py-24">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
           <div className="grid grid-cols-1 lg:grid-cols-12 gap-12 lg:gap-14 items-start">
-            
             {/* Left Column: Continuous Prose Flow */}
             <div className="lg:col-span-8 prose-content space-y-12">
-              
               {/* Overview */}
               <div>
                 <h2 className="text-[26px] sm:text-[30px] font-bold tracking-tight text-[#0b383e] mb-4">
@@ -418,12 +451,10 @@ export default async function TreatmentDetailPage({ params }: Props) {
                     </Link>
                   </p>
                 )}
-
             </div>
 
             {/* Right Column: Sticky Aside */}
             <aside className="lg:col-span-4 space-y-6 lg:sticky lg:top-28">
-              
               {/* At a glance Card */}
               <div className="bg-white border border-[#e6ecea] rounded-[22px] p-6 shadow-xs">
                 <h3 className="text-[18px] font-extrabold text-[#0b383e] mb-3">
@@ -506,9 +537,7 @@ export default async function TreatmentDetailPage({ params }: Props) {
                   <span>Book consultation</span>
                 </OpenConsultationButton>
               </div>
-
             </aside>
-
           </div>
         </div>
       </section>
@@ -541,4 +570,3 @@ export default async function TreatmentDetailPage({ params }: Props) {
     </main>
   );
 }
-

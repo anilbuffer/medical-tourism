@@ -26,7 +26,7 @@ export const metadata = {
     description: 'Why the Chandigarh tricity suits treatment and recovery: short airport transfers, calm streets, halal and vegetarian food, and the Kasauli hills nearby.',
     url: 'https://www.yourmedicaretrip.com/destination',
     type: 'website',
-    images: [{ url: '/images/hero/destination-hero.jpg', width: 1200, height: 630, alt: 'Chandigarh Tricity - Recovery Destination' }],
+    images: [{ url: '/images/hero/destination-hero.jpg', width: 1200, height: 630, alt: 'Chandigarh Tricity | Recovery Destination' }],
   },
   twitter: {
     card: 'summary_large_image',
@@ -370,7 +370,7 @@ export default function DestinationPage() {
                   </div>
                   <div className="p-2 rounded-xl bg-white border border-[#e6ecea] flex items-center justify-center gap-1.5 font-medium">
                     <span className="w-2 h-2 rounded-full bg-[#8bd2ea] shrink-0" />
-                    <span>Inter-Tricity: <strong>10–15 min</strong></span>
+                    <span>Within Tricity: <strong>10 to 15 min</strong></span>
                   </div>
                   <div className="p-2 rounded-xl bg-white border border-[#e6ecea] flex items-center justify-center gap-1.5 font-medium">
                     <span className="w-2 h-2 rounded-full bg-[#095458] shrink-0" />

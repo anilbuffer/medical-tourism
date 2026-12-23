@@ -9,6 +9,7 @@ import {
   toSpecialtyItem,
   toTreatmentCardItem,
   toTreatmentCost,
+  toTreatmentCostItem,
   toTreatmentItem,
 } from './adapters';
 import type {
@@ -20,6 +21,7 @@ import type {
   PublicSpecialty,
   PublicTreatment,
   PublicTreatmentCard,
+  PublicTreatmentCost,
 } from './types';
 
 /**
@@ -61,11 +63,22 @@ export const getTreatmentPage = cache(async (slug: string): Promise<TreatmentPag
 });
 
 /**
- * Every treatment with its cost figures, for the cost page. One call per
- * treatment, each cached like the rest.
+ * Every treatment with its cost figures, for the cost page and home price cards.
+ * Uses the single `/treatment-costs` endpoint when available, falling back to
+ * per-treatment detail calls only if an older API host returns 404.
  */
 export const getTreatmentCosts = cache(
   async (): Promise<{ treatments: TreatmentItem[]; costs: Record<string, TreatmentCostData> }> => {
+    const costCards = await findWebsite<PublicTreatmentCost[]>('/treatment-costs');
+    if (costCards) {
+      const costs: Record<string, TreatmentCostData> = {};
+      for (const entry of costCards) {
+        const cost = toTreatmentCostItem(entry);
+        if (cost) costs[entry.slug] = cost;
+      }
+      return { treatments: costCards.map(toTreatmentCardItem), costs };
+    }
+
     const cards = await getWebsite<PublicTreatmentCard[]>('/treatments');
     const pages = await Promise.all(cards.map((card) => getPublicTreatment(card.slug)));
     const costs: Record<string, TreatmentCostData> = {};

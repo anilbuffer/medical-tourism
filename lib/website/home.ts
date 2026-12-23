@@ -6,6 +6,12 @@ import {
   getTreatmentCards,
   getTreatmentCosts,
 } from './data';
+import {
+  SPECIALTY_VISUALS,
+  resolveSpecialtyIcon,
+  type SpecialtyIconKey,
+} from './specialties';
+import { procedurePath } from './urls';
 
 /**
  * The home page's "starting prices" and "partner hospitals" sections, from
@@ -45,7 +51,7 @@ export interface HomeHospitalCard {
   image: { src: string };
 }
 
-export type HomeSpecialtyIcon = 'bone' | 'sparkles' | 'smile' | 'eye' | 'baby' | 'heart';
+export type HomeSpecialtyIcon = SpecialtyIconKey;
 
 export interface HomeSpecialtyPillar {
   key: string;
@@ -64,82 +70,6 @@ export interface HomeSpecialtyPillar {
     collapsed: string;
     open: string;
   };
-}
-
-interface SpecialtyVisualConfig {
-  key: string;
-  categoryLabel: string;
-  title: string;
-  tagline: string;
-  image: string;
-  icon: HomeSpecialtyIcon;
-}
-
-const SPECIALTY_VISUALS: Record<string, SpecialtyVisualConfig> = {
-  orthopaedics: {
-    key: 'ortho',
-    categoryLabel: 'SURGICAL',
-    title: 'Orthopaedics & Joint Care',
-    tagline:
-      'Total and partial knee replacement, hip replacement, and spine surgery planned with senior orthopaedic surgeons.',
-    image: '/images/home/specialities/orthopaedics.jpg',
-    icon: 'bone',
-  },
-  cosmetic: {
-    key: 'plastic',
-    categoryLabel: 'AESTHETIC',
-    title: 'Cosmetic Surgery',
-    tagline:
-      'Experienced plastic surgeons providing rhinoplasty, body contouring, and hair restoration with structured post-op care.',
-    image: '/images/home/specialities/cosmetic-surgery.jpg',
-    icon: 'sparkles',
-  },
-  dental: {
-    key: 'dental',
-    categoryLabel: 'DENTISTRY',
-    title: 'Dental Implants & Smile Design',
-    tagline:
-      'Dental implants, full-mouth rehabilitation, and cosmetic dentistry at specialist dental centres.',
-    image: '/images/home/specialities/dental.jpg',
-    icon: 'smile',
-  },
-  eye: {
-    key: 'eye',
-    categoryLabel: 'VISION',
-    title: 'Eye Care & Refractive Surgery',
-    tagline:
-      'Cataract microsurgery, LASIK refractive procedures, cornea transplant, and vitrectomy by specialist eye surgeons.',
-    image: '/images/home/specialities/eye-care.jpg',
-    icon: 'eye',
-  },
-  fertility: {
-    key: 'fertility',
-    categoryLabel: 'FERTILITY',
-    title: 'Fertility & IVF',
-    tagline:
-      'IVF and ICSI cycles at registered fertility centres, with doctors planning the treatment around your travel dates.',
-    image: '/images/home/specialities/fertility.jpg',
-    icon: 'baby',
-  },
-  cardiac: {
-    key: 'cardiac',
-    categoryLabel: 'CARDIAC',
-    title: 'Cardiology & Cardiac Surgery',
-    tagline:
-      'Catheter-based angioplasty, coronary bypass (CABG), valve procedures, and pacemaker implantation with senior cardiac specialists.',
-    image: '/images/home/specialities/cardiology.jpg',
-    icon: 'heart',
-  },
-};
-
-function resolveSpecialtyIcon(slug: string, apiIcon: string): HomeSpecialtyIcon {
-  const token = `${slug} ${apiIcon}`.toLowerCase();
-  if (token.includes('bone') || token.includes('ortho')) return 'bone';
-  if (token.includes('tooth') || token.includes('dental')) return 'smile';
-  if (token.includes('eye') || token.includes('ophthalm')) return 'eye';
-  if (token.includes('baby') || token.includes('fertility')) return 'baby';
-  if (token.includes('heart') || token.includes('cardiac')) return 'heart';
-  return 'sparkles';
 }
 
 export const getHomeSpecialtyPillars = cache(async (): Promise<HomeSpecialtyPillar[]> => {
@@ -166,7 +96,7 @@ export const getHomeSpecialtyPillars = cache(async (): Promise<HomeSpecialtyPill
       slug: spec.id,
       categoryNumber: String(index + 1).padStart(2, '0'),
       categoryLabel: visual?.categoryLabel ?? 'SPECIALTY',
-      title: visual?.title ?? spec.name,
+      title: spec.name,
       shortTitle: spec.name,
       tagline:
         visual?.tagline ??
@@ -212,7 +142,7 @@ export const getHomeTreatmentPrices = cache(
           id: `card-${treatment.slug}`,
           title: treatment.name,
           category: treatment.spec,
-          href: `/treatments/${treatment.slug}`,
+          href: procedurePath(treatment.slug),
           savingsPercent: cost.savingsPercent,
           locationPrices: cost.locationPrices,
         },

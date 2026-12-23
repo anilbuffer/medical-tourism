@@ -2,18 +2,18 @@
 
 import React, { useState, useRef } from 'react';
 import Link from 'next/link';
-import { ArrowRight, Globe } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 import { motion, type Variants } from 'framer-motion';
 import { TREATMENTS_SECTION } from '@/data/treatmentsData';
-import { CountryOption, COMPARISON_COUNTRIES } from '@/data/countriesData';
+import { ComparisonCountryTabs } from '@/components/ComparisonCountryTabs';
 import { CountryFlag } from '@/components/CountryFlag';
 import type { HomeCategory, HomeTreatmentCard } from '@/lib/website/home';
-import { resolveCostComparison, resolveTargetMarket } from '@/lib/website/pricing';
+import { resolveComparisonMarket, resolveCostComparison } from '@/lib/website/pricing';
+import { procedurePath } from '@/lib/website/urls';
 import { useConsultation, useCountry } from '@/components/providers/AppProviders';
 
 interface TreatmentCostsSectionProps {
   onOpenConsultation?: (treatmentTitle?: string) => void;
-  selectedCountry?: CountryOption;
   /** The treatments and prices, read from the API by the page. */
   categories: HomeCategory[];
   cards: HomeTreatmentCard[];
@@ -69,22 +69,17 @@ const cardItemVariants: Variants = {
 
 export const TreatmentCostsSection: React.FC<TreatmentCostsSectionProps> = ({ 
   onOpenConsultation: propOpenConsultation,
-  selectedCountry: propSelectedCountry,
   categories,
   cards: allCards,
 }) => {
   const { setOpen } = useConsultation();
-  const { selectedCountry: ctxSelectedCountry, otherComparisonCountry, setOtherComparisonCountry } = useCountry();
+  const { comparisonCountry, setComparisonCountry } = useCountry();
   const handleOpenConsultation = propOpenConsultation || ((treatment?: string) => setOpen(true, treatment));
-  const activeCountry = propSelectedCountry || ctxSelectedCountry;
   const [selectedCategory, setSelectedCategory] = useState<string>('all');
   const sectionRef = useRef<HTMLElement>(null);
 
 
-  const { isOtherSelected, targetMarket: activeCompMarket } = resolveTargetMarket(
-    activeCountry,
-    otherComparisonCountry,
-  );
+  const { targetMarket: activeCompMarket } = resolveComparisonMarket(comparisonCountry);
 
   // Filtered Cards: maximum 6 items (two rows of 3 columns)
   const filteredCards = (selectedCategory === 'all'
@@ -175,40 +170,20 @@ export const TreatmentCostsSection: React.FC<TreatmentCostsSectionProps> = ({
           })}
         </motion.div>
 
-        {/* Country Tabs when "Other" is selected */}
-        {isOtherSelected && (
-          <motion.div 
-            initial={{ opacity: 0, y: 15 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.3 }}
-            className="mt-6 flex flex-col sm:flex-row sm:items-center gap-3 bg-[#e8f3f4]/75 p-3.5 sm:p-4 rounded-2xl border border-[#cbe4e8]"
-          >
-            <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0e3b3d] shrink-0">
-              <Globe className="w-4 h-4 text-[#136d78]" />
-              <span>Compare prices with:</span>
-            </div>
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 no-scrollbar">
-              {COMPARISON_COUNTRIES.map((c) => {
-                const isTabActive = activeCompMarket.toLowerCase() === c.market.toLowerCase();
-                return (
-                  <button
-                    key={c.code}
-                    type="button"
-                    onClick={() => setOtherComparisonCountry?.(c.market)}
-                    className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                      isTabActive
-                        ? 'bg-[#136d78] text-white shadow-sm ring-1 ring-[#136d78]'
-                        : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200'
-                    }`}
-                  >
-                    <CountryFlag code={c.code} market={c.market} className="w-4 h-3 rounded-[2px]" />
-                    <span>{c.name}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </motion.div>
-        )}
+        {/* Comparison Country Tabs */}
+        <motion.div
+          initial={{ opacity: 0, y: 15 }}
+          whileInView={{ opacity: 1, y: 0 }}
+          viewport={{ once: true, margin: '-40px' }}
+          transition={{ duration: 0.3 }}
+          className="mt-6"
+        >
+          <ComparisonCountryTabs
+            activeMarket={activeCompMarket}
+            onSelectMarket={setComparisonCountry}
+            activeButtonClassName="bg-[#136d78] text-white shadow-sm ring-1 ring-[#136d78]"
+          />
+        </motion.div>
 
         {/* Cards Grid with Staggered Scroll Animation */}
         <motion.div 
@@ -230,8 +205,7 @@ export const TreatmentCostsSection: React.FC<TreatmentCostsSectionProps> = ({
               savingsPercent: calculatedSavings,
             } = resolveCostComparison({
               locationPrices: card.locationPrices,
-              selectedCountry: activeCountry,
-              otherComparisonCountry,
+              comparisonCountry,
               fallbackSavingsPercent: card.savingsPercent,
             });
 
@@ -244,7 +218,7 @@ export const TreatmentCostsSection: React.FC<TreatmentCostsSectionProps> = ({
                 className="group relative rounded-tl-[4px] rounded-tr-[76px] rounded-br-[4px] rounded-bl-[76px] bg-white shadow-[0_10px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_22px_48px_rgba(11,56,62,0.12)] transition-all duration-300 pt-7 pb-8 px-6 sm:px-8 w-full flex flex-col justify-between cursor-pointer focus-within:ring-2 focus-within:ring-[#136d78]"
               >
                 <Link
-                  href={card.href || `/treatments/${card.id.replace('card-', '')}`}
+                  href={card.href || procedurePath(card.id.replace('card-', ''))}
                   className="absolute inset-0 z-10 rounded-tl-[4px] rounded-tr-[76px] rounded-br-[4px] rounded-bl-[76px] focus:outline-none"
                   aria-label={`View details for ${card.title}`}
                 />

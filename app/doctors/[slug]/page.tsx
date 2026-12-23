@@ -6,13 +6,14 @@ import { EntityVideosSection } from '@/components/EntityVideosSection';
 import { VideoConsultationCard } from '@/components/VideoConsultationCard';
 import { WhatsAppCard } from '@/components/WhatsAppCard';
 import type { DoctorTreatment } from '@/types';
+import { BOLD_DOCTOR_HIGHLIGHTS } from '@/data/doctorsData';
 import {
   getDoctorCards,
   getDoctorPage,
   getHospitalCards,
   getTreatmentCards,
 } from '@/lib/website/data';
-import { absoluteImageUrl } from '@/lib/website/urls';
+import { absoluteImageUrl, procedurePath } from '@/lib/website/urls';
 import { 
   Check, 
   ArrowRight, 
@@ -37,6 +38,10 @@ interface DoctorPageProps {
     slug: string;
   }>;
 }
+
+const BOLD_HIGHLIGHT_SET = new Set(
+  BOLD_DOCTOR_HIGHLIGHTS.map((line) => line.trim()),
+);
 
 // Doctors come from the admin portal via the API: the known ones are
 // built ahead, and one added later is rendered on its first visit.
@@ -391,19 +396,46 @@ export default async function DoctorDetailPage({ params }: DoctorPageProps) {
                     <span>Key Expertise &amp; Highlights</span>
                   </h2>
                   <div className="grid grid-cols-1 gap-3">
-                    {doctor.highlights.map((highlight, idx) => (
-                      <div
-                        key={idx}
-                        className="flex items-start gap-3.5 p-4 rounded-[18px] bg-[#f8faf9] border border-[#e8eeec] hover:border-[#cde0dc] transition-colors"
-                      >
-                        <span className="w-6 h-6 rounded-full bg-[#dcf1f8] text-[#0b383e] flex items-center justify-center shrink-0 mt-0.5 shadow-xs">
-                          <Check className="w-3.5 h-3.5 stroke-[2.5]" />
-                        </span>
-                        <span className="text-[15px] sm:text-[16px] text-gray-800 leading-snug font-medium">
-                          {highlight}
-                        </span>
-                      </div>
-                    ))}
+                    {doctor.highlights.map((highlight, idx) => {
+                      const isBold = BOLD_HIGHLIGHT_SET.has(highlight.trim());
+                      return (
+                        <div
+                          key={idx}
+                          className={
+                            isBold
+                              ? 'flex items-start gap-3.5 p-4 sm:p-5 rounded-[18px] bg-gradient-to-r from-[#d8f1fa] via-[#ebf8fc] to-white border-y border-r border-l-4 border-y-[#72c2dc] border-r-[#72c2dc] border-l-[#0b383e] shadow-[0_6px_20px_rgba(11,56,62,0.09)] ring-1 ring-[#8bd2ea]/30 transition-all'
+                              : 'flex items-start gap-3.5 p-4 rounded-[18px] bg-[#f8faf9] border border-[#e8eeec] hover:border-[#cde0dc] transition-colors'
+                          }
+                        >
+                          <span
+                            className={
+                              isBold
+                                ? 'w-7 h-7 rounded-full bg-[#0b383e] text-[#8bd2ea] flex items-center justify-center shrink-0 mt-0.5 shadow-sm ring-2 ring-[#8bd2ea]/40'
+                                : 'w-6 h-6 rounded-full bg-[#dcf1f8] text-[#0b383e] flex items-center justify-center shrink-0 mt-0.5 shadow-xs'
+                            }
+                          >
+                            {isBold ? (
+                              <Award className="w-3.5 h-3.5" />
+                            ) : (
+                              <Check className="w-3.5 h-3.5 stroke-[2.5]" />
+                            )}
+                          </span>
+                          <span
+                            className={
+                              isBold
+                                ? 'text-[16px] sm:text-[17px] leading-snug font-extrabold text-[#0b383e] tracking-[-0.01em]'
+                                : 'text-[15px] sm:text-[16px] leading-snug font-medium text-gray-800'
+                            }
+                          >
+                            {isBold ? (
+                              <strong className="font-extrabold">{highlight}</strong>
+                            ) : (
+                              highlight
+                            )}
+                          </span>
+                        </div>
+                      );
+                    })}
                   </div>
                 </div>
               )}
@@ -544,7 +576,7 @@ export default async function DoctorDetailPage({ params }: DoctorPageProps) {
                     {treatments.map((treatment) => (
                       <Link
                         key={treatment.slug}
-                        href={`/treatments/${treatment.slug}`}
+                        href={procedurePath(treatment.slug)}
                         className="group bg-white border border-[#e6ecea] rounded-[22px] overflow-hidden shadow-[0_1px_3px_rgba(11,56,62,0.04)] hover:shadow-lg hover:-translate-y-1 hover:border-[#d3dcdb] transition-all flex flex-col justify-between"
                       >
                         <div>

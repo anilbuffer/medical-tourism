@@ -26,6 +26,7 @@ import {
 import { CountrySelectModal } from './CountrySelectModal';
 import { BrandLogo } from './BrandLogo';
 import { WHATSAPP_URL } from '@/constants/whatsapp';
+import { specialtyIdFromPath, specialtyPath } from '@/lib/website/urls';
 import styles from './SiteHeader.module.css';
 
 /* ------------------------------------------------------------------ */
@@ -79,6 +80,15 @@ function Flag({ country }: { country: CountryOption }) {
   );
 }
 
+function FlagSkeleton() {
+  return (
+    <span className="inline-flex items-center gap-1.5 animate-pulse" aria-hidden="true">
+      <span className="w-[22px] h-[15px] sm:w-[24px] sm:h-[16px] rounded-[3px] bg-white/30" />
+      <span className="w-8 h-5 rounded-[4px] bg-white/30" />
+    </span>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Component                                                          */
 /* ------------------------------------------------------------------ */
@@ -99,7 +109,8 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
   selectedCountry: propSelectedCountry,
 }) => {
   const { setOpen } = useConsultation();
-  const { selectedCountry: ctxSelectedCountry } = useCountry();
+  const { selectedCountry: ctxSelectedCountry, isCountryLoading } = useCountry();
+  const showCountryLoader = !propSelectedCountry && isCountryLoading;
   const { setTreatmentSelection } = useSpecialty();
   const catalog = useEnquiryCatalog();
 
@@ -118,7 +129,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
         ...item,
         children: liveSpecialties.map((s) => ({
           label: s.label,
-          href: `/treatments?specialty=${s.slug}`,
+          href: specialtyPath(s.slug),
         })),
       };
     });
@@ -387,11 +398,11 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
                               target={c.target}
                               rel={c.target === '_blank' ? (c.rel || 'noopener noreferrer') : c.rel}
                               onClick={(e) => {
-                                if (c.href.includes('specialty=')) {
-                                  const slug = c.href.split('specialty=')[1]?.split('&')[0] ?? '';
+                                const specSlug = specialtyIdFromPath(c.href);
+                                if (specSlug) {
                                   setTreatmentSelection({
                                     specialty: c.label,
-                                    specialtySlug: slug,
+                                    specialtySlug: specSlug,
                                     packageId: null,
                                   });
                                 }
@@ -442,10 +453,16 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
               className={styles.marketBtn}
               aria-haspopup="dialog"
               aria-expanded={countryModalOpen}
+              aria-busy={showCountryLoader}
+              disabled={showCountryLoader}
               onClick={() => setCountryModalOpen(true)}
             >
-              <Flag country={currentCountry} />
-              <span className={styles.srOnly}>Travelling from {currentCountry.label}. Change country</span>
+              {showCountryLoader ? <FlagSkeleton /> : <Flag country={currentCountry} />}
+              <span className={styles.srOnly}>
+                {showCountryLoader
+                  ? 'Detecting your country'
+                  : `Travelling from ${currentCountry.label}. Change country`}
+              </span>
             </button>
           </div>
 

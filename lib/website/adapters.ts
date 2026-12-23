@@ -8,6 +8,7 @@ import type {
   TreatmentItem,
 } from '@/types';
 import type {
+  PublicCountryPrice,
   PublicDoctor,
   PublicDoctorCard,
   PublicHospital,
@@ -17,6 +18,8 @@ import type {
   PublicSpecialtyRef,
   PublicTreatment,
   PublicTreatmentCard,
+  PublicTreatmentCost,
+  PublicTreatmentCostPackage,
   PublicVideo,
 } from './types';
 
@@ -35,24 +38,6 @@ const FALLBACK_HOSPITAL_IMAGE = '/images/hero/airport.jpg';
 const DOCTOR_GROUP_BY_SPECIALTY: Record<string, string> = {
   orthopaedics: 'ortho',
 };
-
-/**
- * The website's own short names for the specialties. The portal's names
- * ("Orthopaedics & Joint Replacement") stay as they are because the intake
- * forms show them; the website keeps the labels it always had. A specialty
- * not listed here shows its portal name.
- */
-const WEBSITE_SPECIALTY_NAMES: Record<string, string> = {
-  orthopaedics: 'Orthopaedics',
-  cosmetic: 'Cosmetic Surgery',
-  eye: 'Ophthalmology',
-  dental: 'Dental Implants',
-  fertility: 'Fertility',
-  cardiac: 'Cardiac Sciences',
-};
-
-export const specialtyNameOf = (specialty: { slug: string; name: string }): string =>
-  WEBSITE_SPECIALTY_NAMES[specialty.slug] ?? specialty.name;
 
 export const doctorGroupOf = (specialty: PublicSpecialtyRef | null): string | undefined =>
   specialty ? (DOCTOR_GROUP_BY_SPECIALTY[specialty.slug] ?? specialty.slug) : undefined;
@@ -95,7 +80,7 @@ function priceFields(price: PublicPrice | null) {
 export function toSpecialtyItem(specialty: PublicSpecialty): SpecialtyItem {
   return {
     id: specialty.slug,
-    name: specialtyNameOf(specialty),
+    name: specialty.name,
     icon: specialty.icon ?? '',
     treatments: specialty.treatments.map((treatment) => treatment.name),
   };
@@ -107,7 +92,7 @@ export function toTreatmentCardItem(card: PublicTreatmentCard): TreatmentItem {
     slug: card.slug,
     name: card.name,
     spec: card.specialty.slug,
-    specName: specialtyNameOf(card.specialty),
+    specName: card.specialty.name,
     ...priceFields(card.price),
     addon: false,
     img: card.imageUrl ?? FALLBACK_TREATMENT_IMAGE,
@@ -154,14 +139,17 @@ export function toTreatmentItem(treatment: PublicTreatment): TreatmentItem {
   };
 }
 
-/**
- * The cost page's figures: India (the package price) first, then the
- * same treatment abroad as the admin entered it.
- */
-export function toTreatmentCost(treatment: PublicTreatment): TreatmentCostData | null {
-  const main = treatment.packages[0];
-  if (!main) return null;
-  const { price } = main;
+function buildTreatmentCost(
+  slug: string,
+  title: string,
+  costPackage:
+    | PublicTreatmentCostPackage
+    | { price: PublicPrice; countryPrices: PublicCountryPrice[] }
+    | null
+    | undefined,
+): TreatmentCostData | null {
+  if (!costPackage) return null;
+  const { price, countryPrices } = costPackage;
   const from = price.mode === 'on_review' ? null : price.from;
 
   const india: LocationPrice | null =
@@ -174,7 +162,7 @@ export function toTreatmentCost(treatment: PublicTreatment): TreatmentCostData |
           flagCode: 'in',
           currencyCode: 'USD',
         };
-  const abroad: LocationPrice[] = main.countryPrices.map((country) => {
+  const abroad: LocationPrice[] = countryPrices.map((country) => {
     const cleanLabel = country.label?.replace(/\s*USD$/i, '').trim();
     const singleLabel =
       cleanLabel && !/\d\s*[-–—]\s*\$?\d/.test(cleanLabel) ? cleanLabel : undefined;
@@ -189,12 +177,24 @@ export function toTreatmentCost(treatment: PublicTreatment): TreatmentCostData |
   });
 
   return {
-    slug: treatment.slug,
-    title: treatment.name,
+    slug,
+    title,
     priceFrom: from ?? 0,
     savingsPercent: price.savingsPercent ?? 0,
     locationPrices: india ? [india, ...abroad] : abroad,
   };
+}
+
+/**
+ * The cost page's figures: India (the package price) first, then the
+ * same treatment abroad as the admin entered it.
+ */
+export function toTreatmentCost(treatment: PublicTreatment): TreatmentCostData | null {
+  return buildTreatmentCost(treatment.slug, treatment.name, treatment.packages[0]);
+}
+
+export function toTreatmentCostItem(entry: PublicTreatmentCost): TreatmentCostData | null {
+  return buildTreatmentCost(entry.slug, entry.name, entry.cost);
 }
 
 /* ------------------------------------------------------------------ */

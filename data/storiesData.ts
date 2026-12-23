@@ -4,7 +4,7 @@ export const STORIES_SECTION = {
   cards: [
     {
       id: "livasa-video-in-11",
-      treatment: "Neurosurgery — Spine Surgery (Sciatica)",
+      treatment: "Neurosurgery: Spine Surgery (Sciatica)",
       originCountry: "India",
       originFlagCode: "in",
       poster: {
@@ -15,7 +15,7 @@ export const STORIES_SECTION = {
     },
     {
       id: "livasa-video-gn-10",
-      treatment: "Cardiology — Angiography & Stent Angioplasty",
+      treatment: "Cardiology: Angiography & Stent Angioplasty",
       originCountry: "Guinea",
       originFlagCode: "gn",
       poster: {

@@ -194,7 +194,7 @@ export const StoriesSection: React.FC<StoriesSectionProps> = () => {
               >
                 <motion.div
                   whileHover={{ y: -6, transition: { duration: 0.25 } }}
-                  onClick={() => setActiveVideo({ url: story.videoUrl, title: `${story.treatment} — Patient Story` })}
+                  onClick={() => setActiveVideo({ url: story.videoUrl, title: `${story.treatment} | Patient Story` })}
                   className="relative h-[420px] sm:h-[460px] md:h-[500px] lg:h-[520px] w-full group rounded-3xl overflow-hidden border bg-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 select-none cursor-pointer"
                   style={{ borderColor: 'var(--color-surface-outline)' }}
                 >

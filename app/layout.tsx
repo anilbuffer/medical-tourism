@@ -41,7 +41,7 @@ export const metadata: Metadata = {
         url: "/images/hero/airport.jpg",
         width: 1200,
         height: 630,
-        alt: "Your Medicare Trip - World-Class Medical Care Abroad",
+        alt: "Your Medicare Trip | World-Class Medical Care Abroad",
       },
     ],
   },
@@ -89,7 +89,7 @@ export default async function RootLayout({
         <AppProviders>
           <Navbar specialties={specialties} />
           {children}
-          <Footer />
+          <Footer specialties={specialties} />
         </AppProviders>
       </body>
     </html>

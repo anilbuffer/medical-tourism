@@ -1,4 +1,4 @@
-import { COMPARISON_COUNTRIES } from '@/data/countriesData';
+import { COMPARISON_COUNTRIES, DEFAULT_COMPARISON_MARKET } from '@/data/countriesData';
 import type { LocationPrice } from '@/types';
 
 const RANGE_PATTERN = /\d\s*[-–—]\s*\$?\d/;
@@ -9,32 +9,68 @@ export interface CountrySelection {
   name?: string;
 }
 
-/**
- * Resolves the comparison market from the user's selected country (or the
- * "Compare prices with" tab when "Other" is active).
- */
-export function resolveTargetMarket(
-  selectedCountry: CountrySelection | undefined,
-  otherComparisonCountry: string | undefined,
-): { isOtherSelected: boolean; targetMarket: string; targetCode?: string } {
-  const isOtherSelected =
+function isOtherCountry(selectedCountry: CountrySelection | undefined): boolean {
+  return (
     selectedCountry?.code === 'OT' ||
     selectedCountry?.code === 'OTHER' ||
     selectedCountry?.market?.toLowerCase() === 'other' ||
-    selectedCountry?.name?.toLowerCase() === 'other';
-
-  const targetMarket = isOtherSelected
-    ? otherComparisonCountry || 'Saudi Arabia'
-    : selectedCountry?.market || selectedCountry?.name || 'Saudi Arabia';
-
-  const targetObj = COMPARISON_COUNTRIES.find(
-    (c) => c.market.toLowerCase() === targetMarket.toLowerCase(),
+    selectedCountry?.name?.toLowerCase() === 'other'
   );
+}
+
+function findComparisonCountry(market: string) {
+  const lower = market.toLowerCase();
+  return COMPARISON_COUNTRIES.find((c) => c.market.toLowerCase() === lower);
+}
+
+/**
+ * Resolves the active comparison market for Home and `/treatment-costs`
+ * independently of the header country selection, defaulting to USA.
+ */
+export function resolveComparisonMarket(
+  comparisonCountry: string | undefined,
+): { targetMarket: string; targetName: string; targetCode?: string } {
+  const rawMarket = comparisonCountry?.trim() || DEFAULT_COMPARISON_MARKET;
+  const targetObj = findComparisonCountry(rawMarket);
 
   return {
-    isOtherSelected,
+    targetMarket: targetObj?.market ?? rawMarket,
+    targetName: targetObj?.name ?? rawMarket,
+    targetCode: targetObj?.code,
+  };
+}
+
+/**
+ * Resolves the header-selected country market and display label for
+ * treatment detail pages (`/procedures/[slug]`).
+ */
+export function resolveHeaderMarket(
+  selectedCountry: CountrySelection | undefined,
+): {
+  isOtherSelected: boolean;
+  targetMarket: string;
+  targetCode?: string;
+  displayCountryName: string;
+} {
+  if (isOtherCountry(selectedCountry)) {
+    const { targetMarket, targetCode } = resolveComparisonMarket(DEFAULT_COMPARISON_MARKET);
+    return {
+      isOtherSelected: true,
+      targetMarket,
+      targetCode,
+      displayCountryName: 'your country',
+    };
+  }
+
+  const rawMarket =
+    selectedCountry?.market || selectedCountry?.name || DEFAULT_COMPARISON_MARKET;
+  const { targetMarket, targetCode } = resolveComparisonMarket(rawMarket);
+
+  return {
+    isOtherSelected: false,
     targetMarket,
-    targetCode: targetObj?.code ?? (!isOtherSelected ? selectedCountry?.code : undefined),
+    targetCode: targetCode ?? selectedCountry?.code,
+    displayCountryName: selectedCountry?.name || targetMarket,
   };
 }
 
@@ -112,19 +148,14 @@ export interface CostComparisonView {
  */
 export function resolveCostComparison({
   locationPrices = [],
-  selectedCountry,
-  otherComparisonCountry,
+  comparisonCountry,
   fallbackSavingsPercent,
 }: {
   locationPrices?: LocationPrice[];
-  selectedCountry: CountrySelection | undefined;
-  otherComparisonCountry: string | undefined;
+  comparisonCountry: string | undefined;
   fallbackSavingsPercent?: number | null;
 }): CostComparisonView {
-  const { isOtherSelected, targetMarket, targetCode } = resolveTargetMarket(
-    selectedCountry,
-    otherComparisonCountry,
-  );
+  const { targetMarket, targetCode } = resolveComparisonMarket(comparisonCountry);
 
   const indiaPrice = locationPrices.find((p) => p.isPrimary || p.market === 'India');
   const abroadPrices = locationPrices.filter((p) => !p.isPrimary && p.market !== 'India');
@@ -132,13 +163,11 @@ export function resolveCostComparison({
     findMatchingCountryPrice(abroadPrices, targetMarket, targetCode) ?? abroadPrices[0];
 
   const compMarketName = comparisonPrice?.market || targetMarket;
-  const compCountryObj = COMPARISON_COUNTRIES.find(
-    (c) => c.market.toLowerCase() === compMarketName.toLowerCase(),
-  );
+  const compCountryObj = findComparisonCountry(compMarketName);
   const compFlagCode =
     compCountryObj?.code ||
     comparisonPrice?.flagCode ||
-    (!isOtherSelected ? selectedCountry?.code : undefined);
+    (comparisonPrice ? undefined : targetCode);
 
   const savingsPercent = !indiaPrice
     ? null

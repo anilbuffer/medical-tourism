@@ -4,7 +4,7 @@ import { useCountry } from '@/components/providers/AppProviders';
 import {
   calculateSavingsPercent,
   findMatchingCountryPrice,
-  resolveTargetMarket,
+  resolveHeaderMarket,
 } from '@/lib/website/pricing';
 
 export function TreatmentSavingsBadge({
@@ -20,11 +20,8 @@ export function TreatmentSavingsBadge({
     amount: number;
   }>;
 }) {
-  const { selectedCountry, otherComparisonCountry } = useCountry();
-  const { targetMarket, targetCode } = resolveTargetMarket(
-    selectedCountry,
-    otherComparisonCountry,
-  );
+  const { selectedCountry } = useCountry();
+  const { targetMarket, targetCode } = resolveHeaderMarket(selectedCountry);
 
   const match = findMatchingCountryPrice(countryPrices, targetMarket, targetCode);
 
@@ -48,17 +45,13 @@ export function TreatmentSavingsBadge({
 }
 
 export function TreatmentPriceCountryNote() {
-  const { selectedCountry, otherComparisonCountry } = useCountry();
-  const { isOtherSelected } = resolveTargetMarket(selectedCountry, otherComparisonCountry);
-
-  const countryName = isOtherSelected
-    ? otherComparisonCountry || selectedCountry?.name || 'your country'
-    : selectedCountry?.name || 'your country';
+  const { selectedCountry } = useCountry();
+  const { displayCountryName } = resolveHeaderMarket(selectedCountry);
 
   return (
     <p className="text-xs text-gray-500 mt-4 leading-relaxed font-normal">
       Starting price for patients from{' '}
-      <strong className="text-[#0b383e] font-semibold">{countryName}</strong>.
+      <strong className="text-[#0b383e] font-semibold">{displayCountryName}</strong>.
       Your final quote is fixed in writing after review.
     </p>
   );

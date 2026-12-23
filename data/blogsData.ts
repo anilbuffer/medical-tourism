@@ -57,7 +57,7 @@ export const BLOGS: BlogPost[] = [
         blocks: [
           {
             type: 'paragraph',
-            text: "Under the November announcement, India's main visa categories fall from 13 to nine and the sub-categories from 49 to 23. Application forms lose roughly 65 to 70 percent of their fields, which should make the paperwork shorter for everyone, patients included.",
+            text: "Under the November announcement, India's main visa categories fall from 13 to nine and the subcategories from 49 to 23. Application forms lose roughly 65 to 70 percent of their fields, which should make the paperwork shorter for everyone, patients included.",
           },
           {
             type: 'paragraph',
@@ -298,7 +298,7 @@ export const BLOGS: BlogPost[] = [
               },
               {
                 label: 'knee replacement page',
-                href: '/treatments/knee-replacement',
+                href: '/procedures/knee-replacement',
               },
             ],
           },
@@ -404,7 +404,7 @@ export const BLOGS: BlogPost[] = [
             links: [
               {
                 label: 'orthopaedics page',
-                href: '/treatments?specialty=orthopaedics',
+                href: '/treatment/best-orthopaedics-in-india',
               },
             ],
           },
@@ -1089,9 +1089,9 @@ export const BLOGS: BlogPost[] = [
             headers: ['Treatment', 'Typical time in India'],
             rows: [
               ['Cataract or LASIK', 'About 1 week'],
-              ['Cosmetic surgery', '1–3 weeks, depending on the procedure'],
-              ['Spine surgery', '2–4 weeks'],
-              ['Knee or hip replacement', '3–4 weeks'],
+              ['Cosmetic surgery', '1 to 3 weeks, depending on the procedure'],
+              ['Spine surgery', '2 to 4 weeks'],
+              ['Knee or hip replacement', '3 to 4 weeks'],
               ['IVF (fresh cycle)', 'About 3 weeks'],
             ],
           },
@@ -1265,7 +1265,7 @@ export const BLOGS: BlogPost[] = [
             links: [
               {
                 label: 'See our knee replacement page',
-                href: '/treatments/knee-replacement',
+                href: '/procedures/knee-replacement',
               },
             ],
           },
@@ -1335,11 +1335,11 @@ export const BLOGS: BlogPost[] = [
             headers: ['When', 'What usually happens'],
             rows: [
               ['Day of surgery / day 1', 'Standing with support, guided by a physiotherapist'],
-              ['Days 3–5', 'Discharge from hospital to your recovery accommodation'],
-              ['Weeks 1–3', 'Guided mobility exercises, wound checks, stitches or clips removed'],
-              ['Week 3–4', 'Fit-to-fly review and journey home'],
-              ['Weeks 6–12', 'Walking without aids for most people; driving when your surgeon agrees'],
-              ['Months 3–12', 'Continued improvement in strength and movement'],
+              ['Days 3 to 5', 'Discharge from hospital to your recovery accommodation'],
+              ['Weeks 1 to 3', 'Guided mobility exercises, wound checks, stitches or clips removed'],
+              ['Weeks 3 to 4', 'Fit-to-fly review and journey home'],
+              ['Weeks 6 to 12', 'Walking without aids for most people; driving when your surgeon agrees'],
+              ['Months 3 to 12', 'Continued improvement in strength and movement'],
             ],
           },
           {
@@ -1439,7 +1439,7 @@ export const BLOGS: BlogPost[] = [
           {
             type: 'list',
             items: [
-              'Fast overnight, usually 10–12 hours, if blood sugar and cholesterol tests are included. Water is normally fine.',
+              'Fast overnight, usually 10 to 12 hours, if blood sugar and cholesterol tests are included. Water is normally fine.',
               'Bring your medication list, and ask whether to take your usual morning doses.',
               'Bring previous results so the doctor can compare.',
               'Wear comfortable clothes and shoes you can walk in for a treadmill test.',
