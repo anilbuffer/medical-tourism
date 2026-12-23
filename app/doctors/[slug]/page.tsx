@@ -12,7 +12,7 @@ import {
   getHospitalCards,
   getTreatmentCards,
 } from '@/lib/website/data';
-import { absoluteImageUrl } from '@/lib/website/urls';
+import { absoluteImageUrl, procedurePath } from '@/lib/website/urls';
 import { 
   Check, 
   ArrowRight, 
@@ -544,7 +544,7 @@ export default async function DoctorDetailPage({ params }: DoctorPageProps) {
                     {treatments.map((treatment) => (
                       <Link
                         key={treatment.slug}
-                        href={`/treatments/${treatment.slug}`}
+                        href={procedurePath(treatment.slug)}
                         className="group bg-white border border-[#e6ecea] rounded-[22px] overflow-hidden shadow-[0_1px_3px_rgba(11,56,62,0.04)] hover:shadow-lg hover:-translate-y-1 hover:border-[#d3dcdb] transition-all flex flex-col justify-between"
                       >
                         <div>

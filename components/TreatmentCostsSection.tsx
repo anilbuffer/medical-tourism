@@ -9,6 +9,7 @@ import { ComparisonCountryTabs } from '@/components/ComparisonCountryTabs';
 import { CountryFlag } from '@/components/CountryFlag';
 import type { HomeCategory, HomeTreatmentCard } from '@/lib/website/home';
 import { resolveComparisonMarket, resolveCostComparison } from '@/lib/website/pricing';
+import { procedurePath } from '@/lib/website/urls';
 import { useConsultation, useCountry } from '@/components/providers/AppProviders';
 
 interface TreatmentCostsSectionProps {
@@ -217,7 +218,7 @@ export const TreatmentCostsSection: React.FC<TreatmentCostsSectionProps> = ({
                 className="group relative rounded-tl-[4px] rounded-tr-[76px] rounded-br-[4px] rounded-bl-[76px] bg-white shadow-[0_10px_30px_rgba(0,0,0,0.06)] hover:shadow-[0_22px_48px_rgba(11,56,62,0.12)] transition-all duration-300 pt-7 pb-8 px-6 sm:px-8 w-full flex flex-col justify-between cursor-pointer focus-within:ring-2 focus-within:ring-[#136d78]"
               >
                 <Link
-                  href={card.href || `/treatments/${card.id.replace('card-', '')}`}
+                  href={card.href || procedurePath(card.id.replace('card-', ''))}
                   className="absolute inset-0 z-10 rounded-tl-[4px] rounded-tr-[76px] rounded-br-[4px] rounded-bl-[76px] focus:outline-none"
                   aria-label={`View details for ${card.title}`}
                 />

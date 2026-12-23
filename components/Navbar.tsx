@@ -26,6 +26,7 @@ import {
 import { CountrySelectModal } from './CountrySelectModal';
 import { BrandLogo } from './BrandLogo';
 import { WHATSAPP_URL } from '@/constants/whatsapp';
+import { specialtyIdFromPath, specialtyPath } from '@/lib/website/urls';
 import styles from './SiteHeader.module.css';
 
 /* ------------------------------------------------------------------ */
@@ -118,7 +119,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
         ...item,
         children: liveSpecialties.map((s) => ({
           label: s.label,
-          href: `/treatments?specialty=${s.slug}`,
+          href: specialtyPath(s.slug),
         })),
       };
     });
@@ -387,11 +388,11 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
                               target={c.target}
                               rel={c.target === '_blank' ? (c.rel || 'noopener noreferrer') : c.rel}
                               onClick={(e) => {
-                                if (c.href.includes('specialty=')) {
-                                  const slug = c.href.split('specialty=')[1]?.split('&')[0] ?? '';
+                                const specSlug = specialtyIdFromPath(c.href);
+                                if (specSlug) {
                                   setTreatmentSelection({
                                     specialty: c.label,
-                                    specialtySlug: slug,
+                                    specialtySlug: specSlug,
                                     packageId: null,
                                   });
                                 }

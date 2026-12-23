@@ -14,8 +14,14 @@ import { COMPANY_CONTACT } from '@/data/contactData';
 import { BrandLogo } from './BrandLogo';
 import { PrivacyPolicyModal } from './PrivacyPolicyModal';
 import { TermsOfUseModal } from './TermsOfUseModal';
+import { specialtyPath } from '@/lib/website/urls';
+import type { SpecialtyItem } from '@/types';
 
-export const Footer: React.FC = () => {
+interface FooterProps {
+  specialties?: SpecialtyItem[];
+}
+
+export const Footer: React.FC<FooterProps> = ({ specialties = [] }) => {
   const { setOpen } = useConsultation();
   const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
   const [isTermsOpen, setIsTermsOpen] = useState(false);
@@ -43,13 +49,20 @@ export const Footer: React.FC = () => {
     { label: 'Terms of Use', modal: 'terms' },
   ];
 
-  const treatmentLinks = [
-    { label: 'Orthopaedics', href: '/treatments/knee-replacement' },
-    { label: 'Fertility Care', href: '/treatments/ivf' },
-    { label: 'Eye Care', href: '/treatments/cataract-surgery' },
-    { label: 'Dental', href: '/treatments/dental-implants' },
-    { label: 'Cosmetic Surgery', href: '/treatments/rhinoplasty' },
-  ];
+  const treatmentLinks =
+    specialties.length > 0
+      ? specialties.map((spec) => ({
+          label: spec.name,
+          href: specialtyPath(spec.id),
+        }))
+      : [
+          { label: 'Cardiac Sciences', href: specialtyPath('cardiac') },
+          { label: 'Orthopaedics', href: specialtyPath('orthopaedics') },
+          { label: 'Fertility Care', href: specialtyPath('fertility') },
+          { label: 'Cosmetic Surgery', href: specialtyPath('cosmetic') },
+          { label: 'Dental', href: specialtyPath('dental') },
+          { label: 'Eye Care', href: specialtyPath('eye') },
+        ];
 
   return (
     <footer 

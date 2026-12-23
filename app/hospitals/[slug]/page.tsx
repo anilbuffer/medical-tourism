@@ -9,7 +9,7 @@ import { WhatsAppCard } from '@/components/WhatsAppCard';
 import type { Doctor, HospitalTreatment } from '@/types';
 import { getHospitalCards, getHospitalPage } from '@/lib/website/data';
 import { getHospitalDisplayMeta } from '@/lib/website/hospitalDisplay';
-import { absoluteImageUrl } from '@/lib/website/urls';
+import { absoluteImageUrl, procedurePath } from '@/lib/website/urls';
 import { 
   ArrowRight, 
   Check, 
@@ -283,7 +283,7 @@ export default async function HospitalDetailPage({ params }: HospitalPageProps) 
                   {treatments.map((treatment) => (
                     <Link
                       key={treatment.slug}
-                      href={`/treatments/${treatment.slug}?hospital=${encodeURIComponent(hospital.slug)}`}
+                      href={`${procedurePath(treatment.slug)}?hospital=${encodeURIComponent(hospital.slug)}`}
                       className="bg-white border border-[#e6ecea] rounded-[20px] p-5 shadow-[0_1px_3px_rgba(11,56,62,0.03)] hover:border-[#8bd2ea] hover:shadow-md transition-all flex flex-col justify-between focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-[#095458]"
                     >
                       <div>

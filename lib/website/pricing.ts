@@ -42,7 +42,7 @@ export function resolveComparisonMarket(
 
 /**
  * Resolves the header-selected country market and display label for
- * treatment detail pages (`/treatments/[slug]`).
+ * treatment detail pages (`/procedures/[slug]`).
  */
 export function resolveHeaderMarket(
   selectedCountry: CountrySelection | undefined,

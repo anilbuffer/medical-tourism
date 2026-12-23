@@ -37,6 +37,15 @@ export interface PublicTreatmentCard extends PublicTreatmentRef {
   packageCount: number;
 }
 
+export interface PublicTreatmentCostPackage {
+  price: PublicPrice;
+  countryPrices: PublicCountryPrice[];
+}
+
+export interface PublicTreatmentCost extends PublicTreatmentCard {
+  cost: PublicTreatmentCostPackage | null;
+}
+
 export interface PublicHospitalRef {
   slug: string;
   name: string;

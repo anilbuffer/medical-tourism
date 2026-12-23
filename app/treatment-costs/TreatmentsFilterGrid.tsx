@@ -7,6 +7,7 @@ import { useCountry } from '@/components/providers/AppProviders';
 import { ComparisonCountryTabs } from '@/components/ComparisonCountryTabs';
 import { CountryFlag } from '@/components/CountryFlag';
 import { resolveComparisonMarket, resolveCostComparison } from '@/lib/website/pricing';
+import { procedurePath } from '@/lib/website/urls';
 
 const CARD_THEMES = [
   {
@@ -190,7 +191,7 @@ export const TreatmentsFilterGrid: React.FC<TreatmentsFilterGridProps> = ({
               {/* Bottom Action: Details Button */}
               <div className="pt-6 mt-4 border-t border-[#f0f4f3]">
                 <Link
-                  href={`/treatments/${t.slug}`}
+                  href={procedurePath(t.slug)}
                   className="w-full inline-flex items-center justify-center px-4 py-2.5 rounded-full text-xs sm:text-sm font-bold bg-[#fafcfb] text-[#0b383e] border border-[#d6e3df] hover:bg-[#0b383e] hover:text-white hover:border-[#0b383e] transition-all text-center shadow-xs"
                 >
                   Details

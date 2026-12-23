@@ -1,5 +1,5 @@
 import { DetailPageSkeleton } from '@/components/feedback/PageSkeletons';
 
-export default function TreatmentDetailLoading() {
+export default function ProcedureDetailLoading() {
   return <DetailPageSkeleton variant="treatment" />;
 }

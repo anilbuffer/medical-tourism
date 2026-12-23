@@ -89,7 +89,7 @@ export default async function RootLayout({
         <AppProviders>
           <Navbar specialties={specialties} />
           {children}
-          <Footer />
+          <Footer specialties={specialties} />
         </AppProviders>
       </body>
     </html>

@@ -7,6 +7,7 @@ import { Bone, Sparkles, Smile, Eye, Baby, HeartPulse, Plus, ArrowRight } from '
 import { useSpecialty } from '@/components/providers/AppProviders';
 
 import type { HomeSpecialtyPillar } from '@/lib/website/home';
+import { specialtyPath } from '@/lib/website/urls';
 
 export type SpecialtyPillar = HomeSpecialtyPillar;
 
@@ -166,7 +167,7 @@ export const SpecialtiesSection: React.FC<SpecialtiesSectionProps> = ({
             return (
               <Link
                 key={specialty.key}
-                href={`/treatments?specialty=${specialty.slug}`}
+                href={specialtyPath(specialty.slug)}
                 ref={(el) => {
                   cardRefs.current[index] = el;
                 }}

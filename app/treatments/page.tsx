@@ -1,35 +1,40 @@
-import React, { Suspense } from 'react';
+import React from 'react';
 import Link from 'next/link';
-import { PageHero } from '@/components/PageHero';
-import { CtaBand } from '@/components/CtaBand';
-import { MedicalTreatmentsFilter } from './MedicalTreatmentsFilter';
-import { getDoctorCards, getHospitalCards, getSpecialties, getTreatmentCards } from '@/lib/website/data';
-import { OpenConsultationButton } from '@/components/OpenConsultationButton';
-import { CardGridSkeleton } from '@/components/feedback/PageSkeletons';
-import { 
-  ArrowRight, 
-  ShieldCheck, 
-  Check, 
-  MessageSquare,
+import Image from 'next/image';
+import {
+  ArrowRight,
   Bone,
   Eye,
+  HeartPulse,
+  MessageSquare,
   Smile,
   Sparkles,
   Users,
-  HeartPulse
 } from 'lucide-react';
-import Image from 'next/image';
+import { PageHero } from '@/components/PageHero';
+import { CtaBand } from '@/components/CtaBand';
+import { OpenConsultationButton } from '@/components/OpenConsultationButton';
+import { PlannedProperlySection } from '@/components/PlannedProperlySection';
+import { TreatmentsDoctorsCarousel } from '@/components/TreatmentsDoctorsCarousel';
+import {
+  getDoctorCards,
+  getHospitalCards,
+  getSpecialties,
+  getTreatmentCards,
+} from '@/lib/website/data';
+import { getSpecialtyDisplay, type SpecialtyIconKey } from '@/lib/website/specialties';
+import { SITE_URL, absoluteUrl, specialtyPath } from '@/lib/website/urls';
 
 export const metadata = {
   title: 'Medical Treatments in India | Your Medicare Trip',
   description:
     'Orthopaedics, cardiac sciences, fertility, eye care, dental and cosmetic surgery at partner hospitals and specialist clinics in Mohali and Chandigarh, planned with your specialist before travel.',
-  alternates: { canonical: 'https://www.yourmedicaretrip.com/treatments' },
+  alternates: { canonical: `${SITE_URL}/treatments` },
   openGraph: {
     title: 'Medical Treatments in India | Your Medicare Trip',
     description:
       'Orthopaedics, cardiac sciences, fertility, eye care, dental and cosmetic surgery at partner hospitals and specialist clinics in Mohali and Chandigarh, planned with your specialist before travel.',
-    url: 'https://www.yourmedicaretrip.com/treatments',
+    url: `${SITE_URL}/treatments`,
     type: 'website',
     images: [{ url: '/images/treatments/cat-medical.jpg', width: 1200, height: 630, alt: 'Medical Treatments in India' }],
   },
@@ -42,13 +47,13 @@ export const metadata = {
   },
 };
 
-const SPECIALTY_ICONS: Record<string, React.ReactNode> = {
-  orthopaedics: <Bone className="w-5 h-5 text-[#0b383e]" />,
-  fertility: <Users className="w-5 h-5 text-[#0b383e]" />,
-  eye: <Eye className="w-5 h-5 text-[#0b383e]" />,
-  dental: <Smile className="w-5 h-5 text-[#0b383e]" />,
-  cosmetic: <Sparkles className="w-5 h-5 text-[#0b383e]" />,
-  cardiac: <HeartPulse className="w-5 h-5 text-[#0b383e]" />,
+const SPECIALTY_ICONS: Record<SpecialtyIconKey, React.ReactNode> = {
+  bone: <Bone className="w-4 h-4 text-[#0b383e]" />,
+  baby: <Users className="w-4 h-4 text-[#0b383e]" />,
+  eye: <Eye className="w-4 h-4 text-[#0b383e]" />,
+  smile: <Smile className="w-4 h-4 text-[#0b383e]" />,
+  sparkles: <Sparkles className="w-4 h-4 text-[#0b383e]" />,
+  heart: <HeartPulse className="w-4 h-4 text-[#0b383e]" />,
 };
 
 export default async function TreatmentsPage() {
@@ -59,8 +64,30 @@ export default async function TreatmentsPage() {
     getHospitalCards(),
   ]);
 
+  const jsonLd = {
+    '@context': 'https://schema.org',
+    '@type': 'CollectionPage',
+    name: 'Medical Treatments in India',
+    description: metadata.description,
+    url: `${SITE_URL}/treatments`,
+    mainEntity: {
+      '@type': 'ItemList',
+      itemListElement: specialties.map((spec, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: spec.name,
+        url: absoluteUrl(specialtyPath(spec.id)),
+      })),
+    },
+  };
+
   return (
     <main className="min-h-screen bg-[#fafcfb]">
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(jsonLd) }}
+      />
+
       {/* 1. Page Hero */}
       <PageHero
         bgImage="/images/treatments/cat-medical.jpg"
@@ -94,138 +121,125 @@ export default async function TreatmentsPage() {
         }
       />
 
-      {/* 2. Choose a Specialty & Grid */}
+      {/* 2. Choose a Specialty (each card links to its dedicated specialty page) */}
       <section className="py-16 sm:py-24">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-          <Suspense fallback={<CardGridSkeleton count={6} columns={3} showFilterBar showCardImage />}>
-            <MedicalTreatmentsFilter
-              treatments={treatments}
-              specialties={specialties}
-              doctors={doctors}
-              hospitals={hospitals}
-            />
-          </Suspense>
-        </div>
-      </section>
-
-      {/* 3. Section Dim: What We Cover */}
-      <section className="py-16 sm:py-24 bg-[#f4f7f6] border-t border-[#e2ece9]">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="mb-10 pb-4 border-b border-[#e6ecea]">
-            <h2 className="text-[28px] sm:text-[38px] font-bold tracking-tight text-[#0b383e]">
-              What we{' '}
+          <div className="flex flex-col justify-between gap-4 mb-10 pb-6 border-b border-[#e6ecea]">
+            <h2 className="text-[28px] sm:text-[38px] font-bold tracking-tight text-[#0b383e] leading-tight">
+              Choose a{' '}
               <span className="px-2.5 py-0.5 rounded-xl inline-block bg-[rgba(139,210,234,0.3)] font-semibold">
-                cover
+                specialty
               </span>
             </h2>
+            <p className="text-[16px] text-gray-700 max-w-2xl font-normal leading-relaxed">
+              We focus on planned, elective treatment, where travelling makes sense and there&apos;s time to prepare properly.
+            </p>
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {specialties.map((spec) => (
-              <div
-                key={spec.id}
-                className="p-7 rounded-[24px] bg-white border border-[#e6ecea] shadow-[0_1px_3px_rgba(11,56,62,0.04)]"
-              >
-                <div className="w-12 h-12 rounded-2xl bg-[#eef6f5] flex items-center justify-center mb-5">
-                  {SPECIALTY_ICONS[spec.id] || <Sparkles className="w-5 h-5 text-[#0b383e]" />}
-                </div>
-                <h3 className="text-[20px] font-bold text-[#0b383e] tracking-tight mb-2">
-                  {spec.name}
-                </h3>
-                <p className="text-[15px] sm:text-[16px] text-gray-700 font-normal leading-[1.6]">
-                  {spec.treatments.join(', ')}
-                </p>
-              </div>
-            ))}
+            {specialties.map((spec) => {
+              const specTreatments = treatments.filter((t) => t.spec === spec.id);
+              const display = getSpecialtyDisplay(spec, specTreatments);
+              const count = specTreatments.length || spec.treatments.length;
 
-            {/* Not Listed Card */}
-            <div className="p-7 rounded-[24px] bg-[#eef6f5] border border-[#d3e9e4] shadow-[0_1px_3px_rgba(11,56,62,0.04)] flex flex-col justify-between">
+              return (
+                <Link
+                  key={spec.id}
+                  href={specialtyPath(spec.id)}
+                  className="group flex flex-col justify-between rounded-[24px] bg-white border border-[#e6ecea] overflow-hidden shadow-[0_1px_3px_rgba(11,56,62,0.04)] hover:shadow-xl hover:-translate-y-1 hover:border-[#8bd2ea] transition-all"
+                >
+                  <div>
+                    <div className="relative aspect-[16/10] w-full overflow-hidden bg-gray-100">
+                      <Image
+                        src={display.image}
+                        alt={spec.name}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 380px"
+                        className="object-cover group-hover:scale-105 transition-transform duration-500"
+                      />
+                      <div className="absolute top-4 left-4">
+                        <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-bold bg-white/95 backdrop-blur-xs text-[#0b383e] shadow-xs">
+                          <span className="w-1.5 h-1.5 rounded-full bg-[#008329]" />
+                          {count} {count === 1 ? 'treatment' : 'treatments'}
+                        </span>
+                      </div>
+                    </div>
+
+                    <div className="p-6">
+                      <div className="flex items-center gap-2.5 mb-2.5">
+                        <span className="w-8 h-8 rounded-xl bg-[#eef6f5] flex items-center justify-center shrink-0">
+                          {SPECIALTY_ICONS[display.icon]}
+                        </span>
+                        <h3 className="text-[20px] font-bold text-[#0b383e] tracking-tight group-hover:text-[#0e484f] transition-colors">
+                          {spec.name}
+                        </h3>
+                      </div>
+
+                      <p className="text-[14px] text-gray-600 font-normal leading-[1.6] line-clamp-2 mb-3">
+                        {display.tagline}
+                      </p>
+
+                      {spec.treatments.length > 0 && (
+                        <p className="text-[13px] text-gray-500 font-medium leading-[1.5] line-clamp-2">
+                          {spec.treatments.join(', ')}
+                        </p>
+                      )}
+                    </div>
+                  </div>
+
+                  <div className="px-6 pb-6 pt-2 flex items-center justify-between gap-3">
+                    <span className="text-sm font-bold text-[#0b383e] group-hover:text-[#008329] transition-colors">
+                      {display.minPrice !== null
+                        ? `Starting $${display.minPrice.toLocaleString('en-US')}`
+                        : 'Quoted after review'}
+                    </span>
+                    <span className="inline-flex items-center gap-1.5 text-sm font-bold text-[#0b383e] group-hover:text-[#008329] transition-colors">
+                      <span>Explore</span>
+                      <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                    </span>
+                  </div>
+                </Link>
+              );
+            })}
+          </div>
+
+          {/* Not Listed Card */}
+          <div className="mt-8 p-7 rounded-[24px] bg-[#eef6f5] border border-[#d3e9e4] shadow-[0_1px_3px_rgba(11,56,62,0.04)] flex flex-col sm:flex-row sm:items-center justify-between gap-6">
+            <div className="flex items-start gap-4">
+              <div className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center shrink-0 text-[#0b383e] shadow-xs">
+                <MessageSquare className="w-5 h-5" />
+              </div>
               <div>
-                <div className="w-12 h-12 rounded-2xl bg-white flex items-center justify-center mb-5 text-[#0b383e] shadow-xs">
-                  <MessageSquare className="w-5 h-5" />
-                </div>
-                <h3 className="text-[20px] font-bold text-[#0b383e] tracking-tight mb-2">
+                <h3 className="text-[20px] font-bold text-[#0b383e] tracking-tight mb-1">
                   Not listed?
                 </h3>
-                <p className="text-[15px] sm:text-[16px] text-gray-700 font-normal leading-[1.6]">
+                <p className="text-[15px] sm:text-[16px] text-gray-700 font-normal leading-[1.6] max-w-2xl">
                   Tell us what you need. If it&apos;s something our partners do well, we&apos;ll put a plan together; if not, we&apos;ll say so.
                 </p>
               </div>
-              <div className="pt-6 mt-4">
-                <OpenConsultationButton className="inline-flex items-center gap-2 text-sm font-bold text-[#0b383e] hover:text-[#008329] transition-colors cursor-pointer">
-                  <span>Send an enquiry</span>
-                  <ArrowRight className="w-4 h-4" />
-                </OpenConsultationButton>
-              </div>
             </div>
+            <OpenConsultationButton className="inline-flex items-center gap-2 px-5 py-3 rounded-full text-sm font-bold bg-[#0b383e] text-white hover:bg-[#0e484f] transition-colors shrink-0 self-start sm:self-center cursor-pointer">
+              <span>Send an enquiry</span>
+              <ArrowRight className="w-4 h-4" />
+            </OpenConsultationButton>
+          </div>
+
+          {/* Specialists Carousel */}
+          <div className="mt-16 sm:mt-20 pt-12 sm:pt-16 border-t border-[#e6ecea]">
+            <TreatmentsDoctorsCarousel
+              activeFilter="all"
+              doctors={doctors}
+              hospitals={hospitals}
+              specialties={specialties}
+            />
           </div>
         </div>
       </section>
 
-      {/* 4. Planned Properly, Not Rushed Split Section */}
-      <section className="py-16 sm:py-24 bg-white border-t border-[#e2ece9]">
-        <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 lg:gap-14 items-center">
-            {/* Left Column: Text & List */}
-            <div className="lg:col-span-7">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-4 bg-[#eef6f5] text-[#0b383e] border border-[#d6e9e4]">
-                <ShieldCheck className="w-4 h-4 text-[#008329]" />
-                <span>Before you travel</span>
-              </div>
+      {/* 3. Planned Properly, Not Rushed Split Section */}
+      <PlannedProperlySection />
 
-              <h2 className="text-[28px] sm:text-[38px] font-bold tracking-tight text-[#0b383e] leading-tight mb-6">
-                Planned properly,{' '}
-                <span className="px-2.5 py-0.5 rounded-xl inline-block bg-[rgba(139,210,234,0.3)] font-semibold">
-                  not rushed
-                </span>
-              </h2>
-
-              <ul className="space-y-3 mb-8">
-                {[
-                  'Your specialist reviews scans and reports before quoting',
-                  'A video consultation so you can ask questions face to face',
-                  'A written, itemised quote with what is and isn’t included',
-                  'Agreed length of stay and when you’re likely to be fit to fly',
-                  'A follow-up plan for when you’re home',
-                ].map((item, idx) => (
-                  <li
-                    key={idx}
-                    className="grid grid-cols-[22px_1fr] gap-3 text-[16px] text-gray-700 leading-[1.7]"
-                  >
-                    <span className="w-5 h-5 rounded-full bg-[#dcf1f8] text-[#0b383e] flex items-center justify-center shrink-0 mt-0.5">
-                      <Check className="w-3.5 h-3.5 stroke-[2.5]" />
-                    </span>
-                    <span>{item}</span>
-                  </li>
-                ))}
-              </ul>
-
-              <Link
-                href="/how-it-works"
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-bold text-sm bg-[#0b383e] text-white hover:bg-[#0e484f] transition-all shadow-md group"
-              >
-                <span>How it works</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </div>
-
-            {/* Right Column: Split Image */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[460px] aspect-[4/3.8] rounded-[28px] overflow-hidden shadow-xl border border-gray-100 bg-gray-50">
-                <Image
-                  src="/images/split/split-planning.jpg"
-                  alt="Doctor reviewing scan reports"
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 460px"
-                  className="object-cover"
-                />
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      {/* 5. Bottom CTA Band */}
+      {/* 4. Bottom CTA Band */}
       <CtaBand />
     </main>
   );

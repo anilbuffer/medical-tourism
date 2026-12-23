@@ -8,6 +8,7 @@ import type {
   TreatmentItem,
 } from '@/types';
 import type {
+  PublicCountryPrice,
   PublicDoctor,
   PublicDoctorCard,
   PublicHospital,
@@ -17,6 +18,8 @@ import type {
   PublicSpecialtyRef,
   PublicTreatment,
   PublicTreatmentCard,
+  PublicTreatmentCost,
+  PublicTreatmentCostPackage,
   PublicVideo,
 } from './types';
 
@@ -136,14 +139,17 @@ export function toTreatmentItem(treatment: PublicTreatment): TreatmentItem {
   };
 }
 
-/**
- * The cost page's figures: India (the package price) first, then the
- * same treatment abroad as the admin entered it.
- */
-export function toTreatmentCost(treatment: PublicTreatment): TreatmentCostData | null {
-  const main = treatment.packages[0];
-  if (!main) return null;
-  const { price } = main;
+function buildTreatmentCost(
+  slug: string,
+  title: string,
+  costPackage:
+    | PublicTreatmentCostPackage
+    | { price: PublicPrice; countryPrices: PublicCountryPrice[] }
+    | null
+    | undefined,
+): TreatmentCostData | null {
+  if (!costPackage) return null;
+  const { price, countryPrices } = costPackage;
   const from = price.mode === 'on_review' ? null : price.from;
 
   const india: LocationPrice | null =
@@ -156,7 +162,7 @@ export function toTreatmentCost(treatment: PublicTreatment): TreatmentCostData |
           flagCode: 'in',
           currencyCode: 'USD',
         };
-  const abroad: LocationPrice[] = main.countryPrices.map((country) => {
+  const abroad: LocationPrice[] = countryPrices.map((country) => {
     const cleanLabel = country.label?.replace(/\s*USD$/i, '').trim();
     const singleLabel =
       cleanLabel && !/\d\s*[-–—]\s*\$?\d/.test(cleanLabel) ? cleanLabel : undefined;
@@ -171,12 +177,24 @@ export function toTreatmentCost(treatment: PublicTreatment): TreatmentCostData |
   });
 
   return {
-    slug: treatment.slug,
-    title: treatment.name,
+    slug,
+    title,
     priceFrom: from ?? 0,
     savingsPercent: price.savingsPercent ?? 0,
     locationPrices: india ? [india, ...abroad] : abroad,
   };
+}
+
+/**
+ * The cost page's figures: India (the package price) first, then the
+ * same treatment abroad as the admin entered it.
+ */
+export function toTreatmentCost(treatment: PublicTreatment): TreatmentCostData | null {
+  return buildTreatmentCost(treatment.slug, treatment.name, treatment.packages[0]);
+}
+
+export function toTreatmentCostItem(entry: PublicTreatmentCost): TreatmentCostData | null {
+  return buildTreatmentCost(entry.slug, entry.name, entry.cost);
 }
 
 /* ------------------------------------------------------------------ */

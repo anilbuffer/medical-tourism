@@ -1,16 +1,27 @@
 import type { MetadataRoute } from 'next';
-import { getSitemap } from '@/lib/website/data';
+import { getSitemap, getSpecialties } from '@/lib/website/data';
+import {
+  SITE_URL,
+  absoluteUrl,
+  procedurePath,
+  specialtyPath,
+} from '@/lib/website/urls';
 import { BLOGS } from '@/data/blogsData';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const baseUrl = 'https://www.yourmedicaretrip.com';
+  const baseUrl = SITE_URL;
   // Treatments, hospitals and doctors are managed in the admin portal.
   // Keep static routes intact if the API is temporarily unreachable.
-  const live = await getSitemap().catch(() => ({
-    treatments: [],
-    hospitals: [],
-    doctors: [],
-  }));
+  const [live, specialties] = await Promise.all([
+    getSitemap().catch(() => ({
+      treatments: [],
+      packages: [],
+      hospitals: [],
+      doctors: [],
+    })),
+    getSpecialties().catch(() => []),
+  ]);
+
   return [
     {
       url: baseUrl,
@@ -102,6 +113,12 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly',
       priority: 0.9,
     },
+    ...specialties.map((s) => ({
+      url: absoluteUrl(specialtyPath(s.id)),
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.9,
+    })),
     {
       url: `${baseUrl}/treatment-costs`,
       lastModified: new Date(),
@@ -109,7 +126,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       priority: 0.9,
     },
     ...live.treatments.map((t) => ({
-      url: `${baseUrl}/treatments/${t.slug}`,
+      url: absoluteUrl(procedurePath(t.slug)),
       lastModified: new Date(t.updatedAt),
       changeFrequency: 'weekly' as const,
       priority: 0.8,
@@ -140,4 +157,3 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     },
   ];
 }
-

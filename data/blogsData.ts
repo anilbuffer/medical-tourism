@@ -298,7 +298,7 @@ export const BLOGS: BlogPost[] = [
               },
               {
                 label: 'knee replacement page',
-                href: '/treatments/knee-replacement',
+                href: '/procedures/knee-replacement',
               },
             ],
           },
@@ -404,7 +404,7 @@ export const BLOGS: BlogPost[] = [
             links: [
               {
                 label: 'orthopaedics page',
-                href: '/treatments?specialty=orthopaedics',
+                href: '/treatment/best-orthopaedics-in-india',
               },
             ],
           },
@@ -1265,7 +1265,7 @@ export const BLOGS: BlogPost[] = [
             links: [
               {
                 label: 'See our knee replacement page',
-                href: '/treatments/knee-replacement',
+                href: '/procedures/knee-replacement',
               },
             ],
           },
