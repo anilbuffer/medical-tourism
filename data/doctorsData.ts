@@ -5,6 +5,11 @@ export const DOCTORS_SECTION = {
     'Experienced surgeons and clinical specialists guiding every step of your medical journey across our partner hospitals and clinics.',
 };
 
+/** Exact Key Expertise & Highlights lines rendered in bold on doctor detail pages. */
+export const BOLD_DOCTOR_HIGHLIGHTS: readonly string[] = [
+  'Served as physician to the Chief Minister of Punjab for over 15+ years',
+];
+
 /** Centralized profile details for the Founding Clinical Partner referenced across marketing pages. */
 export const FOUNDING_CLINICAL_PARTNER = {
   slug: 'dr-jaswant-singh',
