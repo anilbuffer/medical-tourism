@@ -177,7 +177,6 @@ export default async function SpecialtyDetailPage({ params }: Props) {
 
       {/* 1. Page Hero (kept per-page so each specialty can customize independently) */}
       <PageHero
-        bgImage={display.image}
         breadcrumbs={[
           { label: 'Treatments', href: '/treatments' },
           { label: specialty.name },
