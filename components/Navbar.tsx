@@ -80,6 +80,15 @@ function Flag({ country }: { country: CountryOption }) {
   );
 }
 
+function FlagSkeleton() {
+  return (
+    <span className="inline-flex items-center gap-1.5 animate-pulse" aria-hidden="true">
+      <span className="w-[22px] h-[15px] sm:w-[24px] sm:h-[16px] rounded-[3px] bg-white/30" />
+      <span className="w-8 h-5 rounded-[4px] bg-white/30" />
+    </span>
+  );
+}
+
 /* ------------------------------------------------------------------ */
 /* Component                                                          */
 /* ------------------------------------------------------------------ */
@@ -100,7 +109,8 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
   selectedCountry: propSelectedCountry,
 }) => {
   const { setOpen } = useConsultation();
-  const { selectedCountry: ctxSelectedCountry } = useCountry();
+  const { selectedCountry: ctxSelectedCountry, isCountryLoading } = useCountry();
+  const showCountryLoader = !propSelectedCountry && isCountryLoading;
   const { setTreatmentSelection } = useSpecialty();
   const catalog = useEnquiryCatalog();
 
@@ -443,10 +453,16 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
               className={styles.marketBtn}
               aria-haspopup="dialog"
               aria-expanded={countryModalOpen}
+              aria-busy={showCountryLoader}
+              disabled={showCountryLoader}
               onClick={() => setCountryModalOpen(true)}
             >
-              <Flag country={currentCountry} />
-              <span className={styles.srOnly}>Travelling from {currentCountry.label}. Change country</span>
+              {showCountryLoader ? <FlagSkeleton /> : <Flag country={currentCountry} />}
+              <span className={styles.srOnly}>
+                {showCountryLoader
+                  ? 'Detecting your country'
+                  : `Travelling from ${currentCountry.label}. Change country`}
+              </span>
             </button>
           </div>
 
