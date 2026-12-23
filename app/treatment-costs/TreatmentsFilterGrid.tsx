@@ -2,12 +2,11 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { Globe } from 'lucide-react';
 import type { SpecialtyItem, TreatmentCostData, TreatmentItem } from '@/types';
 import { useCountry } from '@/components/providers/AppProviders';
+import { ComparisonCountryTabs } from '@/components/ComparisonCountryTabs';
 import { CountryFlag } from '@/components/CountryFlag';
-import { COMPARISON_COUNTRIES } from '@/data/countriesData';
-import { resolveCostComparison, resolveTargetMarket } from '@/lib/website/pricing';
+import { resolveComparisonMarket, resolveCostComparison } from '@/lib/website/pricing';
 
 const CARD_THEMES = [
   {
@@ -39,7 +38,7 @@ export const TreatmentsFilterGrid: React.FC<TreatmentsFilterGridProps> = ({
   specialties,
   costs,
 }) => {
-  const { selectedCountry, otherComparisonCountry, setOtherComparisonCountry } = useCountry();
+  const { comparisonCountry, setComparisonCountry } = useCountry();
   const [activeFilter, setActiveFilter] = useState<string>('all');
 
   const filteredTreatments =
@@ -47,14 +46,8 @@ export const TreatmentsFilterGrid: React.FC<TreatmentsFilterGridProps> = ({
       ? treatments
       : treatments.filter((t) => t.spec === activeFilter);
 
-  const { isOtherSelected, targetMarket: activeCompMarket } = resolveTargetMarket(
-    selectedCountry,
-    otherComparisonCountry,
-  );
-
-  const activeCompCountryObj = COMPARISON_COUNTRIES.find(
-    (c) => c.market.toLowerCase() === activeCompMarket.toLowerCase()
-  );
+  const { targetMarket: activeCompMarket, targetName: activeCompName } =
+    resolveComparisonMarket(comparisonCountry);
 
   return (
     <div>
@@ -69,23 +62,11 @@ export const TreatmentsFilterGrid: React.FC<TreatmentsFilterGridProps> = ({
             </span>
           </h2>
           <p className="mt-3 text-[16px] text-gray-700 max-w-2xl font-normal leading-relaxed">
-            {isOtherSelected ? (
-              <>
-                Starting prices compared against{' '}
-                <strong className="text-[#0b383e] font-semibold">
-                  {activeCompCountryObj?.name || activeCompMarket}
-                </strong>
-                , in US dollars. Your final quote depends on your reports and is fixed in writing before you travel.
-              </>
-            ) : (
-              <>
-                Starting prices for patients travelling from{' '}
-                <strong className="text-[#0b383e] font-semibold">
-                  {selectedCountry?.name || 'Saudi Arabia'}
-                </strong>
-                , in US dollars. Your final quote depends on your reports and is fixed in writing before you travel.
-              </>
-            )}
+            Starting prices compared against{' '}
+            <strong className="text-[#0b383e] font-semibold">
+              {activeCompName}
+            </strong>
+            , in US dollars. Your final quote depends on your reports and is fixed in writing before you travel.
           </p>
         </div>
 
@@ -118,35 +99,13 @@ export const TreatmentsFilterGrid: React.FC<TreatmentsFilterGridProps> = ({
           ))}
         </div>
 
-        {/* Country Tabs when "Other" is selected */}
-        {isOtherSelected && (
-          <div className="mt-2 flex flex-col sm:flex-row sm:items-center gap-3 bg-[#e8f3f4]/75 p-3.5 sm:p-4 rounded-2xl border border-[#cbe4e8]">
-            <div className="flex items-center gap-2 text-xs sm:text-sm font-semibold text-[#0e3b3d] shrink-0">
-              <Globe className="w-4 h-4 text-[#136d78]" />
-              <span>Compare prices with:</span>
-            </div>
-            <div className="flex items-center gap-2 overflow-x-auto pb-1 sm:pb-0 no-scrollbar">
-              {COMPARISON_COUNTRIES.map((c) => {
-                const isTabActive = activeCompMarket.toLowerCase() === c.market.toLowerCase();
-                return (
-                  <button
-                    key={c.code}
-                    type="button"
-                    onClick={() => setOtherComparisonCountry?.(c.market)}
-                    className={`flex items-center gap-1.5 px-3.5 py-1.5 rounded-full text-xs sm:text-sm font-semibold transition-all cursor-pointer whitespace-nowrap ${
-                      isTabActive
-                        ? 'bg-[#0b383e] text-white shadow-sm ring-1 ring-[#0b383e]'
-                        : 'bg-white text-gray-700 hover:bg-gray-100 border border-gray-200'
-                    }`}
-                  >
-                    <CountryFlag code={c.code} market={c.market} className="w-4 h-3 rounded-[2px]" />
-                    <span>{c.name}</span>
-                  </button>
-                );
-              })}
-            </div>
-          </div>
-        )}
+        {/* Comparison Country Tabs */}
+        <ComparisonCountryTabs
+          activeMarket={activeCompMarket}
+          onSelectMarket={setComparisonCountry}
+          className="mt-2"
+          activeButtonClassName="bg-[#0b383e] text-white shadow-sm ring-1 ring-[#0b383e]"
+        />
       </div>
 
       {/* Grid of Price Cards */}
@@ -164,8 +123,7 @@ export const TreatmentsFilterGrid: React.FC<TreatmentsFilterGridProps> = ({
             savingsPercent: calculatedSavings,
           } = resolveCostComparison({
             locationPrices: locPrices,
-            selectedCountry,
-            otherComparisonCountry,
+            comparisonCountry,
             fallbackSavingsPercent: costData?.savingsPercent,
           });
 

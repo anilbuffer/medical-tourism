@@ -21,3 +21,4 @@ export const COUNTRIES: CountryOption[] = [
 /** All countries available for cost comparison tabs (excludes 'OT' / 'OTHER' and regions without local pricing data) */
 const COMPARISON_CODES = new Set(['SA', 'BD', 'GB', 'AU', 'US', 'CA', 'IQ', 'EG']);
 export const COMPARISON_COUNTRIES = COUNTRIES.filter((c) => COMPARISON_CODES.has(c.code));
+export const DEFAULT_COMPARISON_MARKET = 'USA';

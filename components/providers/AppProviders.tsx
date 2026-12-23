@@ -2,7 +2,7 @@
 
 import React, { createContext, useCallback, useContext, useState, ReactNode } from 'react';
 import { QueryClient, QueryClientProvider } from '@tanstack/react-query';
-import { CountryOption, COUNTRIES } from '@/data/countriesData';
+import { CountryOption, COUNTRIES, DEFAULT_COMPARISON_MARKET } from '@/data/countriesData';
 import {
   ConsultationProvider,
   ConsultationModalGlobal,
@@ -27,8 +27,8 @@ export interface TreatmentSelection {
 interface AppContextType {
   selectedCountry: CountryOption;
   setSelectedCountry: (country: CountryOption) => void;
-  otherComparisonCountry: string;
-  setOtherComparisonCountry: (country: string) => void;
+  comparisonCountry: string;
+  setComparisonCountry: (country: string) => void;
   selectedSpecialty: string;
   setSelectedSpecialty: (specialty: string) => void;
   selectedSpecialtySlug: string;
@@ -70,14 +70,14 @@ export function useCountry() {
   const {
     selectedCountry,
     setSelectedCountry,
-    otherComparisonCountry,
-    setOtherComparisonCountry,
+    comparisonCountry,
+    setComparisonCountry,
   } = useApp();
   return {
     selectedCountry,
     setSelectedCountry,
-    otherComparisonCountry,
-    setOtherComparisonCountry,
+    comparisonCountry,
+    setComparisonCountry,
   };
 }
 
@@ -98,7 +98,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
   const [selectedCountry, setSelectedCountry] = useState<CountryOption>(
     () => COUNTRIES.find((c) => c.code === 'US') ?? COUNTRIES[0]
   );
-  const [otherComparisonCountry, setOtherComparisonCountry] = useState<string>('USA');
+  const [comparisonCountry, setComparisonCountry] = useState<string>(DEFAULT_COMPARISON_MARKET);
   const [selectedSpecialty, setSelectedSpecialtyState] = useState<string>('');
   const [selectedSpecialtySlug, setSelectedSpecialtySlug] = useState<string>('');
   const [selectedPackageId, setSelectedPackageId] = useState<string | null>(null);
@@ -130,8 +130,8 @@ export function AppProviders({ children }: { children: ReactNode }) {
             value={{
               selectedCountry,
               setSelectedCountry,
-              otherComparisonCountry,
-              setOtherComparisonCountry,
+              comparisonCountry,
+              setComparisonCountry,
               selectedSpecialty,
               setSelectedSpecialty,
               selectedSpecialtySlug,
