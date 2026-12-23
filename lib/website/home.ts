@@ -69,7 +69,6 @@ export interface HomeSpecialtyPillar {
 interface SpecialtyVisualConfig {
   key: string;
   categoryLabel: string;
-  title: string;
   tagline: string;
   image: string;
   icon: HomeSpecialtyIcon;
@@ -79,7 +78,6 @@ const SPECIALTY_VISUALS: Record<string, SpecialtyVisualConfig> = {
   orthopaedics: {
     key: 'ortho',
     categoryLabel: 'SURGICAL',
-    title: 'Orthopaedics & Joint Care',
     tagline:
       'Total and partial knee replacement, hip replacement, and spine surgery planned with senior orthopaedic surgeons.',
     image: '/images/home/specialities/orthopaedics.jpg',
@@ -88,7 +86,6 @@ const SPECIALTY_VISUALS: Record<string, SpecialtyVisualConfig> = {
   cosmetic: {
     key: 'plastic',
     categoryLabel: 'AESTHETIC',
-    title: 'Cosmetic Surgery',
     tagline:
       'Experienced plastic surgeons providing rhinoplasty, body contouring, and hair restoration with structured post-op care.',
     image: '/images/home/specialities/cosmetic-surgery.jpg',
@@ -97,7 +94,6 @@ const SPECIALTY_VISUALS: Record<string, SpecialtyVisualConfig> = {
   dental: {
     key: 'dental',
     categoryLabel: 'DENTISTRY',
-    title: 'Dental Implants & Smile Design',
     tagline:
       'Dental implants, full-mouth rehabilitation, and cosmetic dentistry at specialist dental centres.',
     image: '/images/home/specialities/dental.jpg',
@@ -106,7 +102,6 @@ const SPECIALTY_VISUALS: Record<string, SpecialtyVisualConfig> = {
   eye: {
     key: 'eye',
     categoryLabel: 'VISION',
-    title: 'Eye Care & Refractive Surgery',
     tagline:
       'Cataract microsurgery, LASIK refractive procedures, cornea transplant, and vitrectomy by specialist eye surgeons.',
     image: '/images/home/specialities/eye-care.jpg',
@@ -115,7 +110,6 @@ const SPECIALTY_VISUALS: Record<string, SpecialtyVisualConfig> = {
   fertility: {
     key: 'fertility',
     categoryLabel: 'FERTILITY',
-    title: 'Fertility & IVF',
     tagline:
       'IVF and ICSI cycles at registered fertility centres, with doctors planning the treatment around your travel dates.',
     image: '/images/home/specialities/fertility.jpg',
@@ -124,7 +118,6 @@ const SPECIALTY_VISUALS: Record<string, SpecialtyVisualConfig> = {
   cardiac: {
     key: 'cardiac',
     categoryLabel: 'CARDIAC',
-    title: 'Cardiology & Cardiac Surgery',
     tagline:
       'Catheter-based angioplasty, coronary bypass (CABG), valve procedures, and pacemaker implantation with senior cardiac specialists.',
     image: '/images/home/specialities/cardiology.jpg',
@@ -166,7 +159,7 @@ export const getHomeSpecialtyPillars = cache(async (): Promise<HomeSpecialtyPill
       slug: spec.id,
       categoryNumber: String(index + 1).padStart(2, '0'),
       categoryLabel: visual?.categoryLabel ?? 'SPECIALTY',
-      title: visual?.title ?? spec.name,
+      title: spec.name,
       shortTitle: spec.name,
       tagline:
         visual?.tagline ??

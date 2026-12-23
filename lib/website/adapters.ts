@@ -36,24 +36,6 @@ const DOCTOR_GROUP_BY_SPECIALTY: Record<string, string> = {
   orthopaedics: 'ortho',
 };
 
-/**
- * The website's own short names for the specialties. The portal's names
- * ("Orthopaedics & Joint Replacement") stay as they are because the intake
- * forms show them; the website keeps the labels it always had. A specialty
- * not listed here shows its portal name.
- */
-const WEBSITE_SPECIALTY_NAMES: Record<string, string> = {
-  orthopaedics: 'Orthopaedics',
-  cosmetic: 'Cosmetic Surgery',
-  eye: 'Ophthalmology',
-  dental: 'Dental Implants',
-  fertility: 'Fertility',
-  cardiac: 'Cardiac Sciences',
-};
-
-export const specialtyNameOf = (specialty: { slug: string; name: string }): string =>
-  WEBSITE_SPECIALTY_NAMES[specialty.slug] ?? specialty.name;
-
 export const doctorGroupOf = (specialty: PublicSpecialtyRef | null): string | undefined =>
   specialty ? (DOCTOR_GROUP_BY_SPECIALTY[specialty.slug] ?? specialty.slug) : undefined;
 
@@ -95,7 +77,7 @@ function priceFields(price: PublicPrice | null) {
 export function toSpecialtyItem(specialty: PublicSpecialty): SpecialtyItem {
   return {
     id: specialty.slug,
-    name: specialtyNameOf(specialty),
+    name: specialty.name,
     icon: specialty.icon ?? '',
     treatments: specialty.treatments.map((treatment) => treatment.name),
   };
@@ -107,7 +89,7 @@ export function toTreatmentCardItem(card: PublicTreatmentCard): TreatmentItem {
     slug: card.slug,
     name: card.name,
     spec: card.specialty.slug,
-    specName: specialtyNameOf(card.specialty),
+    specName: card.specialty.name,
     ...priceFields(card.price),
     addon: false,
     img: card.imageUrl ?? FALLBACK_TREATMENT_IMAGE,
