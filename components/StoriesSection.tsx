@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState, useEffect, useCallback, useMemo } from 'react';
+import React, { useState, useEffect, useCallback } from 'react';
 import Image from 'next/image';
 import { motion, AnimatePresence } from 'framer-motion';
 import { Play, ChevronLeft, ChevronRight, X, CheckCircle2 } from 'lucide-react';
@@ -11,6 +11,7 @@ import { useViewportAutoplay } from '@/hooks/useViewportAutoplay';
 import { useHorizontalWheel } from '@/hooks/useHorizontalWheel';
 import { getYouTubeEmbedUrl, isDirectVideoUrl } from '@/lib/website/video';
 import { CountryFlag } from './CountryFlag';
+import { YouTubeThumbnail } from './YouTubeThumbnail';
 
 interface StoriesSectionProps {
   onOpenConsultation?: () => void;
@@ -194,27 +195,42 @@ export const StoriesSection: React.FC<StoriesSectionProps> = () => {
               >
                 <motion.div
                   whileHover={{ y: -6, transition: { duration: 0.25 } }}
-                  onClick={() => setActiveVideo({ url: story.videoUrl, title: `${story.treatment} | Patient Story` })}
+                  onClick={() =>
+                    setActiveVideo({
+                      url: story.videoUrl,
+                      title: story.modalTitle ?? `${story.treatment} | Patient Story`,
+                    })
+                  }
                   className="relative h-[420px] sm:h-[460px] md:h-[500px] lg:h-[520px] w-full group rounded-3xl overflow-hidden border bg-gray-100 shadow-sm hover:shadow-xl transition-all duration-300 select-none cursor-pointer"
                   style={{ borderColor: 'var(--color-surface-outline)' }}
                 >
-                  <Image
-                    src={story.poster.src}
-                    alt={`${story.treatment} patient video testimonial`}
-                    fill
-                    draggable={false}
-                    className="object-cover transition-transform duration-700 group-hover:scale-105 pointer-events-none"
-                    sizes="(max-width: 640px) 88vw, (max-width: 1024px) 45vw, 28vw"
-                  />
+                  {story.poster?.src ? (
+                    <Image
+                      src={story.poster.src}
+                      alt={`${story.treatment} patient video testimonial`}
+                      fill
+                      draggable={false}
+                      className="object-cover transition-transform duration-700 group-hover:scale-105 pointer-events-none"
+                      sizes="(max-width: 640px) 88vw, (max-width: 1024px) 45vw, 28vw"
+                    />
+                  ) : (
+                    <YouTubeThumbnail
+                      youtubeUrl={story.videoUrl}
+                      alt={story.treatment}
+                      sizes="(max-width: 640px) 88vw, (max-width: 1024px) 45vw, 28vw"
+                    />
+                  )}
                   
                   {/* Subtle top/bottom gradient scrims for pills and depth */}
                   <div className="absolute inset-0 bg-gradient-to-t from-black/25 via-transparent to-black/35 pointer-events-none" />
 
-                  {/* Country Flag Pill (Only show the flag of the testimonial) */}
-                  <div className="absolute top-4 left-4 flex items-center gap-1.5 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full text-white text-xs font-semibold border border-white/10 shadow-md pointer-events-none">
-                    <CountryFlag code={story.originFlagCode} />
-                    <span>{story.originCountry}</span>
-                  </div>
+                  {/* Country Flag Pill (Only show when country is present) */}
+                  {story.originCountry && (
+                    <div className="absolute top-4 left-4 flex items-center gap-1.5 bg-black/60 backdrop-blur-md px-3 py-1.5 rounded-full text-white text-xs font-semibold border border-white/10 shadow-md pointer-events-none">
+                      {story.originFlagCode && <CountryFlag code={story.originFlagCode} />}
+                      <span>{story.originCountry}</span>
+                    </div>
+                  )}
 
                   {/* Video Duration Pill */}
                   {story.videoDuration && (
