@@ -1,7 +1,44 @@
 'use client';
 
-import React, { createContext, useContext, useState, ReactNode } from 'react';
+import React, {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useRef,
+  useState,
+  ReactNode,
+} from 'react';
 import { ConsultationModal } from '@/components/ConsultationModal';
+
+function readReferralCodeFromLocation(): string | undefined {
+  if (typeof window === 'undefined') return undefined;
+  const params = new URLSearchParams(window.location.search);
+  for (const [key, value] of params.entries()) {
+    const lower = key.toLowerCase();
+    if (lower === 'referral_code' || lower === 'refferal_code') {
+      const cleaned = value.trim().toUpperCase();
+      if (cleaned) return cleaned;
+    }
+  }
+  return undefined;
+}
+
+function stripReferralCodeFromLocation(): void {
+  if (typeof window === 'undefined') return;
+  const url = new URL(window.location.href);
+  let changed = false;
+  for (const key of Array.from(url.searchParams.keys())) {
+    const lower = key.toLowerCase();
+    if (lower === 'referral_code' || lower === 'refferal_code') {
+      url.searchParams.delete(key);
+      changed = true;
+    }
+  }
+  if (!changed) return;
+  const nextUrl = `${url.pathname}${url.search}${url.hash}`;
+  window.history.replaceState(window.history.state, '', nextUrl);
+}
 
 /**
  * What the page the form was opened from is about, from the website API.
@@ -29,6 +66,8 @@ export interface ConsultationContextType {
   setPreselectedTreatment: (treatment?: string) => void;
   preselectedPackageId?: string;
   preselectedSpecialty?: string;
+  preselectedReferralCode?: string;
+  clearReferralCode: () => void;
 }
 
 const ConsultationContext = createContext<ConsultationContextType | null>(null);
@@ -52,6 +91,8 @@ export function ConsultationModalGlobal() {
     preselectedTreatment,
     preselectedPackageId,
     preselectedSpecialty,
+    preselectedReferralCode,
+    clearReferralCode,
   } = useConsultation();
   return (
     <ConsultationModal
@@ -60,6 +101,8 @@ export function ConsultationModalGlobal() {
       preselectedTreatment={preselectedTreatment}
       preselectedPackageId={preselectedPackageId}
       preselectedSpecialty={preselectedSpecialty}
+      preselectedReferralCode={preselectedReferralCode}
+      onSubmitSuccess={clearReferralCode}
     />
   );
 }
@@ -69,6 +112,31 @@ export function ConsultationProvider({ children }: { children: ReactNode }) {
   const [preselectedTreatment, setPreselectedTreatment] = useState<string | undefined>(undefined);
   const [preselectedPackageId, setPreselectedPackageId] = useState<string | undefined>(undefined);
   const [preselectedSpecialty, setPreselectedSpecialty] = useState<string | undefined>(undefined);
+  const [preselectedReferralCode, setPreselectedReferralCode] = useState<string | undefined>(
+    undefined
+  );
+  const handledReferralUrlRef = useRef(false);
+
+  useEffect(() => {
+    let active = true;
+    void Promise.resolve().then(() => {
+      if (!active || handledReferralUrlRef.current) return;
+      handledReferralUrlRef.current = true;
+      const cleaned = readReferralCodeFromLocation();
+      if (!cleaned) return;
+      setPreselectedReferralCode(cleaned);
+      setIsOpen(true);
+    });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const clearReferralCode = useCallback(() => {
+    setPreselectedReferralCode(undefined);
+    stripReferralCodeFromLocation();
+  }, []);
 
   const setOpen = (open: boolean, treatmentTitle?: string, topic?: ConsultationTopic) => {
     // Always overwrite or clear previous preselection on open so a prior
@@ -101,6 +169,8 @@ export function ConsultationProvider({ children }: { children: ReactNode }) {
         setPreselectedTreatment,
         preselectedPackageId,
         preselectedSpecialty,
+        preselectedReferralCode,
+        clearReferralCode,
       }}
     >
       {children}

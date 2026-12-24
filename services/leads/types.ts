@@ -17,6 +17,33 @@ export interface ReferralSourcesResponse {
   data: ReferralSourceOption[];
 }
 
+export type BudgetPreference = 'fixed' | 'flexible' | 'comfort';
+
+export type TravelTimeline =
+  | 'dates_ready'
+  | 'within_30_45_days'
+  | 'after_3_4_months'
+  | 'other';
+
+export type AccommodationTier = 'three_star' | 'four_star' | 'five_star';
+
+export type TransportationTier = 'standard' | 'premium' | 'luxury';
+
+export type FoodPreference = 'regular' | 'halal' | 'gluten_free' | 'other';
+
+export type HospitalityNeed =
+  | 'airport_pickup'
+  | 'attendant_or_caretaker'
+  | 'medical_visa_help'
+  | 'something_else';
+
+export type TourismInterest = 'yes' | 'maybe_later' | 'no';
+
+export type TourismPreference =
+  | 'local_sightseeing'
+  | 'trips_outside_city'
+  | 'recovery_stay_hills';
+
 /** A specialty the enquiry form offers (from `GET /public/treatments`). */
 export interface EnquirySpecialty {
   id: string;
@@ -51,8 +78,21 @@ export interface CreateLeadPayload {
   notes?: string;
   privacyConsentGiven: boolean;
   referralSource: ReferralSourceType;
-  referralPartnerId?: string;
+  referralCode?: string;
   referralSourceOther?: string;
+  patientDateOfBirth?: string;
+  budgetPreference?: BudgetPreference;
+  travelTimeline?: TravelTimeline;
+  travelTimelineOther?: string;
+  accommodationTier?: AccommodationTier;
+  transportationTier?: TransportationTier;
+  foodPreferences?: FoodPreference[];
+  dietaryRequirements?: string;
+  hospitalityNeeds?: HospitalityNeed[];
+  hospitalityOther?: string;
+  tourismInterest?: TourismInterest;
+  tourismPreferences?: TourismPreference[];
+  tourismPlaces?: string;
   preferredContactTime?: string;
   preferredCity?: string;
   utmSource?: string;
