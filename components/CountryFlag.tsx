@@ -242,6 +242,110 @@ export const CountryFlag: React.FC<CountryFlagProps> = ({ code = '', market = ''
     );
   }
 
+  if (c === 'AE' || m === 'united arab emirates' || m === 'uae') {
+    return (
+      <FlagFrame title="United Arab Emirates" className={className}>
+        <svg viewBox="0 0 1200 600" className="w-full h-full block">
+          <rect width="1200" height="200" fill="#00732F" />
+          <rect y="200" width="1200" height="200" fill="#FFFFFF" />
+          <rect y="400" width="1200" height="200" fill="#000000" />
+          <rect width="300" height="600" fill="#FF0000" />
+        </svg>
+      </FlagFrame>
+    );
+  }
+
+  if (c === 'CZ' || m === 'czech republic') {
+    return (
+      <FlagFrame title="Czech Republic" className={className}>
+        <svg viewBox="0 0 900 600" className="w-full h-full block">
+          <rect width="900" height="300" fill="#FFFFFF" />
+          <rect y="300" width="900" height="300" fill="#D7141A" />
+          <polygon points="0,0 450,300 0,600" fill="#11457E" />
+        </svg>
+      </FlagFrame>
+    );
+  }
+
+  if (c === 'ET' || m === 'ethiopia') {
+    return (
+      <FlagFrame title="Ethiopia" className={className}>
+        <svg viewBox="0 0 1200 600" className="w-full h-full block">
+          <rect width="1200" height="200" fill="#078930" />
+          <rect y="200" width="1200" height="200" fill="#FCDD09" />
+          <rect y="400" width="1200" height="200" fill="#DA121A" />
+          <circle cx="600" cy="300" r="140" fill="#0F47AF" />
+          <polygon
+            points="600,195 628,275 712,275 644,325 670,405 600,356 530,405 556,325 488,275 572,275"
+            fill="none"
+            stroke="#FCDD09"
+            strokeWidth="16"
+          />
+        </svg>
+      </FlagFrame>
+    );
+  }
+
+  if (c === 'LR' || m === 'liberia') {
+    return (
+      <FlagFrame title="Liberia" className={className}>
+        <svg viewBox="0 0 1045 550" className="w-full h-full block">
+          <rect width="1045" height="550" fill="#FFFFFF" />
+          <path d="M0 25h1045M0 125h1045M0 225h1045M0 325h1045M0 425h1045M0 525h1045" stroke="#BF0A30" strokeWidth="50" />
+          <rect width="250" height="250" fill="#002868" />
+          <polygon points="125,55 142,107 197,107 152,140 169,192 125,160 81,192 98,140 53,107 108,107" fill="#FFFFFF" />
+        </svg>
+      </FlagFrame>
+    );
+  }
+
+  if (c === 'SS' || m === 'south sudan') {
+    return (
+      <FlagFrame title="South Sudan" className={className}>
+        <svg viewBox="0 0 1200 600" className="w-full h-full block">
+          <rect width="1200" height="180" fill="#000000" />
+          <rect y="180" width="1200" height="30" fill="#FFFFFF" />
+          <rect y="210" width="1200" height="180" fill="#DA121A" />
+          <rect y="390" width="1200" height="30" fill="#FFFFFF" />
+          <rect y="420" width="1200" height="180" fill="#078930" />
+          <polygon points="0,0 520,300 0,600" fill="#0F47AF" />
+          <polygon points="195,215 218,280 285,280 232,320 252,385 195,345 138,385 158,320 105,280 172,280" fill="#FCDD09" />
+        </svg>
+      </FlagFrame>
+    );
+  }
+
+  if (c === 'ZW' || m === 'zimbabwe') {
+    return (
+      <FlagFrame title="Zimbabwe" className={className}>
+        <svg viewBox="0 0 1400 700" className="w-full h-full block">
+          <rect width="1400" height="100" fill="#006400" />
+          <rect y="100" width="1400" height="100" fill="#FFD200" />
+          <rect y="200" width="1400" height="100" fill="#D40000" />
+          <rect y="300" width="1400" height="100" fill="#000000" />
+          <rect y="400" width="1400" height="100" fill="#D40000" />
+          <rect y="500" width="1400" height="100" fill="#FFD200" />
+          <rect y="600" width="1400" height="100" fill="#006400" />
+          <polygon points="0,0 470,350 0,700" fill="#FFFFFF" stroke="#000000" strokeWidth="26" />
+          <polygon points="175,245 202,322 282,322 218,370 242,445 175,400 108,445 132,370 68,322 148,322" fill="#D40000" />
+        </svg>
+      </FlagFrame>
+    );
+  }
+
+  if (c === 'AF' || m === 'afghanistan') {
+    return (
+      <FlagFrame title="Afghanistan" className={className}>
+        <svg viewBox="0 0 900 600" className="w-full h-full block">
+          <rect width="300" height="600" fill="#000000" />
+          <rect x="300" width="300" height="600" fill="#D32011" />
+          <rect x="600" width="300" height="600" fill="#007A36" />
+          <circle cx="450" cy="300" r="65" fill="none" stroke="#FFFFFF" strokeWidth="14" opacity="0.9" />
+        </svg>
+      </FlagFrame>
+    );
+  }
+
   return (
     <FlagFrame title="Global" className={`bg-sky-700 text-white ${className}`}>
       <svg viewBox="0 0 24 24" className="w-3.5 h-3.5 stroke-current fill-none" strokeWidth="2">

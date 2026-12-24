@@ -9,6 +9,8 @@ import { BLOGS } from '@/data/blogsData';
 import { getWhatsAppUrl } from '@/constants/whatsapp';
 import { TreatmentsDoctorsCarousel } from '@/components/TreatmentsDoctorsCarousel';
 import { TreatmentDoctorsSection } from '@/components/TreatmentDoctorsSection';
+import { ProcedureVideosSection } from '@/components/ProcedureVideosSection';
+import { getProcedureVideos } from '@/data/procedureVideosData';
 import {
   TreatmentPriceCountryNote,
   TreatmentSavingsBadge,
@@ -120,6 +122,7 @@ export default async function ProcedureDetailPage({ params }: Props) {
   }
 
   const { treatment, hospitals } = page;
+  const procedureVideos = getProcedureVideos(treatment.slug);
   const canonicalUrl = absoluteUrl(procedurePath(treatment.slug));
   const specialtyUrl = specialtyPath(treatment.spec);
   const isSurgical = ['orthopaedics', 'cosmetic', 'cardiac', 'fertility'].includes(treatment.spec);
@@ -542,7 +545,15 @@ export default async function ProcedureDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* 3. Specialists Carousel */}
+      {/* 3. Procedure Explainer Videos Carousel */}
+      {procedureVideos.length > 0 && (
+        <ProcedureVideosSection
+          treatmentName={treatment.name}
+          videos={procedureVideos}
+        />
+      )}
+
+      {/* 4. Specialists Carousel */}
       <section className="py-16 sm:py-24 bg-white border-t border-[#e2ece9]">
         <div className="max-w-[1240px] mx-auto px-4 sm:px-6 lg:px-8">
           <Suspense
@@ -565,7 +576,7 @@ export default async function ProcedureDetailPage({ params }: Props) {
         </div>
       </section>
 
-      {/* 4. Bottom CTA Band */}
+      {/* 5. Bottom CTA Band */}
       <CtaBand />
     </main>
   );
