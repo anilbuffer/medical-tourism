@@ -67,3 +67,23 @@ export function getYouTubeThumbnailUrl(
   const id = getYouTubeVideoId(url);
   return id ? `https://i.ytimg.com/vi/${id}/${quality}.jpg` : null;
 }
+
+/**
+ * Converts a `MM:SS` or `HH:MM:SS` display string into ISO 8601 duration (`PT1M33S`)
+ * for Schema.org `VideoObject` metadata.
+ */
+export function formatIsoVideoDuration(duration: string | null | undefined): string | undefined {
+  if (!duration) return undefined;
+  const parts = duration.trim().split(':').map((n) => Number.parseInt(n, 10));
+  if (parts.some((n) => Number.isNaN(n) || n < 0)) return undefined;
+
+  if (parts.length === 2) {
+    const [minutes, seconds] = parts;
+    return `PT${minutes > 0 ? `${minutes}M` : ''}${seconds}S`;
+  }
+  if (parts.length === 3) {
+    const [hours, minutes, seconds] = parts;
+    return `PT${hours > 0 ? `${hours}H` : ''}${minutes > 0 ? `${minutes}M` : ''}${seconds}S`;
+  }
+  return undefined;
+}

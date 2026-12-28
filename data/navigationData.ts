@@ -28,6 +28,7 @@ export const DEFAULT_PRIMARY_NAV: NavItem[] = [
       { label: 'Recovery & Aftercare', href: '/aftercare', description: "In India and once you're home" },
     ],
   },
+  { label: 'Testimonials', href: '/testimonials' },
   { label: 'Blogs', href: '/blog' },
   {
     label: 'Login',
@@ -53,7 +54,7 @@ export const DEFAULT_MENU_GROUPS: NavGroup[] = [
       { label: 'How It Works', href: '/how-it-works' },
       { label: 'Care Coordination', href: '/care-services' },
       { label: 'Destination & Stay', href: '/destination' },
-      { label: 'Patient Journeys', href: '/#stories' },
+      { label: 'Testimonials', href: '/testimonials' },
     ],
   },
   {

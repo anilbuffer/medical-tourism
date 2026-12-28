@@ -11,12 +11,22 @@ export interface StoryCard {
   videoDuration: string | null;
 }
 
+export interface StoryCountryFilterOption {
+  key: string;
+  label: string;
+  flagCode: string | null;
+  count: number;
+}
+
 const COUNTRY_FLAG_CODE: Record<string, string> = {
   'United Kingdom': 'gb',
+  UK: 'gb',
   'United States': 'us',
+  USA: 'us',
   Australia: 'au',
   Canada: 'ca',
   India: 'in',
+  Guinea: 'gn',
   Zimbabwe: 'zw',
   'South Sudan': 'ss',
   Afghanistan: 'af',
@@ -25,6 +35,93 @@ const COUNTRY_FLAG_CODE: Record<string, string> = {
   'United Arab Emirates': 'ae',
   'Czech Republic': 'cz',
 };
+
+const COUNTRY_DISPLAY_ALIASES: Record<string, string> = {
+  UK: 'United Kingdom',
+  USA: 'United States',
+};
+
+export function normalizeStoryCountry(country: string | null | undefined): string | null {
+  if (!country) return null;
+  const trimmed = country.trim();
+  if (!trimmed) return null;
+  return COUNTRY_DISPLAY_ALIASES[trimmed] ?? trimmed;
+}
+
+export function toStoryCountryKey(country: string): string {
+  return country
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, '-')
+    .replace(/^-|-$/g, '');
+}
+
+export function getStoryCountryFilters(cards: StoryCard[]): StoryCountryFilterOption[] {
+  const buckets = new Map<string, StoryCountryFilterOption>();
+  let unspecifiedCount = 0;
+
+  for (const card of cards) {
+    const normalized = normalizeStoryCountry(card.originCountry);
+    if (!normalized) {
+      unspecifiedCount += 1;
+      continue;
+    }
+
+    const key = toStoryCountryKey(normalized);
+    const existing = buckets.get(key);
+    if (existing) {
+      existing.count += 1;
+      if (!existing.flagCode && card.originFlagCode) {
+        existing.flagCode = card.originFlagCode;
+      }
+    } else {
+      buckets.set(key, {
+        key,
+        label: normalized,
+        flagCode: card.originFlagCode ?? COUNTRY_FLAG_CODE[normalized] ?? null,
+        count: 1,
+      });
+    }
+  }
+
+  const sortedCountries = Array.from(buckets.values()).sort((a, b) => {
+    if (b.count !== a.count) return b.count - a.count;
+    return a.label.localeCompare(b.label);
+  });
+
+  if (unspecifiedCount > 0) {
+    sortedCountries.push({
+      key: 'other',
+      label: 'Global Stories',
+      flagCode: 'OT',
+      count: unspecifiedCount,
+    });
+  }
+
+  return sortedCountries;
+}
+
+export function resolveStoryCountryParam(
+  rawParam: string | string[] | undefined | null,
+  options: StoryCountryFilterOption[],
+): string {
+  const value = Array.isArray(rawParam) ? rawParam[0] : rawParam;
+  if (!value) return 'all';
+
+  const trimmed = value.trim();
+  if (!trimmed || trimmed.toLowerCase() === 'all') return 'all';
+
+  const lower = trimmed.toLowerCase();
+  const direct = options.find((opt) => opt.key === lower);
+  if (direct) return direct.key;
+
+  const aliasMatch = Object.entries(COUNTRY_DISPLAY_ALIASES).find(
+    ([alias]) => alias.toLowerCase() === lower,
+  );
+  const canonicalName = aliasMatch ? aliasMatch[1] : trimmed;
+  const candidateKey = toStoryCountryKey(canonicalName);
+  const matched = options.find((opt) => opt.key === candidateKey);
+  return matched ? matched.key : 'all';
+}
 
 function youtubeStory(input: {
   description: string;

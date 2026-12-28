@@ -40,7 +40,7 @@ export const Footer: React.FC<FooterProps> = ({ specialties = [] }) => {
     { label: 'Doctors', href: '/doctors' },
     { label: 'Aftercare', href: '/aftercare' },
     { label: 'Destination & Stay', href: '/destination' },
-    { label: 'Testimonials', href: '/#stories' },
+    { label: 'Testimonials', href: '/testimonials' },
     { label: 'Blogs', href: '/blog' },
     { label: 'FAQs', href: '/faqs' },
     { label: 'About Us', href: '/about' },

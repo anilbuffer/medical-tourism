@@ -10,6 +10,7 @@ import React, {
   type ReactNode,
 } from 'react';
 import Link from 'next/link';
+import { usePathname } from 'next/navigation';
 import { MessageSquare, ChevronDown, ArrowRight, Calendar } from 'lucide-react';
 import { useConsultation, useCountry, useSpecialty } from '@/components/providers/AppProviders';
 import { useEnquiryCatalog } from '@/components/providers/EnquiryCatalogProvider';
@@ -141,6 +142,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
   const currentCountry = propSelectedCountry || ctxSelectedCountry || markets[0];
 
   const menuId = useId();
+  const pathname = usePathname();
   const [menuOpen, setMenuOpen] = useState(false);
   const [scrolled, setScrolled] = useState(false);
   const [hidden, setHidden] = useState(false);
@@ -368,7 +370,19 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
         <nav className={styles.nav} aria-label="Main" ref={navRef}>
           <ul>
             {resolvedPrimaryNav.map((item) => {
-              const active = !!item.sectionId && item.sectionId === activeSection;
+              const matchesHref = (href?: string) =>
+                Boolean(
+                  href &&
+                    href.startsWith('/') &&
+                    href !== '/' &&
+                    (pathname === href || pathname.startsWith(`${href}/`)),
+                );
+              const isRouteActive =
+                matchesHref(item.href) ||
+                Boolean(item.children?.some((child) => matchesHref(child.href)));
+              const active =
+                isRouteActive ||
+                (pathname === '/' && !!item.sectionId && item.sectionId === activeSection);
               const cls = `${styles.navLink} ${active ? styles.isActive : ''}`;
 
               return item.children?.length ? (
@@ -435,7 +449,7 @@ export const SiteHeader: React.FC<SiteHeaderProps> = ({
                     href={item.href}
                     target={item.target || (item.href?.startsWith('http') ? '_self' : undefined)}
                     rel={item.target === '_blank' ? (item.rel || 'noopener noreferrer') : item.rel}
-                    aria-current={active ? 'location' : undefined}
+                    aria-current={active ? (isRouteActive ? 'page' : 'location') : undefined}
                     onClick={(e) => handleNavClick(item.href, e)}
                   >
                     {item.label}
