@@ -1,8 +1,7 @@
 import { PageHero } from '@/components/PageHero';
-import { OpenConsultationButton } from '@/components/OpenConsultationButton';
+import { FoundingClinicalPartnerSection } from '@/components/FoundingClinicalPartnerSection';
 import { VideoConsultationCard } from '@/components/VideoConsultationCard';
 import { WhatsAppCard } from '@/components/WhatsAppCard';
-import { FOUNDING_CLINICAL_PARTNER } from '@/data/doctorsData';
 import { 
   Sparkles, 
   Check, 
@@ -11,7 +10,6 @@ import {
   Laptop, 
   Scale, 
   HeartHandshake, 
-  ArrowRight, 
   Lock, 
   Clock, 
   CheckCircle2
@@ -194,82 +192,8 @@ export default function AboutUsPage() {
             </div>
           </section>
 
-          {/* Section 3: Clinical Leadership */}
-          <section className="mb-20 sm:mb-28">
-            <div className="bg-white border border-[#e6ecea] rounded-[24px] sm:rounded-[32px] p-6 sm:p-10 lg:p-12 shadow-[0_2px_16px_rgba(11,56,62,0.04)] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              
-              {/* Doctor Image Column */}
-              <div className="lg:col-span-5 flex justify-center order-2 lg:order-1">
-                <div className="relative w-full max-w-[380px] rounded-2xl overflow-hidden shadow-lg border border-gray-100 aspect-[4/5] bg-gray-100">
-                  <img
-                    src={FOUNDING_CLINICAL_PARTNER.imageSrc}
-                    alt={FOUNDING_CLINICAL_PARTNER.imageAlt}
-                    className="w-full h-full object-cover object-top"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/75 via-transparent to-transparent flex flex-col justify-end p-5 text-white">
-                    <div className="font-bold text-lg leading-tight">{FOUNDING_CLINICAL_PARTNER.name}</div>
-                    <div className="text-xs text-white/80 font-medium mt-1">
-                      {FOUNDING_CLINICAL_PARTNER.credentials} · {FOUNDING_CLINICAL_PARTNER.honors}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-              {/* Bio & Details Column */}
-              <div className="lg:col-span-7 flex flex-col items-start order-1 lg:order-2">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#eef6f5] text-[#0b383e] mb-4">
-                  <Stethoscope className="w-3.5 h-3.5 text-[#095458]" />
-                  Clinical Leadership
-                </span>
-
-                <h2
-                  className="text-[28px] sm:text-[38px] font-bold tracking-tight text-balance leading-[1.15] mb-4"
-                  style={{ color: 'var(--color-primary)' }}
-                >
-                  {FOUNDING_CLINICAL_PARTNER.name},{' '}
-                  <span
-                    className="px-2.5 py-0.5 rounded-xl inline-block font-semibold"
-                    style={{
-                      backgroundColor:
-                        'var(--color-heading-highlight, rgba(139, 210, 234, 0.25))',
-                      color: 'var(--color-primary)',
-                    }}
-                  >
-                    {FOUNDING_CLINICAL_PARTNER.title}
-                  </span>
-                </h2>
-
-                <p className="text-base sm:text-lg leading-relaxed text-medium font-normal mb-6">
-                  {FOUNDING_CLINICAL_PARTNER.credentials} (General Surgery). A consultant general and laparoscopic surgeon with more than 25 years of practice, over 5,000 patients operated on, a gold medallist and a State Awardee of the Government of Punjab.
-                </p>
-
-                {/* Badges Grid */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 w-full mb-8">
-                  <div className="p-3.5 rounded-xl bg-[#f8fafa] border border-[#e1e6e5]">
-                    <div className="text-lg font-black text-high">{FOUNDING_CLINICAL_PARTNER.yearsExperience}</div>
-                    <div className="text-xs text-low mt-0.5 font-medium">Surgical Practice</div>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-[#f8fafa] border border-[#e1e6e5]">
-                    <div className="text-lg font-black text-high">{FOUNDING_CLINICAL_PARTNER.surgeriesCompleted}</div>
-                    <div className="text-xs text-low mt-0.5 font-medium">Surgeries Completed</div>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-[#f8fafa] border border-[#e1e6e5] col-span-2 sm:col-span-1">
-                    <div className="text-lg font-black text-high">Awardee</div>
-                    <div className="text-xs text-low mt-0.5 font-medium">Govt. of Punjab</div>
-                  </div>
-                </div>
-
-                <OpenConsultationButton
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm text-white shadow-sm hover:opacity-95 transition-opacity cursor-pointer"
-                  style={{ backgroundColor: 'var(--color-primary)' }}
-                >
-                  <span>Consult with our doctors</span>
-                  <ArrowRight className="w-4 h-4" />
-                </OpenConsultationButton>
-              </div>
-
-            </div>
-          </section>
+          {/* Section 3: Founding Clinical Partner */}
+          <FoundingClinicalPartnerSection imagePosition="left" />
 
           {/* Section 4: The Team Behind It */}
           <section className="mb-20 sm:mb-28">

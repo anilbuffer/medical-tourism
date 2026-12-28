@@ -41,6 +41,11 @@ const nextConfig: NextConfig = {
         destination: '/treatments',
         permanent: true,
       },
+      {
+        source: '/doctors/dr-jaswant-singh',
+        destination: '/our-team/dr-jaswant-singh',
+        permanent: true,
+      },
     ];
   },
   turbopack: {

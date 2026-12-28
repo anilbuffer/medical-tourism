@@ -1,8 +1,7 @@
 import { PageHero } from '@/components/PageHero';
-import { OpenConsultationButton } from '@/components/OpenConsultationButton';
+import { FoundingClinicalPartnerSection } from '@/components/FoundingClinicalPartnerSection';
 import { VideoConsultationCard } from '@/components/VideoConsultationCard';
 import { WhatsAppCard } from '@/components/WhatsAppCard';
-import { FOUNDING_CLINICAL_PARTNER } from '@/data/doctorsData';
 import { 
   Stethoscope, 
   HeartHandshake, 
@@ -11,7 +10,6 @@ import {
   MapPin, 
   ShieldCheck, 
   Check, 
-  ArrowRight, 
   Lock, 
   Clock, 
   CheckCircle2
@@ -245,80 +243,7 @@ export default function WhyChooseUsPage() {
           </section>
 
           {/* Founding Clinical Partner Section */}
-          <section className="mb-20 sm:mb-28">
-            <div className="bg-white border border-[#e6ecea] rounded-[24px] sm:rounded-[32px] p-6 sm:p-10 lg:p-12 shadow-[0_2px_16px_rgba(11,56,62,0.04)] grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-              
-              <div className="lg:col-span-7 flex flex-col items-start">
-                <span className="inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-semibold bg-[#eef6f5] text-[#0b383e] mb-4">
-                  <UserCheck className="w-3.5 h-3.5 text-[#095458]" />
-                  {FOUNDING_CLINICAL_PARTNER.title}
-                </span>
-
-                <h2
-                  className="text-[28px] sm:text-[38px] font-bold tracking-tight text-balance leading-[1.15] mb-4"
-                  style={{ color: 'var(--color-primary)' }}
-                >
-                  Built around{' '}
-                  <span
-                    className="px-2.5 py-0.5 rounded-xl inline-block font-semibold"
-                    style={{
-                      backgroundColor:
-                        'var(--color-heading-highlight, rgba(139, 210, 234, 0.25))',
-                      color: 'var(--color-primary)',
-                    }}
-                  >
-                    a surgeon&apos;s standards
-                  </span>
-                </h2>
-
-                <p className="text-base sm:text-lg leading-relaxed text-medium font-normal mb-6">
-                  {FOUNDING_CLINICAL_PARTNER.name} has more than 25 years of surgical practice in Punjab and has operated on over 5,000 patients. He reviews how every case is planned to ensure safe, ethical, and world-class care delivery.
-                </p>
-
-                {/* Badges */}
-                <div className="grid grid-cols-2 sm:grid-cols-3 gap-3 w-full mb-8">
-                  <div className="p-3.5 rounded-xl bg-[#f8fafa] border border-[#e1e6e5]">
-                    <div className="text-lg font-black text-high">{FOUNDING_CLINICAL_PARTNER.yearsExperience}</div>
-                    <div className="text-xs text-low mt-0.5 font-medium">Surgical Practice</div>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-[#f8fafa] border border-[#e1e6e5]">
-                    <div className="text-lg font-black text-high">{FOUNDING_CLINICAL_PARTNER.surgeriesCompleted}</div>
-                    <div className="text-xs text-low mt-0.5 font-medium">Surgeries Completed</div>
-                  </div>
-                  <div className="p-3.5 rounded-xl bg-[#f8fafa] border border-[#e1e6e5] col-span-2 sm:col-span-1">
-                    <div className="text-lg font-black text-high">UK / India</div>
-                    <div className="text-xs text-low mt-0.5 font-medium">Clinical Network</div>
-                  </div>
-                </div>
-
-                <OpenConsultationButton
-                  className="inline-flex items-center gap-2 px-6 py-3 rounded-full font-bold text-sm text-white shadow-sm hover:opacity-95 transition-opacity cursor-pointer"
-                  style={{ backgroundColor: 'var(--color-primary)' }}
-                >
-                  <span>Speak with our care team</span>
-                  <ArrowRight className="w-4 h-4" />
-                </OpenConsultationButton>
-              </div>
-
-              {/* Doctor Image Column */}
-              <div className="lg:col-span-5 flex justify-center">
-                <div className="relative w-full max-w-[380px] rounded-2xl overflow-hidden shadow-lg border border-gray-100 aspect-[4/5] bg-gray-100">
-                  <img
-                    src={FOUNDING_CLINICAL_PARTNER.imageSrc}
-                    alt={FOUNDING_CLINICAL_PARTNER.imageAlt}
-                    className="w-full h-full object-cover object-top"
-                  />
-                  <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-transparent to-transparent flex flex-col justify-end p-5 text-white">
-                    <div className="font-bold text-lg leading-tight">{FOUNDING_CLINICAL_PARTNER.name}</div>
-                    <div className="text-xs text-white/80 font-medium mt-1">
-                      {FOUNDING_CLINICAL_PARTNER.credentials} · {FOUNDING_CLINICAL_PARTNER.title}
-                    </div>
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          </section>
+          <FoundingClinicalPartnerSection imagePosition="right" />
 
           {/* CTA Band */}
           <section className="rounded-[28px] sm:rounded-[36px] overflow-hidden p-8 sm:p-12 lg:p-14 text-white relative"

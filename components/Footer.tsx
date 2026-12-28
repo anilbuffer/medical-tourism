@@ -33,6 +33,7 @@ export const Footer: React.FC<FooterProps> = ({ specialties = [] }) => {
     { label: 'Why Choose Us', href: '/why-choose-us' },
     { label: 'Hospitals', href: '/hospitals' },
     { label: 'Doctors', href: '/doctors' },
+    { label: 'Our Team', href: '/our-team' },
     { label: 'Aftercare', href: '/aftercare' },
     { label: 'Destination & Stay', href: '/destination' },
     { label: 'Testimonials', href: '/testimonials' },
