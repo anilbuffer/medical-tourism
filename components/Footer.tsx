@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useState } from 'react';
+import React from 'react';
 import Link from 'next/link';
 import { 
   Mail, 
@@ -12,8 +12,6 @@ import {
 import { useConsultation } from '@/components/providers/AppProviders';
 import { COMPANY_CONTACT } from '@/data/contactData';
 import { BrandLogo } from './BrandLogo';
-import { PrivacyPolicyModal } from './PrivacyPolicyModal';
-import { TermsOfUseModal } from './TermsOfUseModal';
 import { specialtyPath } from '@/lib/website/urls';
 import type { SpecialtyItem } from '@/types';
 
@@ -23,14 +21,11 @@ interface FooterProps {
 
 export const Footer: React.FC<FooterProps> = ({ specialties = [] }) => {
   const { setOpen } = useConsultation();
-  const [isPrivacyOpen, setIsPrivacyOpen] = useState(false);
-  const [isTermsOpen, setIsTermsOpen] = useState(false);
 
   const quickLinks: Array<{
     label: string;
     href?: string;
     isConsultation?: boolean;
-    modal?: 'privacy' | 'terms';
   }> = [
     { label: 'Home', href: '/' },
     { label: 'How It Works', href: '/how-it-works' },
@@ -40,13 +35,13 @@ export const Footer: React.FC<FooterProps> = ({ specialties = [] }) => {
     { label: 'Doctors', href: '/doctors' },
     { label: 'Aftercare', href: '/aftercare' },
     { label: 'Destination & Stay', href: '/destination' },
-    { label: 'Testimonials', href: '/#stories' },
+    { label: 'Testimonials', href: '/testimonials' },
     { label: 'Blogs', href: '/blog' },
     { label: 'FAQs', href: '/faqs' },
     { label: 'About Us', href: '/about' },
     { label: 'Contact Us', isConsultation: true },
-    { label: 'Privacy Policy', modal: 'privacy' },
-    { label: 'Terms of Use', modal: 'terms' },
+    { label: 'Privacy Policy', href: '/privacy-policy' },
+    { label: 'Terms of Use', href: '/terms-of-use' },
   ];
 
   const treatmentLinks =
@@ -192,18 +187,6 @@ export const Footer: React.FC<FooterProps> = ({ specialties = [] }) => {
                           >
                             {link.label}
                           </button>
-                        ) : link.modal ? (
-                          <button
-                            type="button"
-                            onClick={() =>
-                              link.modal === 'privacy'
-                                ? setIsPrivacyOpen(true)
-                                : setIsTermsOpen(true)
-                            }
-                            className="text-sm font-medium transition-colors hover:text-gray-950 block text-left cursor-pointer"
-                          >
-                            {link.label}
-                          </button>
                         ) : (
                           <Link 
                             href={link.href || '#'} 
@@ -304,20 +287,12 @@ export const Footer: React.FC<FooterProps> = ({ specialties = [] }) => {
       >
         <div className="w-full max-w-[1520px] mx-auto flex flex-col items-center gap-3 py-3.5 px-6 sm:px-10 xl:px-12 text-xs text-gray-700 lg:flex-row lg:justify-between">
           <div className="flex items-center gap-6 font-semibold">
-            <button
-              type="button"
-              onClick={() => setIsPrivacyOpen(true)}
-              className="text-xs font-semibold hover:text-gray-950 transition-colors cursor-pointer"
-            >
+            <Link href="/privacy-policy" className="hover:text-gray-950 transition-colors">
               Privacy Policy
-            </button>
-            <button
-              type="button"
-              onClick={() => setIsTermsOpen(true)}
-              className="text-xs font-semibold hover:text-gray-950 transition-colors cursor-pointer"
-            >
+            </Link>
+            <Link href="/terms-of-use" className="hover:text-gray-950 transition-colors">
               Terms of Use
-            </button>
+            </Link>
             <Link href="/medical-disclaimer" className="hover:text-gray-950 transition-colors">
               Medical Disclaimer
             </Link>
@@ -331,15 +306,6 @@ export const Footer: React.FC<FooterProps> = ({ specialties = [] }) => {
           </div>
         </div>
       </div>
-
-      <PrivacyPolicyModal
-        isOpen={isPrivacyOpen}
-        onClose={() => setIsPrivacyOpen(false)}
-      />
-      <TermsOfUseModal
-        isOpen={isTermsOpen}
-        onClose={() => setIsTermsOpen(false)}
-      />
 
     </footer>
   );

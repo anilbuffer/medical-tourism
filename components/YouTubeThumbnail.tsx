@@ -9,6 +9,7 @@ interface YouTubeThumbnailProps {
   alt: string;
   sizes: string;
   className?: string;
+  loading?: 'eager' | 'lazy';
 }
 
 /**
@@ -20,6 +21,7 @@ export const YouTubeThumbnail: React.FC<YouTubeThumbnailProps> = ({
   alt,
   sizes,
   className = 'object-cover transition-transform duration-700 group-hover:scale-105 pointer-events-none',
+  loading,
 }) => {
   const maxResUrl = getYouTubeThumbnailUrl(youtubeUrl, 'maxresdefault');
   const hqUrl = getYouTubeThumbnailUrl(youtubeUrl, 'hqdefault');
@@ -34,6 +36,7 @@ export const YouTubeThumbnail: React.FC<YouTubeThumbnailProps> = ({
       alt={alt}
       fill
       unoptimized
+      loading={loading}
       draggable={false}
       onError={() => {
         if (hqUrl && activeSrc !== hqUrl) {
