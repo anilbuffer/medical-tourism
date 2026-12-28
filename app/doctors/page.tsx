@@ -1,14 +1,10 @@
-import Link from 'next/link';
-import Image from 'next/image';
 import { PageHero } from '@/components/PageHero';
 import { DoctorsGrid } from './DoctorsGrid';
 import { getDoctorCards, getHospitalCards, getSpecialties } from '@/lib/website/data';
+import { FoundingClinicalPartnerSection } from '@/components/FoundingClinicalPartnerSection';
 import { VideoConsultationCard } from '@/components/VideoConsultationCard';
 import { WhatsAppCard } from '@/components/WhatsAppCard';
-import { FOUNDING_CLINICAL_PARTNER } from '@/data/doctorsData';
 import { 
-  ArrowRight, 
-  Stethoscope, 
   Lock, 
   Clock, 
   CheckCircle2 
@@ -71,61 +67,9 @@ export default async function DoctorListingPage() {
         </section>
 
         {/* ======================================================== */}
-        {/* SECTION 2: DOCTOR-LED SPLIT SECTION                      */}
+        {/* SECTION 2: FOUNDING CLINICAL PARTNER                     */}
         {/* ======================================================== */}
-        <section className="bg-white border border-[#e6ecea] rounded-[28px] sm:rounded-[36px] p-6 sm:p-10 lg:p-12 shadow-[0_2px_16px_rgba(11,56,62,0.04)]">
-          <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-12 items-center">
-            
-            {/* Left Column: Text & CTA */}
-            <div className="lg:col-span-7 flex flex-col items-start">
-              <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider mb-4 bg-[#eef6f5] text-[#0b383e] border border-[#d6e9e4]">
-                <Stethoscope className="w-4 h-4 text-[#008329]" />
-                <span>Doctor-led</span>
-              </div>
-
-              <h2
-                className="text-[28px] sm:text-[38px] font-bold tracking-tight leading-tight mb-4"
-                style={{ color: 'var(--color-primary)' }}
-              >
-                A senior doctor{' '}
-                <span className="px-2.5 py-0.5 rounded-xl inline-block bg-[rgba(139,210,234,0.25)] font-semibold">
-                  on every case
-                </span>
-              </h2>
-
-              <p className="text-[16px] text-medium leading-[28px] font-normal mb-8 max-w-xl">
-                Every case is reviewed by our {FOUNDING_CLINICAL_PARTNER.title}, {FOUNDING_CLINICAL_PARTNER.name}, before a plan is sent. You&apos;ll speak to your treating specialist on video before you commit, and a senior doctor is on call throughout your stay.
-              </p>
-
-              <Link
-                href={FOUNDING_CLINICAL_PARTNER.profileHref}
-                className="inline-flex items-center gap-2.5 px-6 py-3.5 rounded-full font-bold text-sm bg-[#0b383e] text-white hover:bg-[#0e484f] transition-all shadow-md group"
-              >
-                <span>Meet {FOUNDING_CLINICAL_PARTNER.name}</span>
-                <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
-              </Link>
-            </div>
-
-            {/* Right Column: Doctor Photo */}
-            <div className="lg:col-span-5 flex justify-center lg:justify-end">
-              <div className="relative w-full max-w-[380px] aspect-[4/4.4] rounded-[24px] overflow-hidden shadow-xl border border-gray-100 bg-gray-50">
-                <Image
-                  src={FOUNDING_CLINICAL_PARTNER.imageSrc}
-                  alt={FOUNDING_CLINICAL_PARTNER.imageAlt}
-                  fill
-                  sizes="(max-width: 1024px) 100vw, 380px"
-                  className="object-cover object-top"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-black/50 via-transparent to-transparent pointer-events-none" />
-                <div className="absolute bottom-4 left-4 right-4 text-white">
-                  <strong className="block text-lg font-bold">{FOUNDING_CLINICAL_PARTNER.name}</strong>
-                  <span className="text-xs text-white/80 font-medium">{FOUNDING_CLINICAL_PARTNER.title}</span>
-                </div>
-              </div>
-            </div>
-
-          </div>
-        </section>
+        <FoundingClinicalPartnerSection imagePosition="right" className="" />
 
         {/* ======================================================== */}
         {/* SECTION 3: CTA BAND                                      */}

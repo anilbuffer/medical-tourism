@@ -45,6 +45,7 @@ export const DEFAULT_MENU_GROUPS: NavGroup[] = [
       { label: 'Treatment Costs', href: '/treatment-costs' },
       { label: 'Hospitals', href: '/hospitals' },
       { label: 'Doctors', href: '/doctors' },
+      { label: 'Our Team', href: '/our-team' },
       { label: 'Blogs', href: '/blog' },
     ],
   },

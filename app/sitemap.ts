@@ -7,6 +7,7 @@ import {
   specialtyPath,
 } from '@/lib/website/urls';
 import { BLOGS } from '@/data/blogsData';
+import { OUR_TEAM_MEMBERS } from '@/data/ourTeamData';
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = SITE_URL;
@@ -47,6 +48,18 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
       changeFrequency: 'weekly',
       priority: 0.8,
     },
+    {
+      url: `${baseUrl}/our-team`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly',
+      priority: 0.8,
+    },
+    ...OUR_TEAM_MEMBERS.map((m) => ({
+      url: `${baseUrl}/our-team/${m.slug}`,
+      lastModified: new Date(),
+      changeFrequency: 'weekly' as const,
+      priority: 0.8,
+    })),
     {
       url: `${baseUrl}/how-it-works`,
       lastModified: new Date(),
