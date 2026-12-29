@@ -42,11 +42,11 @@ export function PrivacyPolicyContent({ isModal = false }: PrivacyPolicyContentPr
             1. Who we are
           </h2>
           <p>
-            This policy explains how [Registered legal entity name] (&ldquo;Your Medicare Trip&rdquo;,
-            &ldquo;we&rdquo;, &ldquo;us&rdquo;), [Registered office address], Mohali, Punjab, India,
-            handles your personal data. For the purposes of the Digital Personal Data Protection Act,
-            2023 (&ldquo;DPDP Act&rdquo;), we are the Data Fiduciary for the personal data you share
-            with us.
+            This policy explains how Your Medicare Trip Private Limited (CIN U79110PB2026PTC070193)
+            (&ldquo;Your Medicare Trip&rdquo;, &ldquo;we&rdquo;, &ldquo;us&rdquo;), Plot No. 1563-C,
+            Sector 82, JLPL, SAS Nagar (Mohali), Punjab, India, handles your personal data. For the
+            purposes of the Digital Personal Data Protection Act, 2023 (&ldquo;DPDP Act&rdquo;), we
+            are the Data Fiduciary for the personal data you share with us.
           </p>
         </section>
 
