@@ -152,7 +152,7 @@ export const PACKAGE_INCLUDED_DATA: PackageIncludedData = {
   packageAdds: {
     heading: 'Our package covers that, and adds',
     items: [
-      { id: 'visa-paperwork', label: 'Visa paperwork', icon: 'document' },
+      { id: 'visa-assistance', label: 'Visa Assistance', icon: 'document' },
       { id: 'airport-pickup', label: 'Airport pickup', icon: 'plane' },
       { id: 'hospital-transfers', label: 'Hospital transfers', icon: 'car' },
       { id: 'hotel-and-meals', label: 'Hotel and meals*', icon: 'bed' },
