@@ -43,10 +43,10 @@ export function TermsOfUseContent({ isModal = false }: TermsOfUseContentProps) {
           </h2>
           <p>
             These terms apply to your use of yourmedicaretrip.com and to enquiries made through it.
-            The website is operated by [Registered legal entity name], [Registered office address],
-            Mohali, Punjab, India. If you go ahead with treatment, a separate written agreement will
-            set out the services, prices and payment terms for your plan; if that agreement conflicts
-            with these terms, the agreement applies.
+            The website is operated by Your Medicare Trip Private Limited (CIN U79110PB2026PTC070193),
+            Plot No. 1563-C, Sector 82, JLPL, SAS Nagar (Mohali), Punjab, India. If you go ahead with
+            treatment, a separate written agreement will set out the services, prices and payment
+            terms for your plan; if that agreement conflicts with these terms, the agreement applies.
           </p>
         </section>
 
