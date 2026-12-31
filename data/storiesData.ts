@@ -149,8 +149,8 @@ export const STORIES_SECTION: {
   headingLine2: string;
   cards: StoryCard[];
 } = {
-  headingLine1: "Client stories that inspire.",
-  headingLine2: "Told by our patients.",
+  headingLine1: "Client stories",
+  headingLine2: "that inspire.",
   cards: [
     {
       id: "livasa-video-in-11",

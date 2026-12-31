@@ -10,7 +10,7 @@ export const EXPERT_QA = {
     {
       id: "expert-1",
       question: "What happens when I arrive in India with Your Medicare Trip?",
-      answer: "Your Your Medicare Trip coordinator will meet you at the airport and escort you to our centre. From clinic transfers and medical appointments to meals and housekeeping, every detail of your stay is seamlessly managed.",
+      answer: "Your Your Medicare Trip coordinator will meet you at the airport and escort you to hotel. From clinic transfers and medical appointments to meals and housekeeping, every detail of your stay is seamlessly managed.",
     },
     {
       id: "expert-2",

@@ -156,9 +156,9 @@ export default async function TestimonialsPage({
         breadcrumbs={[{ label: 'Testimonials' }]}
         title={
           <>
-            Patient stories{' '}
+            Patient{' '}
             <span className="px-2.5 py-0.5 rounded-lg inline-block bg-[rgba(139,210,234,0.28)]">
-              told by our patients
+              stories
             </span>
           </>
         }
